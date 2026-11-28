@@ -10,6 +10,8 @@ import 'package:opennutritracker/core/utils/navigation_options.dart';
 import 'package:opennutritracker/features/add_meal/domain/entity/meal_entity.dart';
 import 'package:opennutritracker/features/edit_meal/presentation/edit_meal_screen.dart';
 import 'package:opennutritracker/features/recipes/presentation/bloc/recipes_bloc.dart';
+import 'package:opennutritracker/features/recipes/presentation/screens/ai_recipe_screen.dart';
+import 'package:opennutritracker/features/recipes/presentation/screens/recipe_catalogue_screen.dart';
 import 'package:opennutritracker/features/recipes/presentation/screens/recipe_detail_screen.dart';
 import 'package:opennutritracker/features/recipes/presentation/widgets/custom_meals_tab.dart';
 import 'package:opennutritracker/features/recipes/presentation/widgets/recipe_list_item.dart';
@@ -42,7 +44,8 @@ class _RecipesPageState extends State<RecipesPage>
     WidgetsBinding.instance.addObserver(this);
     _bloc = locator<RecipesBloc>();
     _customMealsBloc = locator<CustomMealsBloc>()..add(LoadCustomMealsEvent());
-    _tabController = TabController(length: 2, vsync: this);
+    // EatPoint: a third tab with the cookbook of the food database.
+    _tabController = TabController(length: 3, vsync: this);
     _searchController = TextEditingController();
     _bloc.add(const LoadRecipesEvent());
     _loadConfig();
@@ -95,6 +98,17 @@ class _RecipesPageState extends State<RecipesPage>
                   ],
                 ),
               ),
+              // EatPoint: read or write a recipe with AI.
+              PopupMenuItem(
+                value: _RecipesAction.aiRecipe,
+                child: Row(
+                  children: [
+                    const Icon(Icons.auto_awesome),
+                    const SizedBox(width: Dimens.spacing12),
+                    Text(S.of(context).aiRecipeTitle),
+                  ],
+                ),
+              ),
               PopupMenuItem(
                 value: _RecipesAction.newCustomMeal,
                 child: Row(
@@ -128,6 +142,10 @@ class _RecipesPageState extends State<RecipesPage>
               tabs: [
                 Tab(text: S.of(context).recipesLabel),
                 Tab(text: S.of(context).settingsCustomMealsLabel),
+                Semantics(
+                  identifier: 'recipes-tab-cookbook',
+                  child: Tab(text: S.of(context).recipeCatalogueTitle),
+                ),
               ],
             ),
             Expanded(
@@ -136,6 +154,16 @@ class _RecipesPageState extends State<RecipesPage>
                 children: [
                   _buildRecipesTab(),
                   CustomMealsTab(usesImperialUnits: _usesImperialUnits),
+                  RecipeCatalogueView(
+                    onOpen: (recipe) async {
+                      await Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (_) => CatalogueRecipeScreen(recipe: recipe),
+                        ),
+                      );
+                      _bloc.add(const LoadRecipesEvent());
+                    },
+                  ),
                 ],
               ),
             ),
@@ -152,6 +180,11 @@ class _RecipesPageState extends State<RecipesPage>
     switch (action) {
       case _RecipesAction.newRecipe:
         await Navigator.of(context).pushNamed(NavigationOptions.recipeBuilderRoute);
+        _bloc.add(const LoadRecipesEvent());
+      case _RecipesAction.aiRecipe:
+        await Navigator.of(context).push(
+          MaterialPageRoute(builder: (_) => const AiRecipeScreen()),
+        );
         _bloc.add(const LoadRecipesEvent());
       case _RecipesAction.newCustomMeal:
         await Navigator.of(context).pushNamed(
@@ -444,6 +477,25 @@ class _RecipesPageState extends State<RecipesPage>
               style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: palette.textMuted),
               textAlign: TextAlign.center,
             ),
+            // EatPoint: or start from one of the cookbook's.
+            const SizedBox(height: Dimens.spacing16),
+            Semantics(
+              identifier: 'recipes-open-cookbook',
+              child: FilledButton.tonalIcon(
+                onPressed: () => _tabController.animateTo(2),
+                icon: const Icon(Icons.auto_stories_outlined),
+                label: Text(S.of(context).recipeCatalogueBrowse),
+              ),
+            ),
+            const SizedBox(height: Dimens.spacing8),
+            Semantics(
+              identifier: 'recipes-ai-recipe',
+              child: OutlinedButton.icon(
+                onPressed: () => _onAddSelected(context, _RecipesAction.aiRecipe),
+                icon: const Icon(Icons.auto_awesome),
+                label: Text(S.of(context).aiRecipeTitle),
+              ),
+            ),
           ],
         ),
       ),
@@ -451,4 +503,4 @@ class _RecipesPageState extends State<RecipesPage>
   }
 }
 
-enum _RecipesAction { newRecipe, newCustomMeal, importRecipe }
+enum _RecipesAction { newRecipe, aiRecipe, newCustomMeal, importRecipe }

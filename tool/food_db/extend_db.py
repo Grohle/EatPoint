@@ -7,7 +7,8 @@ Open Food Facts dumps that build_db.py needs:
     added when the database doesn't have them yet; for a dir written as
     DIR:plant, only products labelled vegan or plainly plant-based by
     their name;
-  * every food's household unit is applied again (portion_review.json).
+  * every food's household unit is applied again (portion_review.json);
+  * EatPoint's recipes are checked and written again (recipes.py).
 
 It writes the next version, eatpoint-foods-v<N+1>.json.gz, and updates
 the manifest, like apply_portions.py.
@@ -26,6 +27,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 import build_db  # noqa: E402
+import recipes  # noqa: E402
 from apply_portions import OUT_DIR, with_units  # noqa: E402
 
 PLANT_WORDS = re.compile(
@@ -87,7 +89,9 @@ def main():
     with_units(foods)
     version = manifest["version"] + 1
     today = datetime.date.today().isoformat()
-    payload.update({"version": version, "foods": foods, "generated": today})
+    dishes = recipes.build(foods)
+    payload.update({"version": version, "foods": foods, "recipes": dishes,
+                    "generated": today})
     name = f"eatpoint-foods-v{version}.json.gz"
     raw = json.dumps(payload, ensure_ascii=False,
                      separators=(",", ":")).encode()
@@ -105,11 +109,13 @@ def main():
         "sha256": hashlib.sha256(data).hexdigest(),
         "count": len(foods),
         "counts": counts,
+        "recipes": len(dishes),
         "generated": today,
     })
     json.dump(manifest, open(manifest_path, "w", encoding="utf-8"),
               ensure_ascii=False, indent=2)
-    print(f"{len(foods)} foods ({added} new from Open Food Facts) -> {name}")
+    print(f"{len(foods)} foods ({added} new from Open Food Facts), "
+          f"{len(dishes)} recipes -> {name}")
 
 
 if __name__ == "__main__":

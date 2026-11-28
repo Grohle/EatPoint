@@ -47,6 +47,25 @@ class UpdateTagsEvent extends RecipeBuilderEvent {
   List<Object?> get props => [tags];
 }
 
+/// EatPoint: the method, one step per entry.
+class UpdateStepsEvent extends RecipeBuilderEvent {
+  final List<String> steps;
+  const UpdateStepsEvent(this.steps);
+
+  @override
+  List<Object?> get props => [steps];
+}
+
+/// EatPoint: rough minutes of preparing and of cooking; null clears one.
+class UpdateTimesEvent extends RecipeBuilderEvent {
+  final int? prepMinutes;
+  final int? cookMinutes;
+  const UpdateTimesEvent({this.prepMinutes, this.cookMinutes});
+
+  @override
+  List<Object?> get props => [prepMinutes, cookMinutes];
+}
+
 class AddIngredientEvent extends RecipeBuilderEvent {
   final MealEntity meal;
   final double amount;

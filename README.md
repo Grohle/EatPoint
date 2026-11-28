@@ -58,8 +58,10 @@ with the people you live with, and keep everything on your phone.
 | **Menu: plan and diary in one tab** | The week's days on top, and each meal is one card: what you planned (from dishes you've logged or saved before, logged in one tap and unlogged if it was a mistake, edited with suggestions for what it still lacks) and, below it, the diary's own section for that meal with all its options (edit, copy, delete, share by QR, import, sort, drag between meals). Swipe a meal, a food or a day away to delete it (the shopping list follows). One "Plan the menu" button gathers generating, importing, copying days and weeks, sharing and reminders. The shopping list is the round button in the middle of the bottom bar. |
 | **Calendar** | The whole month at a glance: tap a day to slide up everyone's meals and open one in the menu, or long-press several days to delete, plan, copy or mark them as a trip. |
 | **Menu generator** | Fills days and meals for you, on the phone or with AI, following your points and diet: with the foods you always have in a meal (milk or bread at breakfast), without repeating a food the same day or the next, with an optional efficient basket (fewer products, leftovers for lunch), and for anyone in the household. |
+| **Cookbook** | Over 50 tasty, quick recipes (most under 30 minutes) in the food database, from breakfasts to desserts, vegan and vegetarian included. Each shows a time gauge (prep, cooking, resting), its points per serving, ingredients that scale with the servings and the method step by step. Log one, plan it in the menu (the shopping list buys its ingredients) or save it as yours, as it is or changed first. Your own recipes take prep and cooking times and a method too. |
+| **Recipe with AI** | Paste a recipe or a recipe page's link, photograph one from a book or a screen, or describe what you fancy ("a quick vegan dinner with chickpeas", with chips for quick, vegan, high-protein…): the AI you set up writes it out with servings, times, ingredients in grams and the method, EatPoint finds each ingredient among your foods and the food database (the AI's estimate only as a last resort), and the recipe opens in the editor to check and save. |
 | **Menu and recipe importer** | Paste a menu as text or a table copied from a spreadsheet, open a text or CSV file, or take a photo. EatPoint finds the days, meals and foods (in English or Spanish), matches each food to your own foods or the food databases, and fills in amounts that fit each meal's points. Everything can be checked and changed before it goes into the menu. |
-| **Shopping list** | Built from the week's menus, merged per ingredient and grouped by aisle, with a circle for each person who needs an item and the usual pack sizes to buy. Tick items off, add your own, share as text or export as CSV. |
+| **Shopping list** | Built from the week's menus, merged per ingredient and grouped by aisle, with a circle for each person who needs an item and the usual pack sizes to buy. Go back and forward between weeks or open any other week's list, tick items off, add your own (even to an empty week), share as text or export as CSV. In a household the ticks and added items reach everyone within seconds, with when it last synced and a button (or pull down) to sync now. |
 | **Travel mode** | For days away from home: one tap on Home pauses the menu, the shopping list and their reminders (and, if you like, household sync and per-meal budgets), so you only log what you eat. It can start and end on dates you choose. |
 | **Nutrition-label scanner** | Photograph a label to create a food. On-device text recognition reads the per-100 g values in Spanish and English, checks the calories against the macros, and opens an editor beside the photo. |
 | **Optional AI assistance** | If you configure an AI provider (Anthropic, OpenAI, OpenRouter, Google Gemini with a free key, or your own server), labels and menus can also be read by it. The app asks before anything is sent, and only that photo or text is sent. |
@@ -100,13 +102,13 @@ data. To bring your diary over, export it from OpenNutriTracker and import it in
   <tr>
     <td align="center" width="25%"><img alt="Month calendar with a sheet slid up for one day, showing the user's meals and another household member's, each in their colour" src="docs/screenshots/eatpoint/5_calendar_day_en-US.png" /></td>
     <td align="center" width="25%"><img alt="Review of an imported menu: days and meals matched to the user's meals, foods with amounts fitted to the points budget" src="docs/screenshots/eatpoint/6_menu_import_review_en-US.png" /></td>
-    <td align="center" width="25%"><img alt="Shopping list for the week grouped by aisle, with quantities and check boxes" src="docs/screenshots/eatpoint/7_shopping_list_en-US.png" /></td>
+    <td align="center" width="25%"><img alt="Shopping list for one week with arrows to the weeks around it, a line saying it is shared with the household and when it last synced, and items grouped by aisle" src="docs/screenshots/eatpoint/7_shopping_list_en-US.png" /></td>
     <td align="center" width="25%"><img alt="Travel mode sheet with an end date and switches to pause the menu, shopping list, reminders and household sync" src="docs/screenshots/eatpoint/8_travel_sheet_en-US.png" /></td>
   </tr>
   <tr>
     <td align="center"><sub><b>Calendar</b><br />everyone's meals, day by day</sub></td>
     <td align="center"><sub><b>Import a menu</b><br />text, table, file or photo</sub></td>
-    <td align="center"><sub><b>Shopping list</b><br />by aisle, tick as you go</sub></td>
+    <td align="center"><sub><b>Shopping list</b><br />any week, shared with the household</sub></td>
     <td align="center"><sub><b>Travel mode</b><br />just log while you're away</sub></td>
   </tr>
   <tr>
@@ -120,6 +122,26 @@ data. To bring your diary over, export it from OpenNutriTracker and import it in
     <td align="center"><sub><b>Their menu</b><br />in their colour, when they allow it</sub></td>
     <td align="center"><sub><b>Plan the menu</b><br />every way in one place</sub></td>
     <td align="center"><sub><b>Generator</b><br />your fixed foods, no repeats</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><img alt="Cookbook: a search box, filters for quick, vegan and vegetarian recipes and meals, and recipe cards with a time gauge and points per serving" src="docs/screenshots/eatpoint/13_cookbook_en-US.png" /></td>
+    <td align="center" width="25%"><img alt="A cookbook recipe: its time gauge with prep and cooking minutes, points per serving, a servings stepper and the ingredients with household amounts" src="docs/screenshots/eatpoint/14_recipe_en-US.png" /></td>
+    <td align="center" width="25%"><img alt="Recipe editor with a cookbook recipe copied in, showing its nutrition and the method, one step per line" src="docs/screenshots/eatpoint/15_recipe_editor_en-US.png" /></td>
+    <td align="center" width="25%"><img alt="Sheet with the other weeks that have a shopping list, each with its items and how many were bought, and a way to pick another date" src="docs/screenshots/eatpoint/16_shopping_weeks_en-US.png" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><b>Cookbook</b><br />quick recipes, filtered your way</sub></td>
+    <td align="center"><sub><b>A recipe</b><br />time, points, servings, method</sub></td>
+    <td align="center"><sub><b>Make it yours</b><br />change it and save your copy</sub></td>
+    <td align="center"><sub><b>Other weeks</b><br />every list, past and coming</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><img alt="Recipe with AI: text or link, photo or idea, an idea typed in with chips for quick, vegan, vegetarian, high-protein and light, and the servings" src="docs/screenshots/eatpoint/17_ai_recipe_en-US.png" /></td>
+    <td align="center" width="25%"><img alt="The recipe the AI wrote: name, time gauge, servings, steps, and each ingredient with the food of the database it was found as" src="docs/screenshots/eatpoint/18_ai_recipe_found_en-US.png" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><b>Recipe with AI</b><br />from a text, a link, a photo or an idea</sub></td>
+    <td align="center"><sub><b>Found, food by food</b><br />then checked in the editor</sub></td>
   </tr>
 </table>
 

@@ -599,6 +599,16 @@ class _DishPickerScreenState extends State<DishPickerScreen> {
           PastDishSource.database,
         ),
     ];
+    // EatPoint: the cookbook's recipes, a serving each.
+    final cookbook = [
+      for (final r in FoodDatabase.instance?.searchRecipes(
+            query,
+            languageCode: lang,
+            limit: 8,
+          ) ??
+          const <DbRecipe>[])
+        PastDish(r.toMealEntity(lang), r.servingGrams, PastDishSource.recipe),
+    ];
     Widget header(String text) => Padding(
       padding: const EdgeInsets.fromLTRB(
         0,
@@ -635,6 +645,13 @@ class _DishPickerScreenState extends State<DishPickerScreen> {
             const SizedBox(height: Dimens.spacing8),
           ],
         ],
+        if (cookbook.isNotEmpty) ...[
+          header(s.recipeCatalogueTitle),
+          for (final dish in cookbook) ...[
+            _dishCard(context, dish),
+            const SizedBox(height: Dimens.spacing8),
+          ],
+        ],
         if (fromDb.isNotEmpty) ...[
           header(s.foodDbTitle),
           for (final dish in fromDb) ...[
@@ -642,7 +659,7 @@ class _DishPickerScreenState extends State<DishPickerScreen> {
             const SizedBox(height: Dimens.spacing8),
           ],
         ],
-        if (own.isEmpty && basics.isEmpty && fromDb.isEmpty)
+        if (own.isEmpty && basics.isEmpty && cookbook.isEmpty && fromDb.isEmpty)
           Padding(
             padding: const EdgeInsets.all(Dimens.spacing16),
             child: Text(

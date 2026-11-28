@@ -18,6 +18,14 @@ class RecipeBuilderState extends Equatable {
   final MealNutrimentsEntity aggregatedNutrimentsPer100;
   final List<String> tags;
   final String? imagePath;
+
+  /// EatPoint: the method, one step per entry, and rough times.
+  final List<String> steps;
+  final int? prepMinutes;
+  final int? cookMinutes;
+
+  /// EatPoint: the database recipe this one starts from, if any.
+  final String? sourceCode;
   final bool isExistingRecipe;
   final bool isSaving;
   final bool didSave;
@@ -35,6 +43,10 @@ class RecipeBuilderState extends Equatable {
     required this.aggregatedNutrimentsPer100,
     required this.tags,
     required this.imagePath,
+    this.steps = const [],
+    this.prepMinutes,
+    this.cookMinutes,
+    this.sourceCode,
     required this.isExistingRecipe,
     required this.isSaving,
     required this.didSave,
@@ -71,6 +83,12 @@ class RecipeBuilderState extends Equatable {
     MealNutrimentsEntity? aggregatedNutrimentsPer100,
     List<String>? tags,
     String? imagePath,
+    List<String>? steps,
+    int? prepMinutes,
+    int? cookMinutes,
+    String? sourceCode,
+    bool clearPrepMinutes = false,
+    bool clearCookMinutes = false,
     bool? isExistingRecipe,
     bool? isSaving,
     bool? didSave,
@@ -94,6 +112,10 @@ class RecipeBuilderState extends Equatable {
           aggregatedNutrimentsPer100 ?? this.aggregatedNutrimentsPer100,
       tags: tags ?? this.tags,
       imagePath: clearImagePath ? null : (imagePath ?? this.imagePath),
+      steps: steps ?? this.steps,
+      prepMinutes: clearPrepMinutes ? null : (prepMinutes ?? this.prepMinutes),
+      cookMinutes: clearCookMinutes ? null : (cookMinutes ?? this.cookMinutes),
+      sourceCode: sourceCode ?? this.sourceCode,
       isExistingRecipe: isExistingRecipe ?? this.isExistingRecipe,
       isSaving: isSaving ?? this.isSaving,
       didSave: didSave ?? this.didSave,
@@ -115,6 +137,9 @@ class RecipeBuilderState extends Equatable {
         totalWeightOverridden,
         tags,
         imagePath,
+        steps,
+        prepMinutes,
+        cookMinutes,
       ];
 
   @override
@@ -129,6 +154,10 @@ class RecipeBuilderState extends Equatable {
         aggregatedNutrimentsPer100,
         tags,
         imagePath,
+        steps,
+        prepMinutes,
+        cookMinutes,
+        sourceCode,
         isExistingRecipe,
         isSaving,
         didSave,

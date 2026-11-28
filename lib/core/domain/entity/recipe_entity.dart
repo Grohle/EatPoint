@@ -25,6 +25,16 @@ class RecipeEntity extends Equatable {
   // we never persist a stale sandbox-specific prefix.
   final String? imagePath;
 
+  /// EatPoint: how to make it, one step per entry.
+  final List<String> steps;
+
+  /// EatPoint: rough minutes of preparing and of cooking; null = not given.
+  final int? prepMinutes;
+  final int? cookMinutes;
+
+  /// EatPoint: the database recipe this one was saved from, if any.
+  final String? sourceCode;
+
   const RecipeEntity({
     required this.id,
     required this.name,
@@ -37,7 +47,16 @@ class RecipeEntity extends Equatable {
     required this.servingsCount,
     this.tags = const [],
     this.imagePath,
+    this.steps = const [],
+    this.prepMinutes,
+    this.cookMinutes,
+    this.sourceCode,
   });
+
+  /// Minutes of work, when either time is given.
+  int? get totalMinutes => prepMinutes == null && cookMinutes == null
+      ? null
+      : (prepMinutes ?? 0) + (cookMinutes ?? 0);
 
   factory RecipeEntity.fromDBO(RecipeDBO dbo) {
     return RecipeEntity(
@@ -55,6 +74,10 @@ class RecipeEntity extends Equatable {
       servingsCount: dbo.servingsCount,
       tags: dbo.tags ?? const [],
       imagePath: dbo.imagePath,
+      steps: dbo.steps ?? const [],
+      prepMinutes: dbo.prepMinutes,
+      cookMinutes: dbo.cookMinutes,
+      sourceCode: dbo.sourceCode,
     );
   }
 
@@ -74,6 +97,10 @@ class RecipeEntity extends Equatable {
       servingsCount: servingsCount,
       tags: tags.isEmpty ? null : tags,
       imagePath: imagePath,
+      steps: steps.isEmpty ? null : steps,
+      prepMinutes: prepMinutes,
+      cookMinutes: cookMinutes,
+      sourceCode: sourceCode,
     );
   }
 
@@ -113,6 +140,12 @@ class RecipeEntity extends Equatable {
     int? servingsCount,
     List<String>? tags,
     String? imagePath,
+    List<String>? steps,
+    int? prepMinutes,
+    int? cookMinutes,
+    String? sourceCode,
+    bool clearPrepMinutes = false,
+    bool clearCookMinutes = false,
     bool clearServingsCount = false,
     bool clearDescription = false,
     bool clearImagePath = false,
@@ -131,6 +164,10 @@ class RecipeEntity extends Equatable {
           clearServingsCount ? null : (servingsCount ?? this.servingsCount),
       tags: tags ?? this.tags,
       imagePath: clearImagePath ? null : (imagePath ?? this.imagePath),
+      steps: steps ?? this.steps,
+      prepMinutes: clearPrepMinutes ? null : (prepMinutes ?? this.prepMinutes),
+      cookMinutes: clearCookMinutes ? null : (cookMinutes ?? this.cookMinutes),
+      sourceCode: sourceCode ?? this.sourceCode,
     );
   }
 
@@ -147,5 +184,9 @@ class RecipeEntity extends Equatable {
         servingsCount,
         tags,
         imagePath,
+        steps,
+        prepMinutes,
+        cookMinutes,
+        sourceCode,
       ];
 }

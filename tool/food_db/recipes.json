@@ -1,0 +1,650 @@
+[
+  {
+    "id": "avena-nocturna-frutos-rojos",
+    "es": "Avena nocturna con frutos rojos",
+    "en": "Overnight oats with berries",
+    "servings": 1, "prep": 5, "cook": 0, "rest": 480,
+    "meal": ["breakfast"],
+    "ingredients": [["avena", 50], ["leche", 150], ["yogur_griego", 80], ["chia", 10], ["arandanos", 40], ["fresas", 50], ["miel", 8]],
+    "steps": {
+      "es": ["Mezcla la avena, la chía, la leche y el yogur en un tarro.", "Tápalo y déjalo en la nevera toda la noche (o al menos 4 horas).", "Por la mañana remueve, añade la fruta troceada y la miel por encima."],
+      "en": ["Stir the oats, chia, milk and yogurt together in a jar.", "Cover and leave it in the fridge overnight (at least 4 hours).", "In the morning stir, top with the chopped fruit and drizzle with honey."]
+    }
+  },
+  {
+    "id": "tostada-aguacate-huevo",
+    "es": "Tostada de aguacate y huevo poché",
+    "en": "Avocado toast with a poached egg",
+    "servings": 1, "prep": 5, "cook": 5,
+    "meal": ["breakfast", "dinner"],
+    "ingredients": [["pan_integral", 60], ["aguacate", 70], ["huevo", 60], ["limon", 5], ["sal", 0], ["pimienta", 0], ["guindilla", 0]],
+    "steps": {
+      "es": ["Tuesta el pan.", "Chafa el aguacate con el limón, sal y pimienta.", "Cuece el huevo 3 minutos en agua que apenas hierva, con un chorrito de vinagre si quieres que cuaje mejor.", "Unta el aguacate en la tostada, pon el huevo encima y termina con copos de chile."],
+      "en": ["Toast the bread.", "Mash the avocado with the lemon juice, salt and pepper.", "Poach the egg for 3 minutes in barely simmering water (a dash of vinegar helps it set).", "Spread the avocado on the toast, top with the egg and finish with chilli flakes."]
+    }
+  },
+  {
+    "id": "tortitas-avena-platano",
+    "es": "Tortitas de avena y plátano",
+    "en": "Banana oat pancakes",
+    "servings": 2, "prep": 5, "cook": 10,
+    "meal": ["breakfast", "snack"],
+    "ingredients": [["platano", 240], ["huevo", 120], ["avena", 80], ["aceite", 4], ["arandanos", 80], ["canela", 0]],
+    "steps": {
+      "es": ["Tritura los plátanos, los huevos, la avena y una pizca de canela hasta tener una masa espesa.", "Calienta una sartén antiadherente con unas gotas de aceite a fuego medio.", "Echa la masa a cucharadas y cuando salgan burbujas, dales la vuelta (1–2 minutos por lado).", "Sírvelas con los arándanos."],
+      "en": ["Blend the bananas, eggs, oats and a pinch of cinnamon into a thick batter.", "Heat a non-stick pan with a few drops of oil over medium heat.", "Spoon in the batter and flip when bubbles appear (1–2 minutes a side).", "Serve with the blueberries."]
+    }
+  },
+  {
+    "id": "revuelto-tofu-espinacas",
+    "es": "Revuelto de tofu con espinacas",
+    "en": "Tofu scramble with spinach",
+    "servings": 2, "prep": 5, "cook": 8,
+    "meal": ["breakfast", "dinner"],
+    "ingredients": [["tofu", 300], ["espinacas", 80], ["tomate", 120], ["cebolleta", 30], ["aceite", 10], ["curcuma", 0], ["pimenton", 0], ["sal", 0]],
+    "steps": {
+      "es": ["Pica la cebolleta y el tomate.", "Sofríe la cebolleta en el aceite 2 minutos.", "Desmenuza el tofu con las manos sobre la sartén y añade una pizca de cúrcuma, pimentón y sal.", "Cuando esté dorado, añade el tomate y las espinacas y remueve hasta que se ablanden."],
+      "en": ["Chop the spring onion and tomato.", "Fry the spring onion in the oil for 2 minutes.", "Crumble the tofu into the pan with your hands and season with turmeric, paprika and salt.", "Once golden, add the tomato and spinach and stir until wilted."]
+    }
+  },
+  {
+    "id": "pan-tomate-jamon",
+    "es": "Pan con tomate y jamón",
+    "en": "Tomato bread with serrano ham",
+    "servings": 1, "prep": 5, "cook": 3,
+    "meal": ["breakfast", "dinner"],
+    "ingredients": [["pan", 70], ["tomate", 100], ["ajo", 3], ["aceite", 8], ["jamon", 30], ["sal", 0]],
+    "steps": {
+      "es": ["Tuesta el pan.", "Frota el ajo sobre el pan caliente.", "Ralla el tomate, sálalo y repártelo por encima.", "Añade un chorrito de aceite y el jamón."],
+      "en": ["Toast the bread.", "Rub the garlic over the warm toast.", "Grate the tomato, salt it and spread it on top.", "Drizzle with the oil and lay the ham over it."]
+    }
+  },
+  {
+    "id": "yogur-griego-mango-nueces",
+    "es": "Yogur griego con mango, avena y nueces",
+    "en": "Greek yogurt with mango, oats and walnuts",
+    "servings": 1, "prep": 3, "cook": 0,
+    "meal": ["breakfast", "snack"],
+    "ingredients": [["yogur_griego", 170], ["mango", 100], ["avena", 20], ["nueces", 15], ["miel", 8]],
+    "steps": {
+      "es": ["Pon el yogur en un cuenco.", "Añade el mango en dados, la avena y las nueces troceadas.", "Termina con la miel."],
+      "en": ["Spoon the yogurt into a bowl.", "Top with the diced mango, the oats and the chopped walnuts.", "Finish with the honey."]
+    }
+  },
+  {
+    "id": "batido-platano-cacao-cacahuete",
+    "es": "Batido de plátano, cacao y cacahuete",
+    "en": "Banana, cocoa and peanut smoothie",
+    "servings": 1, "prep": 3, "cook": 0,
+    "meal": ["breakfast", "snack"],
+    "ingredients": [["platano", 120], ["leche", 250], ["cacao", 8], ["crema_cacahuete", 15], ["avena", 20]],
+    "steps": {
+      "es": ["Pon todo en la batidora (el plátano congelado lo deja más cremoso).", "Bate 30 segundos y sírvelo."],
+      "en": ["Put everything in the blender (a frozen banana makes it creamier).", "Blend for 30 seconds and serve."]
+    }
+  },
+  {
+    "id": "shakshuka",
+    "es": "Shakshuka (huevos en salsa de tomate)",
+    "en": "Shakshuka (eggs in tomato sauce)",
+    "servings": 2, "prep": 5, "cook": 15,
+    "meal": ["breakfast", "lunch", "dinner"],
+    "ingredients": [["aceite", 10], ["cebolla", 80], ["pimiento_rojo", 120], ["ajo", 6], ["tomate_tri", 400], ["huevo", 240], ["feta", 40], ["perejil", 5], ["pan", 80], ["comino", 0], ["pimenton", 0], ["sal", 0]],
+    "steps": {
+      "es": ["Pica la cebolla, el pimiento y el ajo y sofríelos en el aceite 5 minutos.", "Añade el comino y el pimentón, luego el tomate y una pizca de sal; cuece 5 minutos.", "Haz cuatro huecos en la salsa, casca un huevo en cada uno, tapa y deja 5–6 minutos, hasta que la clara cuaje.", "Desmiga el feta por encima, añade el perejil y sírvelo con el pan."],
+      "en": ["Chop the onion, pepper and garlic and fry them in the oil for 5 minutes.", "Stir in the cumin and paprika, then the tomatoes and a pinch of salt; simmer for 5 minutes.", "Make four wells, crack an egg into each, cover and cook 5–6 minutes until the whites set.", "Crumble the feta over, scatter the parsley and serve with the bread."]
+    }
+  },
+  {
+    "id": "pudin-chia-mango",
+    "es": "Pudin de chía con mango",
+    "en": "Chia pudding with mango",
+    "servings": 2, "prep": 5, "cook": 0, "rest": 240,
+    "meal": ["breakfast", "snack", "dessert"],
+    "ingredients": [["chia", 40], ["bebida_soja", 300], ["sirope_arce", 15], ["mango", 150], ["vainilla", 0]],
+    "steps": {
+      "es": ["Mezcla la chía con la bebida de soja, el sirope y unas gotas de vainilla.", "Remueve otra vez a los 10 minutos para que no se apelmace.", "Déjalo en la nevera al menos 4 horas.", "Sírvelo con el mango en dados."],
+      "en": ["Stir the chia into the soy drink with the maple syrup and a few drops of vanilla.", "Stir again after 10 minutes so it doesn't clump.", "Chill for at least 4 hours.", "Serve topped with the diced mango."]
+    }
+  },
+  {
+    "id": "arepas-aguacate-queso",
+    "es": "Arepas con aguacate y queso fresco",
+    "en": "Arepas with avocado and fresh cheese",
+    "servings": 2, "prep": 10, "cook": 12,
+    "meal": ["breakfast", "dinner"],
+    "ingredients": [["harina_maiz", 120], ["agua", 0], ["aceite", 5], ["queso_fresco", 80], ["aguacate", 100], ["tomate", 80], ["sal", 0]],
+    "steps": {
+      "es": ["Mezcla la harina con 160 ml de agua templada y una pizca de sal; amasa hasta que no se pegue y deja reposar 2 minutos.", "Forma 4 bolas y aplánalas a un dedo de grosor.", "Ásalas en una sartén con unas gotas de aceite, 5–6 minutos por lado, hasta que suenen huecas.", "Ábrelas y rellénalas con el aguacate, el queso y el tomate en láminas."],
+      "en": ["Mix the flour with 160 ml of warm water and a pinch of salt; knead until it no longer sticks and rest 2 minutes.", "Shape 4 balls and flatten them to about 1.5 cm.", "Cook them in a lightly oiled pan for 5–6 minutes a side, until they sound hollow.", "Split them and fill with the avocado, cheese and sliced tomato."]
+    }
+  },
+  {
+    "id": "ensalada-garbanzos-mediterranea",
+    "es": "Ensalada mediterránea de garbanzos",
+    "en": "Mediterranean chickpea salad",
+    "servings": 2, "prep": 10, "cook": 0,
+    "meal": ["lunch", "dinner"],
+    "ingredients": [["garbanzos", 400], ["tomate", 200], ["pepino", 150], ["pimiento_rojo", 100], ["cebolla", 40], ["aceitunas", 30], ["perejil", 10], ["aceite", 20], ["limon", 20], ["sal", 0], ["oregano", 0]],
+    "steps": {
+      "es": ["Escurre y enjuaga los garbanzos.", "Corta el tomate, el pepino y el pimiento en dados y la cebolla muy fina.", "Mézclalo todo con las aceitunas y el perejil picado.", "Aliña con el aceite, el limón, sal y orégano."],
+      "en": ["Drain and rinse the chickpeas.", "Dice the tomato, cucumber and pepper and slice the onion thinly.", "Toss everything with the olives and chopped parsley.", "Dress with the oil, lemon juice, salt and oregano."]
+    }
+  },
+  {
+    "id": "pasta-pesto-pollo",
+    "es": "Pasta al pesto con pollo y tomate",
+    "en": "Pesto pasta with chicken and tomato",
+    "servings": 2, "prep": 5, "cook": 12,
+    "meal": ["lunch", "dinner"],
+    "ingredients": [["pasta", 160], ["pollo", 250], ["pesto", 50], ["tomate", 150], ["rucula", 40], ["parmesano", 20], ["aceite", 5], ["sal", 0], ["pimienta", 0]],
+    "steps": {
+      "es": ["Cuece la pasta en agua con sal el tiempo del paquete.", "Mientras, corta el pollo en tiras, salpimiéntalo y dóralo en el aceite 6–7 minutos.", "Escurre la pasta guardando un poco del agua y mézclala con el pesto y un chorrito de esa agua.", "Añade el pollo, el tomate troceado y la rúcula, y termina con el parmesano."],
+      "en": ["Cook the pasta in salted water as the packet says.", "Meanwhile cut the chicken into strips, season and brown it in the oil for 6–7 minutes.", "Drain the pasta, keeping a splash of the water, and toss it with the pesto and that splash.", "Add the chicken, chopped tomato and rocket, and finish with the parmesan."]
+    }
+  },
+  {
+    "id": "pasta-tomate-albahaca",
+    "es": "Pasta con tomate y albahaca",
+    "en": "Pasta with tomato and basil",
+    "servings": 2, "prep": 5, "cook": 12,
+    "meal": ["lunch", "dinner"],
+    "ingredients": [["pasta", 180], ["tomate_tri", 400], ["ajo", 8], ["aceite", 15], ["albahaca", 8], ["parmesano", 20], ["sal", 0], ["guindilla", 0]],
+    "steps": {
+      "es": ["Pon a cocer la pasta.", "Dora el ajo laminado en el aceite sin que se queme, añade el tomate, sal y una pizca de chile, y cuece 10 minutos.", "Mezcla la pasta escurrida con la salsa y la albahaca rota con las manos.", "Sirve con el parmesano."],
+      "en": ["Put the pasta on to cook.", "Gently fry the sliced garlic in the oil without burning it, add the tomatoes, salt and a pinch of chilli, and simmer for 10 minutes.", "Toss the drained pasta with the sauce and the torn basil.", "Serve with the parmesan."]
+    }
+  },
+  {
+    "id": "espaguetis-ajo-gambas",
+    "es": "Espaguetis al ajillo con gambas",
+    "en": "Garlic prawn spaghetti",
+    "servings": 2, "prep": 5, "cook": 12,
+    "meal": ["lunch", "dinner"],
+    "ingredients": [["pasta", 180], ["gambas", 250], ["ajo", 12], ["aceite", 20], ["perejil", 8], ["limon", 10], ["guindilla", 0], ["sal", 0]],
+    "steps": {
+      "es": ["Cuece los espaguetis.", "Calienta el aceite con el ajo laminado y la guindilla hasta que el ajo empiece a dorarse.", "Añade las gambas y saltéalas 2 minutos, hasta que cambien de color.", "Incorpora la pasta con un poco de su agua, el limón y el perejil, y mezcla bien."],
+      "en": ["Cook the spaghetti.", "Warm the oil with the sliced garlic and chilli until the garlic starts to colour.", "Add the prawns and fry for 2 minutes, until they turn pink.", "Toss in the pasta with a splash of its water, the lemon juice and the parsley."]
+    }
+  },
+  {
+    "id": "salmon-teriyaki-arroz",
+    "es": "Salmón teriyaki con arroz y brócoli",
+    "en": "Teriyaki salmon with rice and broccoli",
+    "servings": 2, "prep": 5, "cook": 15,
+    "meal": ["lunch", "dinner"],
+    "ingredients": [["arroz", 140], ["salmon", 300], ["brocoli", 200], ["salsa_soja", 30], ["miel", 15], ["jengibre", 5], ["ajo", 5], ["sesamo", 6]],
+    "steps": {
+      "es": ["Cuece el arroz y, en los últimos 5 minutos, el brócoli al vapor encima o aparte.", "Mezcla la soja, la miel, el jengibre y el ajo rallados.", "Marca el salmón en una sartén caliente 3 minutos por la piel y 2 por el otro lado.", "Echa la salsa y deja que espese 1 minuto, bañando el pescado. Sirve con el arroz, el brócoli y el sésamo."],
+      "en": ["Cook the rice and steam the broccoli for the last 5 minutes.", "Mix the soy sauce, honey, grated ginger and garlic.", "Sear the salmon in a hot pan, 3 minutes skin side down and 2 on the other side.", "Pour in the sauce and let it thicken for 1 minute, spooning it over the fish. Serve with the rice, broccoli and sesame."]
+    }
+  },
+  {
+    "id": "pollo-curry-coco",
+    "es": "Pollo al curry con coco y espinacas",
+    "en": "Coconut chicken curry with spinach",
+    "servings": 3, "prep": 10, "cook": 20,
+    "meal": ["lunch", "dinner"],
+    "ingredients": [["pollo", 450], ["cebolla", 120], ["ajo", 8], ["jengibre", 10], ["leche_coco", 400], ["tomate_tri", 200], ["espinacas", 100], ["arroz", 210], ["aceite", 10], ["curry", 0], ["sal", 0]],
+    "steps": {
+      "es": ["Pon a cocer el arroz.", "Sofríe la cebolla picada en el aceite 4 minutos; añade el ajo, el jengibre y 2 cucharadas de curry y remueve 1 minuto.", "Añade el pollo en dados y dóralo 3 minutos.", "Vierte la leche de coco y el tomate, sala y cuece 10 minutos. Al final añade las espinacas hasta que se ablanden. Sirve con el arroz."],
+      "en": ["Put the rice on to cook.", "Fry the chopped onion in the oil for 4 minutes; add the garlic, ginger and 2 tablespoons of curry powder and stir for 1 minute.", "Add the diced chicken and brown it for 3 minutes.", "Pour in the coconut milk and tomatoes, season and simmer for 10 minutes. Stir in the spinach until wilted. Serve with the rice."]
+    }
+  },
+  {
+    "id": "wok-pollo-verduras-fideos",
+    "es": "Wok de pollo, verduras y fideos",
+    "en": "Chicken and vegetable noodle stir-fry",
+    "servings": 2, "prep": 10, "cook": 10,
+    "meal": ["lunch", "dinner"],
+    "ingredients": [["fideos_huevo", 120], ["pollo", 300], ["pimiento_rojo", 120], ["zanahoria", 100], ["calabacin", 150], ["cebolla", 80], ["salsa_soja", 30], ["aceite_sesamo", 8], ["aceite", 10], ["jengibre", 5], ["ajo", 5]],
+    "steps": {
+      "es": ["Cuece los fideos el tiempo del paquete y escúrrelos.", "Corta el pollo y las verduras en tiras finas.", "Saltea el pollo en el aceite a fuego fuerte 4 minutos; añade el ajo, el jengibre y las verduras y saltea 3 minutos más.", "Añade los fideos, la soja y el aceite de sésamo y mezcla 1 minuto."],
+      "en": ["Cook the noodles as the packet says and drain.", "Cut the chicken and vegetables into thin strips.", "Stir-fry the chicken in the oil over high heat for 4 minutes; add the garlic, ginger and vegetables and cook 3 more minutes.", "Add the noodles, soy sauce and sesame oil and toss for 1 minute."]
+    }
+  },
+  {
+    "id": "tacos-pollo-pico-gallo",
+    "es": "Tacos de pollo con pico de gallo",
+    "en": "Chicken tacos with pico de gallo",
+    "servings": 2, "prep": 10, "cook": 10,
+    "meal": ["lunch", "dinner"],
+    "ingredients": [["tortilla_maiz", 180], ["pollo", 300], ["tomate", 150], ["cebolla", 50], ["cilantro", 8], ["lima", 15], ["aguacate", 100], ["aceite", 8], ["comino", 0], ["pimenton", 0], ["sal", 0]],
+    "steps": {
+      "es": ["Pica el tomate, la cebolla y el cilantro y mézclalos con la mitad de la lima y sal: es el pico de gallo.", "Corta el pollo en tiras, sazónalo con comino, pimentón y sal y dóralo en el aceite 6–7 minutos.", "Calienta las tortillas en una sartén seca.", "Rellénalas con el pollo, el pico de gallo y el aguacate, y riega con el resto de la lima."],
+      "en": ["Chop the tomato, onion and coriander and mix with half the lime juice and salt: that's the pico de gallo.", "Cut the chicken into strips, season with cumin, paprika and salt and fry in the oil for 6–7 minutes.", "Warm the tortillas in a dry pan.", "Fill them with the chicken, pico de gallo and avocado, and squeeze over the rest of the lime."]
+    }
+  },
+  {
+    "id": "burrito-bowl-vegano",
+    "es": "Burrito bowl vegano",
+    "en": "Vegan burrito bowl",
+    "servings": 2, "prep": 10, "cook": 15,
+    "meal": ["lunch", "dinner"],
+    "ingredients": [["arroz", 140], ["alubias_negras", 250], ["maiz", 150], ["tomate", 150], ["aguacate", 100], ["cebolla", 40], ["cilantro", 8], ["lima", 15], ["comino", 0], ["sal", 0]],
+    "steps": {
+      "es": ["Cuece el arroz y mézclalo con la mitad de la lima y el cilantro picado.", "Calienta las alubias con el maíz, una pizca de comino y sal.", "Pica el tomate y la cebolla.", "Monta los cuencos con el arroz, las alubias, el maíz, el tomate, la cebolla y el aguacate, y termina con el resto de la lima."],
+      "en": ["Cook the rice and stir in half the lime juice and the chopped coriander.", "Warm the beans with the sweetcorn, a pinch of cumin and salt.", "Dice the tomato and onion.", "Build the bowls with the rice, beans, corn, tomato, onion and avocado, and finish with the rest of the lime."]
+    }
+  },
+  {
+    "id": "hamburguesa-casera",
+    "es": "Hamburguesa casera con queso",
+    "en": "Homemade cheeseburger",
+    "servings": 2, "prep": 10, "cook": 10,
+    "meal": ["lunch", "dinner"],
+    "ingredients": [["ternera_picada", 300], ["pan_hamburguesa", 120], ["cheddar", 40], ["lechuga", 40], ["tomate", 100], ["cebolla", 30], ["mostaza", 10], ["sal", 0], ["pimienta", 0]],
+    "steps": {
+      "es": ["Salpimienta la carne y forma dos hamburguesas un poco más anchas que el pan, sin apretarlas demasiado.", "Ásalas en una sartén muy caliente 3–4 minutos por lado; pon el queso encima el último minuto.", "Tuesta el pan.", "Monta con la mostaza, la lechuga, el tomate y la cebolla."],
+      "en": ["Season the beef and shape two patties a little wider than the buns, without packing them too tight.", "Cook in a very hot pan for 3–4 minutes a side; add the cheese for the last minute.", "Toast the buns.", "Build with the mustard, lettuce, tomato and onion."]
+    }
+  },
+  {
+    "id": "pollo-limon-patatas",
+    "es": "Pollo al limón con patatas asadas",
+    "en": "Lemon chicken with roast potatoes",
+    "servings": 2, "prep": 10, "cook": 25,
+    "meal": ["lunch", "dinner"],
+    "ingredients": [["pollo", 350], ["patata", 400], ["limon", 30], ["ajo", 8], ["aceite", 15], ["romero", 0], ["sal", 0], ["pimienta", 0]],
+    "steps": {
+      "es": ["Calienta el horno (o la freidora de aire) a 200 °C.", "Corta las patatas en gajos y mézclalas con la mitad del aceite, sal y romero; ásalas 10 minutos.", "Corta el pollo en trozos y mézclalo con el limón, el ajo picado, el resto del aceite y pimienta.", "Añádelo a la bandeja y asa todo junto 15 minutos más, hasta que el pollo esté hecho."],
+      "en": ["Heat the oven (or air fryer) to 200 °C.", "Cut the potatoes into wedges and toss with half the oil, salt and rosemary; roast for 10 minutes.", "Cut the chicken into pieces and mix with the lemon juice, chopped garlic, the rest of the oil and pepper.", "Add it to the tray and roast everything for 15 more minutes, until the chicken is cooked."]
+    }
+  },
+  {
+    "id": "bacalao-papillote-verduras",
+    "es": "Bacalao en papillote con verduras",
+    "en": "Cod en papillote with vegetables",
+    "servings": 2, "prep": 10, "cook": 15,
+    "meal": ["lunch", "dinner"],
+    "ingredients": [["bacalao", 350], ["calabacin", 200], ["zanahoria", 100], ["puerro", 100], ["aceite", 10], ["limon", 15], ["eneldo", 0], ["sal", 0]],
+    "steps": {
+      "es": ["Calienta el horno a 200 °C.", "Corta las verduras en bastones finos y repártelas sobre dos hojas de papel de horno.", "Pon encima el bacalao, sal, eneldo, el limón y el aceite, y cierra los paquetes.", "Hornea 12–15 minutos y abre en la mesa."],
+      "en": ["Heat the oven to 200 °C.", "Cut the vegetables into thin batons and divide them between two sheets of baking paper.", "Lay the cod on top with salt, dill, the lemon juice and the oil, and seal the parcels.", "Bake for 12–15 minutes and open at the table."]
+    }
+  },
+  {
+    "id": "dal-lentejas-rojas",
+    "es": "Dal de lentejas rojas con coco",
+    "en": "Red lentil dal with coconut",
+    "servings": 3, "prep": 10, "cook": 20,
+    "meal": ["lunch", "dinner"],
+    "ingredients": [["lentejas_rojas", 210], ["cebolla", 120], ["ajo", 8], ["jengibre", 10], ["tomate_tri", 200], ["leche_coco", 200], ["espinacas", 100], ["aceite", 10], ["curry", 0], ["comino", 0], ["curcuma", 0], ["sal", 0]],
+    "steps": {
+      "es": ["Sofríe la cebolla picada en el aceite 4 minutos; añade el ajo, el jengibre y las especias y remueve 1 minuto.", "Añade las lentejas lavadas, el tomate y 600 ml de agua.", "Cuece 15 minutos removiendo de vez en cuando, hasta que las lentejas se deshagan.", "Añade la leche de coco y las espinacas, sala y deja 2 minutos más."],
+      "en": ["Fry the chopped onion in the oil for 4 minutes; add the garlic, ginger and spices and stir for 1 minute.", "Add the rinsed lentils, the tomatoes and 600 ml of water.", "Simmer for 15 minutes, stirring now and then, until the lentils break down.", "Stir in the coconut milk and spinach, season and cook 2 more minutes."]
+    }
+  },
+  {
+    "id": "garbanzos-espinacas-rapidos",
+    "es": "Garbanzos con espinacas rápidos",
+    "en": "Quick chickpeas with spinach",
+    "servings": 2, "prep": 5, "cook": 12,
+    "meal": ["lunch", "dinner"],
+    "ingredients": [["garbanzos", 400], ["espinacas", 200], ["ajo", 8], ["tomate_tri", 100], ["pan", 30], ["aceite", 15], ["pimenton", 0], ["comino", 0], ["sal", 0]],
+    "steps": {
+      "es": ["Fríe el pan en dados y el ajo en el aceite hasta que estén dorados; sácalos y machácalos con el pimentón y el comino.", "En el mismo aceite, rehoga las espinacas hasta que se ablanden.", "Añade los garbanzos escurridos, el tomate, la picada y un chorrito de agua.", "Cuece 5 minutos y sala."],
+      "en": ["Fry the bread cubes and garlic in the oil until golden; take them out and pound them with the paprika and cumin.", "In the same oil, wilt the spinach.", "Add the drained chickpeas, the tomatoes, the bread paste and a splash of water.", "Simmer for 5 minutes and season."]
+    }
+  },
+  {
+    "id": "ensalada-quinoa-feta",
+    "es": "Ensalada de quinoa con feta y pepino",
+    "en": "Quinoa salad with feta and cucumber",
+    "servings": 2, "prep": 10, "cook": 15,
+    "meal": ["lunch", "dinner"],
+    "ingredients": [["quinoa", 120], ["pepino", 150], ["tomate", 150], ["feta", 80], ["cebolla", 30], ["perejil", 10], ["aceite", 15], ["limon", 15], ["sal", 0]],
+    "steps": {
+      "es": ["Lava la quinoa y cuécela en el doble de agua 12–15 minutos; déjala enfriar.", "Corta el pepino y el tomate en dados y la cebolla muy fina.", "Mezcla todo con el feta desmigado y el perejil.", "Aliña con el aceite, el limón y sal."],
+      "en": ["Rinse the quinoa and simmer it in twice its volume of water for 12–15 minutes; let it cool.", "Dice the cucumber and tomato and slice the onion thinly.", "Toss with the crumbled feta and parsley.", "Dress with the oil, lemon juice and salt."]
+    }
+  },
+  {
+    "id": "poke-salmon",
+    "es": "Poke de salmón y aguacate",
+    "en": "Salmon and avocado poke bowl",
+    "servings": 2, "prep": 15, "cook": 15,
+    "meal": ["lunch", "dinner"],
+    "ingredients": [["arroz", 140], ["salmon", 250], ["aguacate", 120], ["edamame", 100], ["pepino", 100], ["mango", 100], ["salsa_soja", 25], ["aceite_sesamo", 5], ["sesamo", 6]],
+    "steps": {
+      "es": ["Cuece el arroz y déjalo templar.", "Corta el salmón en dados (usa salmón congelado previamente o apto para crudo) y mézclalo con la soja y el aceite de sésamo.", "Cuece el edamame 3 minutos.", "Monta los cuencos con el arroz, el salmón, el aguacate, el pepino, el mango y el edamame, y espolvorea el sésamo."],
+      "en": ["Cook the rice and let it cool slightly.", "Dice the salmon (use previously frozen or sushi-grade fish) and mix with the soy sauce and sesame oil.", "Boil the edamame for 3 minutes.", "Build the bowls with the rice, salmon, avocado, cucumber, mango and edamame, and sprinkle with sesame."]
+    }
+  },
+  {
+    "id": "buddha-bowl-boniato-garbanzos",
+    "es": "Buddha bowl de boniato y garbanzos asados",
+    "en": "Roast sweet potato and chickpea buddha bowl",
+    "servings": 2, "prep": 10, "cook": 25,
+    "meal": ["lunch", "dinner"],
+    "ingredients": [["boniato", 400], ["garbanzos", 300], ["kale", 80], ["aguacate", 100], ["tahini", 30], ["limon", 15], ["aceite", 15], ["pimenton", 0], ["comino", 0], ["sal", 0]],
+    "steps": {
+      "es": ["Calienta el horno a 210 °C.", "Corta el boniato en dados y mézclalo con los garbanzos secos, el aceite, el pimentón, el comino y sal; ásalo 25 minutos.", "Mezcla el tahini con el limón y agua hasta tener una salsa fluida.", "Sirve sobre el kale con el aguacate y la salsa por encima."],
+      "en": ["Heat the oven to 210 °C.", "Dice the sweet potato and toss with the dried chickpeas, oil, paprika, cumin and salt; roast for 25 minutes.", "Whisk the tahini with the lemon juice and water into a pourable sauce.", "Serve over the kale with the avocado and the sauce on top."]
+    }
+  },
+  {
+    "id": "tofu-crujiente-cacahuete",
+    "es": "Tofu crujiente con salsa de cacahuete y fideos",
+    "en": "Crispy tofu with peanut sauce and noodles",
+    "servings": 2, "prep": 10, "cook": 15,
+    "meal": ["lunch", "dinner"],
+    "ingredients": [["tofu", 400], ["maicena", 15], ["aceite", 15], ["fideos_arroz", 120], ["brocoli", 200], ["crema_cacahuete", 30], ["salsa_soja", 25], ["lima", 15], ["cebolleta", 20]],
+    "steps": {
+      "es": ["Seca bien el tofu, córtalo en dados y rebózalo en la maicena.", "Dóralo en el aceite 8–10 minutos, dándole vueltas, hasta que esté crujiente.", "Mientras, hidrata los fideos y cuece el brócoli 3 minutos.", "Mezcla la crema de cacahuete, la soja, la lima y agua caliente; mézclalo todo y termina con la cebolleta."],
+      "en": ["Pat the tofu dry, dice it and coat it in the cornflour.", "Fry it in the oil for 8–10 minutes, turning, until crisp.", "Meanwhile soak the noodles and boil the broccoli for 3 minutes.", "Whisk the peanut butter, soy sauce, lime juice and hot water; toss everything together and top with the spring onion."]
+    }
+  },
+  {
+    "id": "tortilla-francesa-espinacas-queso",
+    "es": "Tortilla francesa de espinacas y queso",
+    "en": "Spinach and cheese omelette",
+    "servings": 1, "prep": 3, "cook": 5,
+    "meal": ["breakfast", "dinner"],
+    "ingredients": [["huevo", 120], ["espinacas", 50], ["queso_fresco", 40], ["aceite", 5], ["sal", 0], ["pimienta", 0]],
+    "steps": {
+      "es": ["Rehoga las espinacas en la sartén con el aceite 1 minuto.", "Bate los huevos con sal y pimienta y viértelos sobre las espinacas.", "Cuando empiece a cuajar, pon el queso en una mitad y dobla la tortilla.", "Deja 1 minuto más y sirve."],
+      "en": ["Wilt the spinach in the pan with the oil for 1 minute.", "Beat the eggs with salt and pepper and pour them over the spinach.", "When it starts to set, put the cheese on one half and fold.", "Cook 1 more minute and serve."]
+    }
+  },
+  {
+    "id": "crema-calabacin",
+    "es": "Crema de calabacín",
+    "en": "Creamy courgette soup",
+    "servings": 4, "prep": 10, "cook": 20,
+    "meal": ["lunch", "dinner"],
+    "ingredients": [["calabacin", 800], ["puerro", 150], ["patata", 200], ["caldo_verduras", 600], ["queso_fresco", 60], ["aceite", 15], ["sal", 0], ["pimienta", 0]],
+    "steps": {
+      "es": ["Pocha el puerro en el aceite 5 minutos.", "Añade el calabacín y la patata troceados y el caldo.", "Cuece 15 minutos, hasta que la patata esté tierna.", "Tritura con el queso, salpimienta y ajusta el espesor con más caldo si hace falta."],
+      "en": ["Soften the leek in the oil for 5 minutes.", "Add the chopped courgette, potato and the stock.", "Simmer for 15 minutes, until the potato is tender.", "Blend with the cheese, season and thin with more stock if needed."]
+    }
+  },
+  {
+    "id": "gazpacho",
+    "es": "Gazpacho andaluz",
+    "en": "Andalusian gazpacho",
+    "servings": 4, "prep": 15, "cook": 0, "rest": 60,
+    "meal": ["lunch", "dinner", "snack"],
+    "ingredients": [["tomate", 1000], ["pepino", 150], ["pimiento_verde", 80], ["ajo", 5], ["pan", 40], ["aceite", 40], ["vinagre", 20], ["sal", 0], ["agua", 0]],
+    "steps": {
+      "es": ["Trocea los tomates, el pepino pelado, el pimiento y el ajo.", "Tritúralo todo con el pan, el vinagre y sal hasta que quede fino.", "Añade el aceite en hilo con la batidora en marcha para que emulsione.", "Cuélalo si lo quieres muy fino, ajusta con agua fría y enfríalo al menos 1 hora."],
+      "en": ["Roughly chop the tomatoes, peeled cucumber, pepper and garlic.", "Blend everything with the bread, vinegar and salt until smooth.", "Drizzle in the oil with the blender running so it emulsifies.", "Strain it if you like it very smooth, thin with cold water and chill for at least an hour."]
+    }
+  },
+  {
+    "id": "ensalada-cesar-pollo",
+    "es": "Ensalada César ligera con pollo",
+    "en": "Light chicken Caesar salad",
+    "servings": 2, "prep": 10, "cook": 10,
+    "meal": ["lunch", "dinner"],
+    "ingredients": [["pollo", 250], ["lechuga", 200], ["pan", 50], ["parmesano", 25], ["yogur_griego", 60], ["mostaza", 5], ["limon", 10], ["ajo", 3], ["aceite", 10], ["sal", 0], ["pimienta", 0]],
+    "steps": {
+      "es": ["Salpimienta el pollo y hazlo a la plancha con la mitad del aceite 5–6 minutos por lado; córtalo en tiras.", "Tuesta el pan en dados con el resto del aceite para hacer picatostes.", "Mezcla el yogur, la mostaza, el limón, el ajo rallado y la mitad del parmesano: es la salsa.", "Mezcla la lechuga con la salsa y pon encima el pollo, los picatostes y el resto del parmesano."],
+      "en": ["Season the chicken and griddle it with half the oil for 5–6 minutes a side; slice it.", "Toast the bread cubes in the rest of the oil to make croutons.", "Mix the yogurt, mustard, lemon juice, grated garlic and half the parmesan for the dressing.", "Toss the lettuce with the dressing and top with the chicken, croutons and remaining parmesan."]
+    }
+  },
+  {
+    "id": "wrap-falafel-tahini",
+    "es": "Wrap de falafel con salsa de tahini",
+    "en": "Falafel wrap with tahini sauce",
+    "servings": 2, "prep": 10, "cook": 10,
+    "meal": ["lunch", "dinner"],
+    "ingredients": [["tortilla_trigo", 120], ["falafel", 160], ["tahini", 20], ["yogur_soja", 60], ["limon", 10], ["lechuga", 60], ["tomate", 100], ["pepino", 80], ["cebolla", 20], ["sal", 0]],
+    "steps": {
+      "es": ["Calienta los falafel en el horno o la freidora de aire 8–10 minutos.", "Mezcla el tahini, el yogur, el limón y sal.", "Corta la lechuga, el tomate, el pepino y la cebolla.", "Calienta las tortillas, unta la salsa, añade las verduras y los falafel y enrolla."],
+      "en": ["Warm the falafel in the oven or air fryer for 8–10 minutes.", "Mix the tahini, yogurt, lemon juice and salt.", "Slice the lettuce, tomato, cucumber and onion.", "Warm the tortillas, spread the sauce, add the vegetables and falafel and roll up."]
+    }
+  },
+  {
+    "id": "fajitas-pollo",
+    "es": "Fajitas de pollo",
+    "en": "Chicken fajitas",
+    "servings": 2, "prep": 10, "cook": 10,
+    "meal": ["lunch", "dinner"],
+    "ingredients": [["tortilla_trigo", 160], ["pollo", 300], ["pimiento_rojo", 120], ["pimiento_verde", 100], ["cebolla", 100], ["aceite", 10], ["yogur_griego", 60], ["lima", 10], ["comino", 0], ["pimenton", 0], ["guindilla", 0], ["sal", 0]],
+    "steps": {
+      "es": ["Corta el pollo, los pimientos y la cebolla en tiras.", "Saltea el pollo en el aceite a fuego fuerte con las especias y sal 4 minutos.", "Añade las verduras y saltea 4–5 minutos más; termina con la lima.", "Sirve en las tortillas calientes con el yogur."],
+      "en": ["Slice the chicken, peppers and onion into strips.", "Stir-fry the chicken in the oil over high heat with the spices and salt for 4 minutes.", "Add the vegetables and cook 4–5 more minutes; finish with the lime.", "Serve in the warm tortillas with the yogurt."]
+    }
+  },
+  {
+    "id": "huevos-rotos-jamon-horno",
+    "es": "Huevos rotos con jamón (al horno)",
+    "en": "Broken eggs with ham and baked potatoes",
+    "servings": 2, "prep": 5, "cook": 25,
+    "meal": ["lunch", "dinner"],
+    "ingredients": [["patata", 400], ["aceite", 15], ["huevo", 240], ["jamon", 50], ["sal", 0], ["pimenton", 0]],
+    "steps": {
+      "es": ["Calienta el horno o la freidora de aire a 200 °C.", "Corta las patatas en láminas finas, mézclalas con el aceite y sal y ásalas 20 minutos, hasta que estén doradas.", "Fríe o haz a la plancha los huevos con la yema líquida.", "Pon los huevos sobre las patatas, rómpelos y añade el jamón y una pizca de pimentón."],
+      "en": ["Heat the oven or air fryer to 200 °C.", "Slice the potatoes thinly, toss with the oil and salt and roast for 20 minutes, until golden.", "Fry the eggs, keeping the yolks runny.", "Lay the eggs on the potatoes, break them up and add the ham and a pinch of paprika."]
+    }
+  },
+  {
+    "id": "pizza-tortilla-express",
+    "es": "Pizza exprés en tortilla",
+    "en": "Tortilla pizza in minutes",
+    "servings": 1, "prep": 3, "cook": 8,
+    "meal": ["lunch", "dinner"],
+    "ingredients": [["tortilla_trigo", 60], ["tomate_salsa", 50], ["mozzarella", 60], ["champinones", 40], ["jamon_york", 40], ["albahaca", 3], ["oregano", 0]],
+    "steps": {
+      "es": ["Calienta el horno o la freidora de aire a 200 °C.", "Unta la salsa de tomate sobre la tortilla.", "Reparte la mozzarella, los champiñones laminados, el jamón y el orégano.", "Hornea 6–8 minutos, hasta que el borde esté crujiente, y termina con la albahaca."],
+      "en": ["Heat the oven or air fryer to 200 °C.", "Spread the tomato sauce over the tortilla.", "Top with the mozzarella, sliced mushrooms, ham and oregano.", "Bake for 6–8 minutes until the edge is crisp, and finish with the basil."]
+    }
+  },
+  {
+    "id": "sopa-miso-tofu",
+    "es": "Sopa de miso con tofu",
+    "en": "Miso soup with tofu",
+    "servings": 2, "prep": 5, "cook": 8,
+    "meal": ["lunch", "dinner"],
+    "ingredients": [["miso", 40], ["tofu_sedoso", 200], ["champinones", 60], ["espinacas", 60], ["cebolleta", 20], ["agua", 0]],
+    "steps": {
+      "es": ["Calienta 700 ml de agua con los champiñones laminados 3 minutos.", "Baja el fuego (que no hierva) y disuelve el miso con un poco del caldo.", "Añade el tofu en dados y las espinacas y deja 1 minuto.", "Sirve con la cebolleta picada."],
+      "en": ["Heat 700 ml of water with the sliced mushrooms for 3 minutes.", "Lower the heat so it doesn't boil and dissolve the miso in a little of the broth.", "Add the diced tofu and spinach and leave 1 minute.", "Serve with the chopped spring onion."]
+    }
+  },
+  {
+    "id": "chili-sin-carne",
+    "es": "Chili sin carne con soja texturizada",
+    "en": "Chilli sin carne with textured soy",
+    "servings": 4, "prep": 10, "cook": 25,
+    "meal": ["lunch", "dinner"],
+    "ingredients": [["soja_texturizada", 120], ["alubias_negras", 400], ["tomate_tri", 400], ["cebolla", 150], ["pimiento_rojo", 150], ["maiz", 150], ["ajo", 8], ["aceite", 15], ["arroz", 240], ["comino", 0], ["pimenton", 0], ["guindilla", 0], ["sal", 0]],
+    "steps": {
+      "es": ["Hidrata la soja en agua caliente 10 minutos y escúrrela bien. Pon a cocer el arroz.", "Sofríe la cebolla, el pimiento y el ajo picados en el aceite 5 minutos.", "Añade la soja y las especias y dora 3 minutos.", "Incorpora el tomate, las alubias y el maíz, sala y cuece 15 minutos. Sirve con el arroz."],
+      "en": ["Soak the soy in hot water for 10 minutes and squeeze it dry. Put the rice on.", "Fry the chopped onion, pepper and garlic in the oil for 5 minutes.", "Add the soy and spices and brown for 3 minutes.", "Stir in the tomatoes, beans and corn, season and simmer for 15 minutes. Serve with the rice."]
+    }
+  },
+  {
+    "id": "pollo-ajillo",
+    "es": "Pollo al ajillo",
+    "en": "Garlic chicken",
+    "servings": 2, "prep": 5, "cook": 15,
+    "meal": ["lunch", "dinner"],
+    "ingredients": [["pollo", 400], ["ajo", 20], ["aceite", 20], ["caldo_pollo", 100], ["limon", 10], ["perejil", 8], ["guindilla", 0], ["sal", 0]],
+    "steps": {
+      "es": ["Corta el pollo en trozos, sálalo y dóralo en el aceite 6–8 minutos.", "Añade los ajos laminados y la guindilla y remueve hasta que el ajo se dore.", "Echa el caldo y el limón y deja reducir 5 minutos.", "Termina con el perejil picado."],
+      "en": ["Cut the chicken into pieces, salt it and brown it in the oil for 6–8 minutes.", "Add the sliced garlic and chilli and stir until the garlic is golden.", "Pour in the stock and lemon juice and reduce for 5 minutes.", "Finish with the chopped parsley."]
+    }
+  },
+  {
+    "id": "cuscus-verduras-garbanzos",
+    "es": "Cuscús de verduras y garbanzos",
+    "en": "Vegetable and chickpea couscous",
+    "servings": 2, "prep": 10, "cook": 10,
+    "meal": ["lunch", "dinner"],
+    "ingredients": [["cuscus", 140], ["garbanzos", 240], ["calabacin", 150], ["pimiento_rojo", 100], ["cebolla", 60], ["caldo_verduras", 200], ["aceite", 15], ["perejil", 8], ["comino", 0], ["canela", 0], ["sal", 0]],
+    "steps": {
+      "es": ["Calienta el caldo, viértelo sobre el cuscús, tapa y deja 5 minutos; suéltalo con un tenedor.", "Saltea la cebolla, el pimiento y el calabacín en dados en el aceite 6 minutos.", "Añade los garbanzos, el comino y una pizca de canela y sal, y calienta 2 minutos.", "Mezcla con el cuscús y el perejil."],
+      "en": ["Heat the stock, pour it over the couscous, cover and leave 5 minutes; fluff with a fork.", "Fry the diced onion, pepper and courgette in the oil for 6 minutes.", "Add the chickpeas, cumin, a pinch of cinnamon and salt, and warm through for 2 minutes.", "Mix with the couscous and parsley."]
+    }
+  },
+  {
+    "id": "tempeh-teriyaki-brocoli",
+    "es": "Tempeh teriyaki con brócoli",
+    "en": "Teriyaki tempeh with broccoli",
+    "servings": 2, "prep": 5, "cook": 12,
+    "meal": ["lunch", "dinner"],
+    "ingredients": [["tempeh", 300], ["brocoli", 250], ["arroz", 140], ["salsa_soja", 30], ["sirope_arce", 15], ["jengibre", 5], ["ajo", 5], ["aceite", 10], ["sesamo", 6]],
+    "steps": {
+      "es": ["Cuece el arroz.", "Corta el tempeh en láminas y dóralo en el aceite 3 minutos por lado.", "Añade el brócoli con un chorrito de agua, tapa y deja 4 minutos.", "Mezcla la soja, el sirope, el jengibre y el ajo, échalo y deja que glasee 1 minuto. Sirve con el arroz y el sésamo."],
+      "en": ["Cook the rice.", "Slice the tempeh and brown it in the oil for 3 minutes a side.", "Add the broccoli with a splash of water, cover and cook 4 minutes.", "Mix the soy sauce, maple syrup, ginger and garlic, pour it in and let it glaze for 1 minute. Serve with the rice and sesame."]
+    }
+  },
+  {
+    "id": "ensalada-alubias-atun",
+    "es": "Ensalada de alubias con atún",
+    "en": "White bean and tuna salad",
+    "servings": 2, "prep": 10, "cook": 0,
+    "meal": ["lunch", "dinner"],
+    "ingredients": [["alubias_blancas", 400], ["atun", 160], ["tomate", 150], ["pimiento_rojo", 80], ["cebolla", 40], ["perejil", 8], ["aceite", 15], ["vinagre", 10], ["sal", 0]],
+    "steps": {
+      "es": ["Escurre y enjuaga las alubias; escurre el atún.", "Pica el tomate, el pimiento y la cebolla.", "Mézclalo todo con el perejil.", "Aliña con el aceite, el vinagre y sal."],
+      "en": ["Drain and rinse the beans; drain the tuna.", "Chop the tomato, pepper and onion.", "Toss everything with the parsley.", "Dress with the oil, vinegar and salt."]
+    }
+  },
+  {
+    "id": "hummus-casero",
+    "es": "Hummus casero",
+    "en": "Homemade hummus",
+    "servings": 6, "prep": 10, "cook": 0,
+    "meal": ["snack"],
+    "ingredients": [["garbanzos", 400], ["tahini", 40], ["limon", 30], ["ajo", 5], ["aceite", 20], ["comino", 0], ["sal", 0], ["agua", 0]],
+    "steps": {
+      "es": ["Escurre los garbanzos guardando un poco del líquido.", "Tritúralos con el tahini, el limón, el ajo, el comino y sal.", "Añade el líquido o agua fría poco a poco hasta que quede cremoso.", "Sirve con el aceite por encima; se conserva 4 días en la nevera."],
+      "en": ["Drain the chickpeas, keeping a little of the liquid.", "Blend them with the tahini, lemon juice, garlic, cumin and salt.", "Add the liquid or cold water a little at a time until creamy.", "Serve drizzled with the oil; it keeps 4 days in the fridge."]
+    }
+  },
+  {
+    "id": "crema-lentejas-zanahoria",
+    "es": "Crema de lentejas rojas y zanahoria",
+    "en": "Red lentil and carrot soup",
+    "servings": 4, "prep": 10, "cook": 20,
+    "meal": ["lunch", "dinner"],
+    "ingredients": [["lentejas_rojas", 200], ["zanahoria", 300], ["cebolla", 120], ["ajo", 6], ["caldo_verduras", 900], ["leche_coco", 100], ["aceite", 15], ["comino", 0], ["sal", 0]],
+    "steps": {
+      "es": ["Sofríe la cebolla y el ajo picados en el aceite 4 minutos.", "Añade la zanahoria en rodajas, las lentejas lavadas, el comino y el caldo.", "Cuece 18 minutos, hasta que todo esté tierno.", "Tritura con la leche de coco y ajusta de sal."],
+      "en": ["Fry the chopped onion and garlic in the oil for 4 minutes.", "Add the sliced carrots, rinsed lentils, cumin and the stock.", "Simmer for 18 minutes, until everything is soft.", "Blend with the coconut milk and season."]
+    }
+  },
+  {
+    "id": "pisto-con-huevo",
+    "es": "Pisto rápido con huevo",
+    "en": "Quick Spanish ratatouille with egg",
+    "servings": 2, "prep": 10, "cook": 20,
+    "meal": ["lunch", "dinner"],
+    "ingredients": [["calabacin", 300], ["berenjena", 200], ["pimiento_rojo", 150], ["cebolla", 120], ["tomate_tri", 300], ["aceite", 20], ["huevo", 120], ["sal", 0]],
+    "steps": {
+      "es": ["Corta todas las verduras en dados pequeños.", "Pocha la cebolla y el pimiento en el aceite 5 minutos; añade la berenjena y el calabacín y cocina 8 minutos.", "Añade el tomate y sal y deja 5 minutos más.", "Casca los huevos encima, tapa y deja hasta que cuajen."],
+      "en": ["Dice all the vegetables small.", "Soften the onion and pepper in the oil for 5 minutes; add the aubergine and courgette and cook 8 minutes.", "Add the tomatoes and salt and cook 5 more minutes.", "Crack the eggs on top, cover and cook until set."]
+    }
+  },
+  {
+    "id": "arroz-frito-huevo-guisantes",
+    "es": "Arroz frito con huevo y guisantes",
+    "en": "Egg fried rice with peas",
+    "servings": 2, "prep": 5, "cook": 10,
+    "meal": ["lunch", "dinner"],
+    "ingredients": [["arroz", 140], ["huevo", 120], ["guisantes", 100], ["zanahoria", 80], ["jamon_york", 60], ["cebolleta", 30], ["salsa_soja", 20], ["aceite", 15]],
+    "steps": {
+      "es": ["Usa arroz cocido del día anterior (o cuécelo y déjalo enfriar bien).", "Saltea la zanahoria en dados y la cebolleta en el aceite 3 minutos; añade los guisantes y el jamón en dados.", "Aparta todo a un lado, cuaja los huevos batidos y rómpelos.", "Añade el arroz y la soja y saltea a fuego fuerte 3 minutos."],
+      "en": ["Use day-old cooked rice (or cook it and let it cool completely).", "Stir-fry the diced carrot and spring onion in the oil for 3 minutes; add the peas and diced ham.", "Push everything to one side, scramble the beaten eggs and break them up.", "Add the rice and soy sauce and stir-fry over high heat for 3 minutes."]
+    }
+  },
+  {
+    "id": "mousse-chocolate-tofu",
+    "es": "Mousse de chocolate con tofu sedoso",
+    "en": "Silken tofu chocolate mousse",
+    "servings": 4, "prep": 10, "cook": 0, "rest": 60,
+    "meal": ["dessert", "snack"],
+    "ingredients": [["tofu_sedoso", 400], ["cacao", 25], ["sirope_arce", 50], ["frambuesas", 80], ["vainilla", 0]],
+    "steps": {
+      "es": ["Escurre el tofu.", "Tritúralo con el cacao, el sirope y la vainilla hasta que quede liso.", "Reparte en 4 vasitos y enfría al menos 1 hora.", "Sirve con las frambuesas."],
+      "en": ["Drain the tofu.", "Blend it with the cocoa, maple syrup and vanilla until smooth.", "Divide between 4 small glasses and chill for at least an hour.", "Serve with the raspberries."]
+    }
+  },
+  {
+    "id": "bizcocho-taza-avena-platano",
+    "es": "Bizcocho en taza de avena y plátano",
+    "en": "Banana oat mug cake",
+    "servings": 1, "prep": 3, "cook": 2,
+    "meal": ["breakfast", "dessert", "snack"],
+    "ingredients": [["avena", 30], ["platano", 60], ["huevo", 60], ["cacao", 8], ["leche", 30]],
+    "steps": {
+      "es": ["Chafa el plátano en una taza grande.", "Añade el huevo, la leche, la avena y el cacao y mezcla bien.", "Cocina en el microondas a máxima potencia 90 segundos–2 minutos, hasta que suba y esté firme.", "Deja templar 1 minuto antes de comer."],
+      "en": ["Mash the banana in a large mug.", "Add the egg, milk, oats and cocoa and mix well.", "Microwave on full power for 90 seconds to 2 minutes, until risen and set.", "Let it cool for a minute before eating."]
+    }
+  },
+  {
+    "id": "helado-platano-cacao",
+    "es": "Helado de plátano y cacao",
+    "en": "Banana and cocoa nice cream",
+    "servings": 2, "prep": 5, "cook": 0, "rest": 240,
+    "meal": ["dessert", "snack"],
+    "ingredients": [["platano", 300], ["cacao", 10], ["crema_cacahuete", 20]],
+    "steps": {
+      "es": ["Pela los plátanos, córtalos en rodajas y congélalos al menos 4 horas.", "Tritúralos congelados con el cacao, parando para bajar lo que se pegue a las paredes.", "Cuando quede cremoso, sirve con la crema de cacahuete por encima."],
+      "en": ["Peel, slice and freeze the bananas for at least 4 hours.", "Blend them frozen with the cocoa, stopping to scrape down the sides.", "Once creamy, serve with the peanut butter on top."]
+    }
+  },
+  {
+    "id": "manzana-asada-yogur",
+    "es": "Manzana asada con canela y yogur",
+    "en": "Baked apple with cinnamon and yogurt",
+    "servings": 1, "prep": 3, "cook": 4,
+    "meal": ["dessert", "snack"],
+    "ingredients": [["manzana", 180], ["yogur_griego", 100], ["nueces", 10], ["miel", 8], ["canela", 0]],
+    "steps": {
+      "es": ["Corta la manzana en dados, ponla en un cuenco con canela y tapa.", "Cocínala en el microondas 3–4 minutos, hasta que esté blanda.", "Sírvela templada sobre el yogur con las nueces y la miel."],
+      "en": ["Dice the apple, put it in a bowl with cinnamon and cover.", "Microwave for 3–4 minutes until soft.", "Serve it warm over the yogurt with the walnuts and honey."]
+    }
+  },
+  {
+    "id": "bolitas-datiles-avena",
+    "es": "Bolitas energéticas de dátiles y avena",
+    "en": "Date and oat energy balls",
+    "servings": 6, "prep": 15, "cook": 0, "rest": 30,
+    "meal": ["snack", "dessert"],
+    "ingredients": [["datiles", 150], ["avena", 80], ["almendras", 60], ["cacao", 15], ["chia", 10]],
+    "steps": {
+      "es": ["Deshuesa los dátiles (si están duros, remójalos 10 minutos en agua caliente).", "Tritura las almendras, añade los dátiles, la avena, el cacao y la chía y tritura hasta que la masa se pegue.", "Forma 12 bolitas con las manos húmedas.", "Enfríalas 30 minutos; aguantan una semana en la nevera."],
+      "en": ["Pit the dates (soak them in hot water for 10 minutes if they're dry).", "Blitz the almonds, then add the dates, oats, cocoa and chia and blend until it sticks together.", "Roll into 12 balls with damp hands.", "Chill for 30 minutes; they keep a week in the fridge."]
+    }
+  },
+  {
+    "id": "garbanzos-crujientes",
+    "es": "Garbanzos crujientes especiados",
+    "en": "Crispy spiced chickpeas",
+    "servings": 3, "prep": 5, "cook": 25,
+    "meal": ["snack"],
+    "ingredients": [["garbanzos", 400], ["aceite", 10], ["pimenton", 0], ["comino", 0], ["sal", 0]],
+    "steps": {
+      "es": ["Escurre los garbanzos y sécalos muy bien con papel.", "Mézclalos con el aceite, el pimentón, el comino y sal.", "Ásalos a 200 °C (horno o freidora de aire) 20–25 minutos, removiendo a mitad, hasta que estén crujientes."],
+      "en": ["Drain the chickpeas and dry them very well with kitchen paper.", "Toss with the oil, paprika, cumin and salt.", "Roast at 200 °C (oven or air fryer) for 20–25 minutes, shaking halfway, until crunchy."]
+    }
+  },
+  {
+    "id": "salmon-horno-esparragos",
+    "es": "Salmón al horno con espárragos y limón",
+    "en": "Roast salmon with asparagus and lemon",
+    "servings": 2, "prep": 5, "cook": 15,
+    "meal": ["lunch", "dinner"],
+    "ingredients": [["salmon", 300], ["esparragos", 250], ["patata", 300], ["aceite", 10], ["limon", 15], ["eneldo", 0], ["sal", 0], ["pimienta", 0]],
+    "steps": {
+      "es": ["Calienta el horno a 210 °C. Corta las patatas en rodajas finas y ásalas 5 minutos con la mitad del aceite.", "Añade a la bandeja los espárragos y el salmón con el resto del aceite, sal y pimienta.", "Hornea 10–12 minutos.", "Riega con el limón y el eneldo antes de servir."],
+      "en": ["Heat the oven to 210 °C. Slice the potatoes thinly and roast for 5 minutes with half the oil.", "Add the asparagus and salmon to the tray with the rest of the oil, salt and pepper.", "Roast for 10–12 minutes.", "Squeeze over the lemon and scatter with dill before serving."]
+    }
+  },
+  {
+    "id": "solomillo-cerdo-mostaza",
+    "es": "Solomillo de cerdo a la mostaza",
+    "en": "Pork tenderloin with mustard sauce",
+    "servings": 2, "prep": 5, "cook": 15,
+    "meal": ["lunch", "dinner"],
+    "ingredients": [["cerdo", 350], ["mostaza", 20], ["nata", 80], ["champinones", 150], ["aceite", 10], ["arroz", 120], ["sal", 0], ["pimienta", 0]],
+    "steps": {
+      "es": ["Pon a cocer el arroz.", "Corta el solomillo en medallones, salpimiéntalo y dóralo en el aceite 2–3 minutos por lado; resérvalo.", "En la misma sartén saltea los champiñones laminados 3 minutos.", "Añade la mostaza y la nata, remueve hasta que espese y devuelve la carne 2 minutos. Sirve con el arroz."],
+      "en": ["Put the rice on to cook.", "Cut the tenderloin into medallions, season and brown in the oil for 2–3 minutes a side; set aside.", "In the same pan fry the sliced mushrooms for 3 minutes.", "Stir in the mustard and cream until it thickens and return the pork for 2 minutes. Serve with the rice."]
+    }
+  }
+]

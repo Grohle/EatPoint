@@ -55,6 +55,22 @@ class RecipeDBO extends HiveObject {
   @HiveField(11)
   final String? imagePath;
 
+  // EatPoint: how to make it, one step per entry. Null on older records.
+  @HiveField(12)
+  final List<String>? steps;
+
+  // EatPoint: rough minutes of preparing and of cooking. Null = not given.
+  @HiveField(13)
+  final int? prepMinutes;
+
+  @HiveField(14)
+  final int? cookMinutes;
+
+  // EatPoint: the code of the database recipe this one was saved from
+  // (`eatpoint-recipe:<slug>`), so the cookbook can show it as saved.
+  @HiveField(15)
+  final String? sourceCode;
+
   RecipeDBO({
     required this.id,
     required this.name,
@@ -67,6 +83,10 @@ class RecipeDBO extends HiveObject {
     required this.servingsCount,
     required this.tags,
     required this.imagePath,
+    this.steps,
+    this.prepMinutes,
+    this.cookMinutes,
+    this.sourceCode,
   });
 
   factory RecipeDBO.fromJson(Map<String, dynamic> json) =>

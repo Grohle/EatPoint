@@ -28,13 +28,17 @@ class RecipeDBOAdapter extends TypeAdapter<RecipeDBO> {
       servingsCount: (fields[8] as num?)?.toInt(),
       tags: (fields[9] as List?)?.cast<String>(),
       imagePath: fields[11] as String?,
+      steps: (fields[12] as List?)?.cast<String>(),
+      prepMinutes: (fields[13] as num?)?.toInt(),
+      cookMinutes: (fields[14] as num?)?.toInt(),
+      sourceCode: fields[15] as String?,
     );
   }
 
   @override
   void write(BinaryWriter writer, RecipeDBO obj) {
     writer
-      ..writeByte(11)
+      ..writeByte(15)
       ..writeByte(0)
       ..write(obj.id)
       ..writeByte(1)
@@ -56,7 +60,15 @@ class RecipeDBOAdapter extends TypeAdapter<RecipeDBO> {
       ..writeByte(9)
       ..write(obj.tags)
       ..writeByte(11)
-      ..write(obj.imagePath);
+      ..write(obj.imagePath)
+      ..writeByte(12)
+      ..write(obj.steps)
+      ..writeByte(13)
+      ..write(obj.prepMinutes)
+      ..writeByte(14)
+      ..write(obj.cookMinutes)
+      ..writeByte(15)
+      ..write(obj.sourceCode);
   }
 
   @override
@@ -90,6 +102,10 @@ RecipeDBO _$RecipeDBOFromJson(Map<String, dynamic> json) => RecipeDBO(
   servingsCount: (json['servingsCount'] as num?)?.toInt(),
   tags: (json['tags'] as List<dynamic>?)?.map((e) => e as String).toList(),
   imagePath: json['imagePath'] as String?,
+  steps: (json['steps'] as List<dynamic>?)?.map((e) => e as String).toList(),
+  prepMinutes: (json['prepMinutes'] as num?)?.toInt(),
+  cookMinutes: (json['cookMinutes'] as num?)?.toInt(),
+  sourceCode: json['sourceCode'] as String?,
 );
 
 Map<String, dynamic> _$RecipeDBOToJson(RecipeDBO instance) => <String, dynamic>{
@@ -104,4 +120,8 @@ Map<String, dynamic> _$RecipeDBOToJson(RecipeDBO instance) => <String, dynamic>{
   'servingsCount': instance.servingsCount,
   'tags': instance.tags,
   'imagePath': instance.imagePath,
+  'steps': instance.steps,
+  'prepMinutes': instance.prepMinutes,
+  'cookMinutes': instance.cookMinutes,
+  'sourceCode': instance.sourceCode,
 };
