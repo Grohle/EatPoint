@@ -113,6 +113,36 @@ class MenuFoodMatcher {
 
   /// How well [query] matches [candidate], 0..1: shared words over the
   /// words of the longer of the two.
+  /// EatPoint: the food database's best food for [name]. Its name counts
+  /// whole or up to its first comma or bracket ("Ajo" of "Ajo, crudo"), and
+  /// trailing words the database lacks are dropped down to two ("Salsa de
+  /// soja baja en sal" finds "Salsa de soja"). [exact] when the name
+  /// matches fully with nothing dropped.
+  ({FoodDbEntry entry, bool exact})? _databaseMatch(String name) {
+    final db = FoodDatabase.instance;
+    if (db == null) return null;
+    final all = key(name).split(' ').where((w) => w.isNotEmpty).toList();
+    var words = all;
+    while (words.isNotEmpty) {
+      final query = words.join(' ');
+      final entry = db.bestMatch(query, languageCode: languageCode);
+      if (entry != null) {
+        final full = entry.name(languageCode);
+        final head = full.split(RegExp(r'[,(]')).first;
+        final s = [
+          score(query, key(full)),
+          score(query, key(head)),
+        ].reduce((a, b) => a > b ? a : b);
+        if (s >= 0.6) {
+          return (entry: entry, exact: s >= 0.99 && words.length == all.length);
+        }
+      }
+      if (words.length <= 2) break;
+      words = words.sublist(0, words.length - 1);
+    }
+    return null;
+  }
+
   static double score(String query, String candidate) {
     final q = query.split(' ').where((w) => w.length > 1).toSet();
     final c = candidate.split(' ').where((w) => w.length > 1).toSet();
@@ -154,25 +184,28 @@ class MenuFoodMatcher {
     }
     // EatPoint's own food list, with full nutrition and no network.
     final core = FoodKnowledge.instance?.matchFood(food.name);
-    if (core != null) {
-      final meal = core.toMealEntity(languageCode);
+    final coreMeal = core?.toMealEntity(languageCode);
+    // EatPoint: a food of the downloaded database named exactly so wins
+    // over a looser match in the list ("Queso feta" is feta, not any
+    // cheese).
+    final fromDb = _databaseMatch(food.name);
+    final coreExact =
+        coreMeal != null && score(k, key(coreMeal.name ?? '')) >= 0.99;
+    if (coreMeal != null && (coreExact || fromDb == null || !fromDb.exact)) {
       return MatchedFood(
         food,
         // A free-from version keeps its name ("Leche sin lactosa").
-        _freeFrom.hasMatch(key(food.name)) ? meal.withName(food.name) : meal,
+        _freeFrom.hasMatch(key(food.name))
+            ? coreMeal.withName(food.name)
+            : coreMeal,
         MatchOrigin.database,
       );
     }
     // The downloaded food database, also offline.
-    final entry = FoodDatabase.instance?.bestMatch(
-      food.name,
-      languageCode: languageCode,
-    );
-    if (entry != null &&
-        score(k, key(entry.name(languageCode))) >= 0.6) {
+    if (fromDb != null) {
       return MatchedFood(
         food,
-        entry.toMealEntity(languageCode),
+        fromDb.entry.toMealEntity(languageCode),
         MatchOrigin.database,
       );
     }

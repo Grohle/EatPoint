@@ -9,6 +9,7 @@ import 'package:opennutritracker/core/utils/plaintext_destination_guard.dart';
 import 'package:opennutritracker/features/add_meal/util/meal_photo_encoder.dart';
 import 'package:opennutritracker/features/label_scan/data/remote_nutrition_extractor.dart';
 import 'package:opennutritracker/features/menu_import/domain/imported_menu.dart';
+import 'package:opennutritracker/features/menu_import/domain/imported_recipe.dart';
 import 'package:opennutritracker/features/menu_import/domain/menu_text_parser.dart';
 
 /// Reads a menu with the AI provider the user configured for AI
@@ -52,6 +53,39 @@ class RemoteMenuExtractor {
       '"protein100", "fat100": your best estimate per 100 g}]}]}]}. Fill '
       'every meal of every day.';
 
+  /// EatPoint: the JSON a recipe is answered in, shared by reading one and
+  /// writing one.
+  static String _recipeJson(String language) =>
+      'Answer with one JSON object and nothing else: {"name": the recipe '
+      'name in $language, "description": one short sentence or null, '
+      '"servings": number of servings, "prep_minutes": minutes of '
+      'preparing, "cook_minutes": minutes of cooking (0 if none), '
+      '"rest_minutes": minutes it waits in the fridge, oven or freezer '
+      'without work, or 0, "tags": up to 4 short tags in $language (meal, '
+      'diet, cuisine), "ingredients":[{"name": one simple ingredient in '
+      '$language, as sold (e.g. "Pechuga de pollo", "Tomate triturado"), '
+      '"grams": grams for the WHOLE recipe (convert pieces, cups, spoons '
+      'and ml to grams with typical weights), "kcal100", "carbs100", '
+      '"protein100", "fat100": your best estimate per 100 g of that raw '
+      'ingredient}], "to_taste": [ingredients added to taste with no '
+      'amount, such as salt, pepper or spices, in $language], "steps": '
+      '[the method in $language, one clear step per entry, in order]}.';
+
+  /// EatPoint: reads one recipe from a text or a photo.
+  static String recipePrompt(String language) =>
+      'Below is a recipe (a text, a web page\'s text or a photo of a book, '
+      'a card or a screen). Extract it. ${_recipeJson(language)} Keep the '
+      'source\'s ingredients, amounts and method; translate them to '
+      '$language if needed; do not add ingredients that are not in it. '
+      'Estimate times when the source does not give them.';
+
+  /// EatPoint: writes one recipe to the user's idea.
+  static String recipeIdeaPrompt(String language) =>
+      'Write one tasty, practical home recipe that follows the IDEA below '
+      'exactly (servings, time, diet and ingredients it mentions). Prefer '
+      'everyday supermarket ingredients and quick methods. '
+      '${_recipeJson(language)}';
+
   final _log = Logger('RemoteMenuExtractor');
   final http.Client _client;
   final AiCredentialStorage _credentials;
@@ -71,12 +105,41 @@ class RemoteMenuExtractor {
   Future<ImportedMenu> generate(String brief, List<String> mealNames) =>
       _extract(mealNames, text: brief, generate: true);
 
+  /// EatPoint: one recipe read from [text] (a recipe or a web page's
+  /// text), answered in [language] ("Spanish", "English"…).
+  Future<ImportedRecipe> recipeFromText(String text, String language) async =>
+      parseRecipe(
+        await _ask('${recipePrompt(language)}\n\nSOURCE:\n$text', null),
+      );
+
+  /// EatPoint: one recipe read from a photo.
+  Future<ImportedRecipe> recipeFromPhoto(
+    String imagePath,
+    String language,
+  ) async => parseRecipe(await _ask(recipePrompt(language), imagePath));
+
+  /// EatPoint: one recipe written to the user's [idea].
+  Future<ImportedRecipe> recipeFromIdea(String idea, String language) async =>
+      parseRecipe(
+        await _ask('${recipeIdeaPrompt(language)}\n\nIDEA:\n$idea', null),
+      );
+
   Future<ImportedMenu> _extract(
     List<String> mealNames, {
     String? text,
     String? imagePath,
     bool generate = false,
   }) async {
+    final instruction = [
+      generate ? generatePrompt(mealNames) : prompt(mealNames),
+      if (text != null) generate ? '\n\nBRIEF:\n$text' : '\n\nSOURCE:\n$text',
+    ].join();
+    return parseResponse(await _ask(instruction, imagePath));
+  }
+
+  /// Sends [instruction] (and the photo at [imagePath]) to the provider
+  /// the user set up, and returns its answer.
+  Future<String> _ask(String instruction, String? imagePath) async {
     final selection = await _credentials.readSelection();
     if (selection == null) {
       throw RemoteExtractionException(RemoteExtractionFailure.notConfigured);
@@ -101,10 +164,6 @@ class RemoteMenuExtractor {
       }
       image = (mediaType: photo.mediaType, data: base64Encode(photo.bytes));
     }
-    final instruction = [
-      generate ? generatePrompt(mealNames) : prompt(mealNames),
-      if (text != null) generate ? '\n\nBRIEF:\n$text' : '\n\nSOURCE:\n$text',
-    ].join();
     final String answer;
     try {
       answer = switch (selection.provider) {
@@ -153,7 +212,7 @@ class RemoteMenuExtractor {
         e.toString(),
       );
     }
-    return parseResponse(answer);
+    return answer;
   }
 
   Future<String> _anthropic(
@@ -366,5 +425,91 @@ class RemoteMenuExtractor {
       );
     }
     return ImportedMenu(days);
+  }
+
+  /// EatPoint: reads the model's recipe JSON. Tolerates text around the
+  /// object and drops values that cannot be right.
+  static ImportedRecipe parseRecipe(String text) {
+    final start = text.indexOf('{');
+    final end = text.lastIndexOf('}');
+    if (start < 0 || end <= start) {
+      throw RemoteExtractionException(RemoteExtractionFailure.badResponse);
+    }
+    final Object? decoded;
+    try {
+      decoded = jsonDecode(text.substring(start, end + 1));
+    } on FormatException {
+      throw RemoteExtractionException(RemoteExtractionFailure.badResponse);
+    }
+    if (decoded is! Map) {
+      throw RemoteExtractionException(RemoteExtractionFailure.badResponse);
+    }
+    double? number(Object? v, double max) {
+      final d = v is num
+          ? v.toDouble()
+          : v is String
+          ? double.tryParse(v.replaceAll(',', '.'))
+          : null;
+      return d == null || !d.isFinite || d < 0 || d > max ? null : d;
+    }
+
+    int? minutes(Object? v) => number(v, 2880)?.round();
+    String? line(Object? v, [int max = 400]) {
+      final t = v is String ? v.trim() : null;
+      return t == null || t.isEmpty || t.length > max ? null : t;
+    }
+
+    List<String> lines(Object? v, int max) => [
+      if (v is List)
+        for (final e in v) ?line(e, max),
+    ];
+
+    final name = line(decoded['name'], 120);
+    final ingredients = <ImportedFood>[];
+    final raw = decoded['ingredients'];
+    if (raw is List) {
+      for (final f in raw) {
+        if (f is! Map) continue;
+        final foodName = line(f['name'], 120);
+        if (foodName == null) continue;
+        final grams = number(f['grams'], 10000);
+        final kcal = number(f['kcal100'], 900);
+        final carbs = number(f['carbs100'], 100);
+        final protein = number(f['protein100'], 100);
+        final fat = number(f['fat100'], 100);
+        ingredients.add(
+          ImportedFood(
+            name: foodName,
+            amount: grams != null && grams > 0 ? grams : null,
+            unit: grams != null && grams > 0 ? 'g' : null,
+            per100:
+                kcal != null && carbs != null && protein != null && fat != null
+                ? ImportedNutrients(
+                    kcal: kcal,
+                    carbs: carbs,
+                    protein: protein,
+                    fat: fat,
+                  )
+                : null,
+          ),
+        );
+      }
+    }
+    if (name == null || ingredients.isEmpty) {
+      throw RemoteExtractionException(RemoteExtractionFailure.badResponse);
+    }
+    final servings = number(decoded['servings'], 50)?.round();
+    return ImportedRecipe(
+      name: name,
+      description: line(decoded['description']),
+      servings: servings == null || servings < 1 ? null : servings,
+      prepMinutes: minutes(decoded['prep_minutes']),
+      cookMinutes: minutes(decoded['cook_minutes']),
+      restMinutes: minutes(decoded['rest_minutes']),
+      tags: lines(decoded['tags'], 40).take(6).toList(),
+      ingredients: ingredients,
+      toTaste: lines(decoded['to_taste'], 60),
+      steps: lines(decoded['steps'], 1000),
+    );
   }
 }

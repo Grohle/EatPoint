@@ -5730,5 +5730,127 @@
   "shoppingSyncFailed": "Couldn't sync right now; it will try again shortly.",
   "@shoppingSyncFailed": {
     "description": "Shopping list sync error"
+  },
+  "aiRecipeTitle": "Recipe with AI",
+  "@aiRecipeTitle": {
+    "description": "AI recipe tool title"
+  },
+  "aiRecipeIntro": "Paste a recipe or a recipe page's link, take a photo of one, or describe what you fancy. The AI writes it out, EatPoint finds each ingredient, and you check it in the editor before saving.",
+  "@aiRecipeIntro": {
+    "description": "AI recipe tool intro"
+  },
+  "aiRecipeModeText": "Text or link",
+  "@aiRecipeModeText": {
+    "description": "AI recipe source"
+  },
+  "aiRecipeModePhoto": "Photo",
+  "@aiRecipeModePhoto": {
+    "description": "AI recipe source"
+  },
+  "aiRecipeModeIdea": "Idea",
+  "@aiRecipeModeIdea": {
+    "description": "AI recipe source"
+  },
+  "aiRecipeTextHint": "Paste a recipe, or the link to one",
+  "@aiRecipeTextHint": {
+    "description": "AI recipe text hint"
+  },
+  "aiRecipePaste": "Paste",
+  "@aiRecipePaste": {
+    "description": "Paste button"
+  },
+  "aiRecipeCamera": "Camera",
+  "@aiRecipeCamera": {
+    "description": "Take a photo"
+  },
+  "aiRecipeGallery": "Gallery",
+  "@aiRecipeGallery": {
+    "description": "Choose a photo"
+  },
+  "aiRecipeIdeaHint": "e.g. a quick vegan dinner with chickpeas",
+  "@aiRecipeIdeaHint": {
+    "description": "AI recipe idea hint"
+  },
+  "aiRecipeWishQuick": "Under 20 min",
+  "@aiRecipeWishQuick": {
+    "description": "AI recipe wish"
+  },
+  "aiRecipeWishProtein": "High protein",
+  "@aiRecipeWishProtein": {
+    "description": "AI recipe wish"
+  },
+  "aiRecipeWishLight": "Light",
+  "@aiRecipeWishLight": {
+    "description": "AI recipe wish"
+  },
+  "aiRecipeCreate": "Create recipe",
+  "@aiRecipeCreate": {
+    "description": "AI recipe action"
+  },
+  "aiRecipeWorking": "The AI is preparing the recipe…",
+  "@aiRecipeWorking": {
+    "description": "AI recipe progress"
+  },
+  "aiRecipeMatching": "Finding each ingredient…",
+  "@aiRecipeMatching": {
+    "description": "AI recipe progress"
+  },
+  "aiRecipeNotSet": "Set up an AI provider (a free Google Gemini key works) to create recipes with AI.",
+  "@aiRecipeNotSet": {
+    "description": "AI recipe without AI"
+  },
+  "aiRecipeSetUp": "Set up AI",
+  "@aiRecipeSetUp": {
+    "description": "AI recipe action"
+  },
+  "aiRecipeConfirmBody": "Only this text, the linked page's text or the photo is sent to the AI provider you set up. Your diary and profile stay on the phone.",
+  "@aiRecipeConfirmBody": {
+    "description": "AI recipe consent"
+  },
+  "aiRecipeLinkFailed": "Couldn't open that link. Paste the recipe's text instead.",
+  "@aiRecipeLinkFailed": {
+    "description": "AI recipe link error"
+  },
+  "aiRecipeFoundMine": "Your foods",
+  "@aiRecipeFoundMine": {
+    "description": "Where an ingredient was found"
+  },
+  "aiRecipeFoundDb": "Food database",
+  "@aiRecipeFoundDb": {
+    "description": "Where an ingredient was found"
+  },
+  "aiRecipeFoundEstimate": "AI estimate",
+  "@aiRecipeFoundEstimate": {
+    "description": "Where an ingredient was found"
+  },
+  "aiRecipeNotFound": "Not found",
+  "@aiRecipeNotFound": {
+    "description": "Ingredient not found"
+  },
+  "aiRecipeMissing": "{count} ingredients weren't found: add them in the editor.",
+  "@aiRecipeMissing": {
+    "description": "AI recipe missing ingredients",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "aiRecipeSteps": "{count} steps",
+  "@aiRecipeSteps": {
+    "description": "Number of steps",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "aiRecipeReview": "Review and save",
+  "@aiRecipeReview": {
+    "description": "AI recipe action"
+  },
+  "aiRecipeAgain": "Try again",
+  "@aiRecipeAgain": {
+    "description": "AI recipe action"
   }
 }

@@ -10,6 +10,7 @@ import 'package:opennutritracker/core/utils/navigation_options.dart';
 import 'package:opennutritracker/features/add_meal/domain/entity/meal_entity.dart';
 import 'package:opennutritracker/features/edit_meal/presentation/edit_meal_screen.dart';
 import 'package:opennutritracker/features/recipes/presentation/bloc/recipes_bloc.dart';
+import 'package:opennutritracker/features/recipes/presentation/screens/ai_recipe_screen.dart';
 import 'package:opennutritracker/features/recipes/presentation/screens/recipe_catalogue_screen.dart';
 import 'package:opennutritracker/features/recipes/presentation/screens/recipe_detail_screen.dart';
 import 'package:opennutritracker/features/recipes/presentation/widgets/custom_meals_tab.dart';
@@ -97,6 +98,17 @@ class _RecipesPageState extends State<RecipesPage>
                   ],
                 ),
               ),
+              // EatPoint: read or write a recipe with AI.
+              PopupMenuItem(
+                value: _RecipesAction.aiRecipe,
+                child: Row(
+                  children: [
+                    const Icon(Icons.auto_awesome),
+                    const SizedBox(width: Dimens.spacing12),
+                    Text(S.of(context).aiRecipeTitle),
+                  ],
+                ),
+              ),
               PopupMenuItem(
                 value: _RecipesAction.newCustomMeal,
                 child: Row(
@@ -168,6 +180,11 @@ class _RecipesPageState extends State<RecipesPage>
     switch (action) {
       case _RecipesAction.newRecipe:
         await Navigator.of(context).pushNamed(NavigationOptions.recipeBuilderRoute);
+        _bloc.add(const LoadRecipesEvent());
+      case _RecipesAction.aiRecipe:
+        await Navigator.of(context).push(
+          MaterialPageRoute(builder: (_) => const AiRecipeScreen()),
+        );
         _bloc.add(const LoadRecipesEvent());
       case _RecipesAction.newCustomMeal:
         await Navigator.of(context).pushNamed(
@@ -470,6 +487,15 @@ class _RecipesPageState extends State<RecipesPage>
                 label: Text(S.of(context).recipeCatalogueBrowse),
               ),
             ),
+            const SizedBox(height: Dimens.spacing8),
+            Semantics(
+              identifier: 'recipes-ai-recipe',
+              child: OutlinedButton.icon(
+                onPressed: () => _onAddSelected(context, _RecipesAction.aiRecipe),
+                icon: const Icon(Icons.auto_awesome),
+                label: Text(S.of(context).aiRecipeTitle),
+              ),
+            ),
           ],
         ),
       ),
@@ -477,4 +503,4 @@ class _RecipesPageState extends State<RecipesPage>
   }
 }
 
-enum _RecipesAction { newRecipe, newCustomMeal, importRecipe }
+enum _RecipesAction { newRecipe, aiRecipe, newCustomMeal, importRecipe }

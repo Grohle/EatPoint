@@ -21,6 +21,12 @@ import 'package:opennutritracker/features/recipes/domain/catalogue_recipe.dart';
 import 'package:opennutritracker/features/recipes/presentation/bloc/recipe_builder_bloc.dart';
 import 'package:opennutritracker/features/recipes/presentation/screens/recipe_builder_screen.dart';
 import 'package:opennutritracker/features/recipes/presentation/screens/recipe_catalogue_screen.dart';
+import 'package:opennutritracker/features/recipes/presentation/screens/ai_recipe_screen.dart';
+import 'package:opennutritracker/features/menu_import/data/menu_food_matcher.dart';
+import 'package:opennutritracker/features/menu_import/data/remote_menu_extractor.dart';
+import 'package:opennutritracker/features/menu_import/domain/imported_recipe.dart';
+import 'package:opennutritracker/core/utils/ai_credential_storage.dart';
+import 'package:http/http.dart' as http;
 import 'package:opennutritracker/features/sync/data/household_store.dart';
 import 'package:opennutritracker/features/sync/domain/household.dart';
 import 'package:opennutritracker/features/sync/domain/sync_backend.dart';
@@ -52,6 +58,97 @@ class _Repo extends Fake implements RecipeRepository {
 class _NoRecipes extends Fake implements RecipeDataSource {
   @override
   RecipeDBO? getRecipeById(String id) => null;
+}
+
+class _NoCredentials extends Fake implements AiCredentialStorage {}
+
+/// A Spanish recipe Gemini wrote to "cena vegana rápida con garbanzos y
+/// espinacas", kept to render the screen without the network.
+const _geminiAnswer = r'''{
+  "name": "Garbanzos salteados con espinacas",
+  "description": "Una cena vegana rápida, nutritiva y llena de sabor lista en pocos minutos.",
+  "servings": 2,
+  "prep_minutes": 5,
+  "cook_minutes": 10,
+  "rest_minutes": 0,
+  "tags": [
+    "Cena",
+    "Vegana",
+    "Rápida",
+    "Saludable"
+  ],
+  "ingredients": [
+    {
+      "name": "Garbanzos cocidos de bote",
+      "grams": 400,
+      "kcal100": 90,
+      "carbs100": 13.0,
+      "protein100": 6.0,
+      "fat100": 2.2
+    },
+    {
+      "name": "Espinacas frescas",
+      "grams": 150,
+      "kcal100": 23,
+      "carbs100": 3.6,
+      "protein100": 2.9,
+      "fat100": 0.4
+    },
+    {
+      "name": "Cebolla",
+      "grams": 80,
+      "kcal100": 40,
+      "carbs100": 9.0,
+      "protein100": 1.1,
+      "fat100": 0.1
+    },
+    {
+      "name": "Ajo",
+      "grams": 10,
+      "kcal100": 149,
+      "carbs100": 33.0,
+      "protein100": 6.4,
+      "fat100": 0.5
+    },
+    {
+      "name": "Aceite de oliva virgen extra",
+      "grams": 20,
+      "kcal100": 884,
+      "carbs100": 0.0,
+      "protein100": 0.0,
+      "fat100": 100.0
+    },
+    {
+      "name": "Tomate triturado",
+      "grams": 100,
+      "kcal100": 32,
+      "carbs100": 5.0,
+      "protein100": 1.5,
+      "fat100": 0.2
+    }
+  ],
+  "to_taste": [
+    "Sal",
+    "Pimienta negra molida",
+    "Comino en polvo",
+    "Pimentón dulce"
+  ],
+  "steps": [
+    "Pica finamente la cebolla y el ajo.",
+    "Calienta el aceite de oliva en una sartén grande a fuego medio y sofríe la cebolla y el ajo durante 3 minutos hasta que estén tiernos.",
+    "Añade el tomate triturado, el comino y el pimentón dulce, y cocina el sofrito durante 2 minutos.",
+    "Incorpora los garbanzos enjuagados y escurridos, y remueve bien para que absorban los sabores.",
+    "Agrega las espinacas frescas poco a poco y saltea durante 3 o 4 minutos hasta que reduzcan su volumen.",
+    "Salpimienta al gusto y sirve caliente."
+  ]
+}''';
+
+class _CannedExtractor extends RemoteMenuExtractor {
+  _CannedExtractor() : super(http.Client(), _NoCredentials());
+
+  @override
+  Future<ImportedRecipe> recipeFromIdea(String idea, String language) async =>
+      RemoteMenuExtractor.parseRecipe(_geminiAnswer);
 }
 
 /// EatPoint 0.7: the cookbook, a recipe, a copy in the editor, and the
@@ -218,6 +315,43 @@ void main() {
       await tester.drag(find.byType(Scrollable).first, const Offset(0, -300));
       await tester.pumpAndSettle();
       await capture(tester, '$tag/recipe_editor_steps');
+    }, skip: !screenshotsEnabled);
+
+    testWidgets('recipe with AI ($tag)', (tester) async {
+      await loadAppFonts();
+      usePhone(tester);
+      await tester.pumpWidget(
+        app(
+          locale,
+          AiRecipeScreen(
+            extractor: _CannedExtractor(),
+            matcher: MenuFoodMatcher(searchDatabases: false, languageCode: tag),
+          ),
+        ),
+      );
+      await settle(tester);
+      await tester.tap(id('ai-recipe-source'));
+      await tester.tap(find.byIcon(Icons.lightbulb_outline));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.descendant(
+          of: id('ai-recipe-idea'),
+          matching: find.byType(TextField),
+        ),
+        tag == 'es'
+            ? 'Cena vegana rápida con garbanzos y espinacas'
+            : 'Quick vegan dinner with chickpeas and spinach',
+      );
+      await tester.tap(id('ai-recipe-wish-quick'));
+      await tester.pumpAndSettle();
+      await capture(tester, '$tag/ai_recipe_idea');
+      await tester.tap(id('ai-recipe-create'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byType(FilledButton).last);
+      await settle(tester);
+      await tester.drag(find.byType(Scrollable).first, const Offset(0, -520));
+      await tester.pumpAndSettle();
+      await capture(tester, '$tag/ai_recipe_result');
     }, skip: !screenshotsEnabled);
 
     testWidgets('shopping list of any week ($tag)', (tester) async {
