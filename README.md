@@ -55,7 +55,9 @@ with the people you live with, and keep everything on your phone.
 | **Overspending spread over the day** | If a meal goes over on carbs, protein or fat, the extra can be taken off the meals still ahead that day, so the day stays on budget. What you planned stays as planned; this only applies to what you actually eat. You can turn it off. |
 | **Two-way amount entry** | When you log a food, the grams and points fields stay in sync. Typing points fills in practical grams for a kitchen scale (to 1 g under 30 g, 5 g up to 150 g, 10 g above), and a strip shows how the serving fits the meal. |
 | **Points in the daily summary** | Home shows the points left, each macro against its budget, and each meal's points. The original calorie view is one tap away. |
-| **Weekly menu and calendar** | Plan each day meal by meal from dishes you've logged or saved before, log a planned meal in one tap (and unlog it if it was a mistake), edit any meal with suggestions for what it still lacks, delete a meal, a food or a day by swiping it away (the shopping list follows), copy days and weeks, and see the whole month in a calendar: tap a day to slide up everyone's meals, or long-press several days to delete, plan, copy or mark them as a trip. |
+| **Menu: plan and diary in one tab** | The week's days on top, and each meal is one card: what you planned (from dishes you've logged or saved before, logged in one tap and unlogged if it was a mistake, edited with suggestions for what it still lacks) and, below it, the diary's own section for that meal with all its options (edit, copy, delete, share by QR, import, sort, drag between meals). Swipe a meal, a food or a day away to delete it (the shopping list follows). One "Plan the menu" button gathers generating, importing, copying days and weeks, sharing and reminders. The shopping list is the round button in the middle of the bottom bar. |
+| **Calendar** | The whole month at a glance: tap a day to slide up everyone's meals and open one in the menu, or long-press several days to delete, plan, copy or mark them as a trip. |
+| **Menu generator** | Fills days and meals for you, on the phone or with AI, following your points and diet: with the foods you always have in a meal (milk or bread at breakfast), without repeating a food the same day or the next, with an optional efficient basket (fewer products, leftovers for lunch), and for anyone in the household. |
 | **Menu and recipe importer** | Paste a menu as text or a table copied from a spreadsheet, open a text or CSV file, or take a photo. EatPoint finds the days, meals and foods (in English or Spanish), matches each food to your own foods or the food databases, and fills in amounts that fit each meal's points. Everything can be checked and changed before it goes into the menu. |
 | **Shopping list** | Built from the week's menus, merged per ingredient and grouped by aisle, with a circle for each person who needs an item and the usual pack sizes to buy. Tick items off, add your own, share as text or export as CSV. |
 | **Travel mode** | For days away from home: one tap on Home pauses the menu, the shopping list and their reminders (and, if you like, household sync and per-meal budgets), so you only log what you eat. It can start and end on dates you choose. |
@@ -87,25 +89,37 @@ data. To bring your diary over, export it from OpenNutriTracker and import it in
     <td align="center" width="25%"><img alt="Today's points card: a ring with the points left, carb, protein and fat points against their budgets, and each meal's points used out of its budget" src="docs/screenshots/eatpoint/1_home_points_en-US.png" /></td>
     <td align="center" width="25%"><img alt="Onboarding step with the suggested daily points split into carbs, protein and fat, the budget method, and the meals of the day" src="docs/screenshots/eatpoint/2_onboarding_points_en-US.png" /></td>
     <td align="center" width="25%"><img alt="List of the user's meals, each with its carb, protein and fat points, with buttons to remove and reorder them and to add a meal" src="docs/screenshots/eatpoint/3_meals_screen_en-US.png" /></td>
-    <td align="center" width="25%"><img alt="Weekly menu for one day, each meal with its planned foods, points against the meal budget and a button to log it" src="docs/screenshots/eatpoint/4_planner_week_en-US.png" /></td>
+    <td align="center" width="25%"><img alt="Menu tab for one day: the user's circle at the top, a Plan the menu button, and a logged breakfast whose card holds the diary's own section with its entries" src="docs/screenshots/eatpoint/4_menu_tab_en-US.png" /></td>
   </tr>
   <tr>
     <td align="center"><sub><b>Today</b><br />points left, meal by meal</sub></td>
     <td align="center"><sub><b>Your points</b><br />a suggested budget, always a guide</sub></td>
     <td align="center"><sub><b>Your meals</b><br />as many as you like</sub></td>
-    <td align="center"><sub><b>Weekly menu</b><br />plan with your own meals</sub></td>
+    <td align="center"><sub><b>Menu</b><br />plan and diary in each meal</sub></td>
   </tr>
   <tr>
-    <td align="center" width="25%"><img alt="Month calendar showing the points planned each day and whether it was logged, with a preview of the selected day" src="docs/screenshots/eatpoint/5_planner_calendar_en-US.png" /></td>
+    <td align="center" width="25%"><img alt="Month calendar with a sheet slid up for one day, showing the user's meals and another household member's, each in their colour" src="docs/screenshots/eatpoint/5_calendar_day_en-US.png" /></td>
     <td align="center" width="25%"><img alt="Review of an imported menu: days and meals matched to the user's meals, foods with amounts fitted to the points budget" src="docs/screenshots/eatpoint/6_menu_import_review_en-US.png" /></td>
     <td align="center" width="25%"><img alt="Shopping list for the week grouped by aisle, with quantities and check boxes" src="docs/screenshots/eatpoint/7_shopping_list_en-US.png" /></td>
     <td align="center" width="25%"><img alt="Travel mode sheet with an end date and switches to pause the menu, shopping list, reminders and household sync" src="docs/screenshots/eatpoint/8_travel_sheet_en-US.png" /></td>
   </tr>
   <tr>
-    <td align="center"><sub><b>Calendar</b><br />the month at a glance</sub></td>
+    <td align="center"><sub><b>Calendar</b><br />everyone's meals, day by day</sub></td>
     <td align="center"><sub><b>Import a menu</b><br />text, table, file or photo</sub></td>
     <td align="center"><sub><b>Shopping list</b><br />by aisle, tick as you go</sub></td>
     <td align="center"><sub><b>Travel mode</b><br />just log while you're away</sub></td>
+  </tr>
+  <tr>
+    <td align="center" width="25%"><img alt="Sheet asking whose menu to show, with the user and another household member, each with a coloured circle" src="docs/screenshots/eatpoint/9_whose_menu_en-US.png" /></td>
+    <td align="center" width="25%"><img alt="Another household member's menu in their own colour, with buttons to edit their meals and copy foods to the user's menu" src="docs/screenshots/eatpoint/10_member_menu_en-US.png" /></td>
+    <td align="center" width="25%"><img alt="Plan the menu sheet: generate, import, copy last week, copy a day, share the week and reminders" src="docs/screenshots/eatpoint/11_plan_menu_en-US.png" /></td>
+    <td align="center" width="25%"><img alt="Menu generator with foods always had at breakfast, the household members to plan for, and the phone or AI engine" src="docs/screenshots/eatpoint/12_generator_en-US.png" /></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><b>Whose menu</b><br />everyone in the household</sub></td>
+    <td align="center"><sub><b>Their menu</b><br />in their colour, when they allow it</sub></td>
+    <td align="center"><sub><b>Plan the menu</b><br />every way in one place</sub></td>
+    <td align="center"><sub><b>Generator</b><br />your fixed foods, no repeats</sub></td>
   </tr>
 </table>
 

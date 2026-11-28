@@ -186,15 +186,6 @@ class _PlannerScreenState extends State<PlannerScreen> {
     }
   }
 
-  /// What the diary has for [slot] that the menu didn't put there.
-  List<IntakeEntity> _diaryExtra(DayPlan day, MealSlot slot) {
-    final fromMenu = day.loggedIntakes[slot.id] ?? const <String>[];
-    return [
-      for (final i in _diary[slot.id] ?? const <IntakeEntity>[])
-        if (!fromMenu.contains(i.id)) i,
-    ];
-  }
-
   static MacroPoints _intakePoints(IntakeEntity i) => MacroPoints(
     carbs: i.totalCarbsGram * 4 / 100,
     protein: i.totalProteinsGram * 4 / 100,
@@ -1224,9 +1215,14 @@ class _PlannerScreenState extends State<PlannerScreen> {
   Widget build(BuildContext context) {
     final s = S.of(context);
     final locale = Localizations.localeOf(context).toString();
-    final range =
-        '${DateFormat.MMMd(locale).format(_weekStart)} – '
-        '${DateFormat.MMMd(locale).format(_weekStart.add(const Duration(days: 6)))}';
+    final weekEnd = _weekStart.add(const Duration(days: 6));
+    // "23–29 Nov" when the week is in one month, so it fits beside the
+    // buttons.
+    final range = weekEnd.month == _weekStart.month
+        ? '${_weekStart.day}–${weekEnd.day} '
+              '${DateFormat.MMM(locale).format(weekEnd)}'
+        : '${DateFormat.MMMd(locale).format(_weekStart)} – '
+              '${DateFormat.MMMd(locale).format(weekEnd)}';
     final day = _day;
     final format = PointsFormat.of(context);
     final member = _viewed;
@@ -1643,13 +1639,12 @@ class _PlannerScreenState extends State<PlannerScreen> {
       MacroPoints.zero,
       (sum, i) => sum + _intakePoints(i),
     );
+    // Logged: the diary says what was eaten. Not yet: the plan, plus
+    // whatever was logged besides it.
     final points = !diaryShown
         ? day.pointsFor(slot.id)
         : logged && entries.isNotEmpty
-        ? _diaryExtra(
-            day,
-            slot,
-          ).fold(day.pointsFor(slot.id), (sum, i) => sum + _intakePoints(i))
+        ? extraPoints
         : day.pointsFor(slot.id) + extraPoints;
     final mealBudget = _slotBudget(slot.id);
     final over = mealBudget != null && points.total > mealBudget.total + 0.001;
