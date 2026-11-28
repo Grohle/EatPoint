@@ -2185,7 +2185,7 @@
   "householdMemberMenu": "Menu de {name}",
   "householdMemberNoEdits": "{name} ne permet pas de modifier son menu. Vous pouvez le voir, mais pas le modifier.",
   "generatorEfficient": "Panier de courses efficace",
-  "generatorEfficientHelp": "Moins de produits différents : les mêmes quelques légumes, féculents et fruits, un aliment par type de protéine. Poisson et viande en début de semaine, œufs et légumineuses ensuite. Un déjeuner sur deux reprend le dîner de la veille, cuisiné en double. La semaine reste équilibrée et variée.",
+  "generatorEfficientHelp": "Moins de produits différents : les mêmes quelques légumes, féculents et fruits, un aliment par type de protéine, et des recettes qui réutilisent vos achats dans des plats différents, à quelques jours d'écart. Poisson et viande en début de semaine, œufs et légumineuses ensuite. La semaine reste équilibrée et variée.",
   "generatorLeftovers": "Restes du dîner",
   "generatorForWhom": "Pour qui",
   "generatorForMe": "Moi",
@@ -2390,5 +2390,9 @@
   "recipeSwapSuggested": "À utiliser à la place",
   "recipeSwapSearch": "Chercher un autre aliment",
   "recipeSwapRemove": "Retirer de la recette",
-  "recipeSwapRestore": "Revenir à {name}"
+  "recipeSwapRestore": "Revenir à {name}",
+  "generatorUseRecipes": "Planifier avec des recettes",
+  "generatorUseRecipesHelp": "Déjeuners, dîners et quelques petits-déjeuners en recettes complètes (livre de recettes et les vôtres), chaque ingrédient aussi espacé que possible (sur le téléphone).",
+  "generatorLeftoversOption": "Restes pour le déjeuner suivant",
+  "generatorLeftoversHelp": "Cuisinez le dîner en double et mangez-le au déjeuner du lendemain, un jour sur deux."
 }

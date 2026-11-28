@@ -2101,7 +2101,7 @@
   "householdMemberMenu": "Menü von {name}",
   "householdMemberNoEdits": "{name} erlaubt keine Änderungen am Menü. Du kannst es sehen, aber nicht bearbeiten.",
   "generatorEfficient": "Effizienter Einkaufskorb",
-  "generatorEfficientHelp": "Weniger verschiedene Produkte: dieselben wenigen Gemüse, Beilagen und Früchte, ein Lebensmittel pro Proteinart. Fisch und Fleisch am Wochenanfang, Eier und Hülsenfrüchte später. Jedes zweite Mittagessen ist das Abendessen vom Vortag, doppelt gekocht. Die Woche bleibt ausgewogen und abwechslungsreich.",
+  "generatorEfficientHelp": "Weniger verschiedene Produkte: dieselben wenigen Gemüse, Beilagen und Früchte, ein Lebensmittel pro Proteinart und Rezepte, die das Gekaufte in verschiedenen Gerichten Tage auseinander verwenden. Fisch und Fleisch am Wochenanfang, Eier und Hülsenfrüchte später. Die Woche bleibt ausgewogen und abwechslungsreich.",
   "generatorLeftovers": "Reste vom Abendessen",
   "generatorForWhom": "Für wen",
   "generatorForMe": "Ich",
@@ -2306,5 +2306,9 @@
   "recipeSwapSuggested": "Stattdessen verwenden",
   "recipeSwapSearch": "Anderes Lebensmittel suchen",
   "recipeSwapRemove": "Aus dem Rezept nehmen",
-  "recipeSwapRestore": "Zurück zu {name}"
+  "recipeSwapRestore": "Zurück zu {name}",
+  "generatorUseRecipes": "Mit Rezepten planen",
+  "generatorUseRecipesHelp": "Mittag- und Abendessen sowie einige Frühstücke als ganze Rezepte aus dem Kochbuch und deinen eigenen, jede Zutat so weit auseinander wie möglich (auf dem Handy).",
+  "generatorLeftoversOption": "Reste für das nächste Mittagessen",
+  "generatorLeftoversHelp": "Das Abendessen doppelt kochen und am nächsten Mittag noch einmal essen, jeden zweiten Tag."
 }

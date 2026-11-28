@@ -4857,7 +4857,7 @@
   "@generatorEfficient": {
     "description": "Switch"
   },
-  "generatorEfficientHelp": "Fewer different products: the same few vegetables, starches and fruit, one food per kind of protein. Fish and meat early in the week, eggs and pulses later. Every other lunch is the previous dinner, cooked in double. The week stays balanced and varied.",
+  "generatorEfficientHelp": "Fewer different products: the same few vegetables, starches and fruit, one food per kind of protein, and recipes that reuse what you bought in different dishes, days apart. Fish and meat early in the week, eggs and pulses later. The week stays balanced and varied.",
   "@generatorEfficientHelp": {
     "description": "Switch subtitle"
   },
@@ -5933,5 +5933,21 @@
         "type": "String"
       }
     }
+  },
+  "generatorUseRecipes": "Plan with recipes",
+  "@generatorUseRecipes": {
+    "description": "Generator switch"
+  },
+  "generatorUseRecipesHelp": "Lunches, dinners and some breakfasts as whole recipes from the cookbook and your own, each ingredient as far apart as the plan allows (on the phone).",
+  "@generatorUseRecipesHelp": {
+    "description": "Generator switch help"
+  },
+  "generatorLeftoversOption": "Leftovers for the next lunch",
+  "@generatorLeftoversOption": {
+    "description": "Generator switch"
+  },
+  "generatorLeftoversHelp": "Cook the dinner double and eat it again at the next day's lunch, every other day.",
+  "@generatorLeftoversHelp": {
+    "description": "Generator switch help"
   }
 }

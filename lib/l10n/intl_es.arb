@@ -2399,7 +2399,7 @@
   "householdMemberMenu": "Menú de {name}",
   "householdMemberNoEdits": "{name} no permite que cambien su menú. Puedes verlo, pero no editarlo.",
   "generatorEfficient": "Cesta de compra eficiente",
-  "generatorEfficientHelp": "Menos productos distintos: las mismas pocas verduras, féculas y frutas, un alimento por tipo de proteína. Pescado y carne al principio de la semana, huevos y legumbres al final. Una comida de cada dos son las sobras de la cena anterior, cocinada doble. La semana sigue equilibrada y variada.",
+  "generatorEfficientHelp": "Menos productos distintos: las mismas pocas verduras, féculas y frutas, un alimento por tipo de proteína y recetas que aprovechan lo que compraste en platos distintos, separados varios días. Pescado y carne al principio de la semana, huevos y legumbres al final. La semana sigue equilibrada y variada.",
   "generatorLeftovers": "Sobras de la cena",
   "generatorForWhom": "Para quién",
   "generatorForMe": "Yo",
@@ -2604,5 +2604,9 @@
   "recipeSwapSuggested": "Puedes usar en su lugar",
   "recipeSwapSearch": "Busca otro alimento",
   "recipeSwapRemove": "Quitar de la receta",
-  "recipeSwapRestore": "Volver a {name}"
+  "recipeSwapRestore": "Volver a {name}",
+  "generatorUseRecipes": "Planificar con recetas",
+  "generatorUseRecipesHelp": "Comidas, cenas y algunos desayunos con recetas completas del recetario y tuyas, con cada ingrediente lo más separado posible en el plan (en el móvil).",
+  "generatorLeftoversOption": "Sobras para la comida siguiente",
+  "generatorLeftoversHelp": "Cocina la cena doble y repítela en la comida del día siguiente, un día sí y otro no."
 }
