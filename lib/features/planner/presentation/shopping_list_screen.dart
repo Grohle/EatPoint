@@ -22,6 +22,8 @@ import 'package:path_provider/path_provider.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:opennutritracker/features/sync/presentation/member_avatar.dart';
 import 'package:opennutritracker/features/planner/domain/pack_sizes.dart';
+import 'package:opennutritracker/features/food_db/domain/food_database.dart';
+import 'package:opennutritracker/features/recipes/domain/catalogue_recipe.dart';
 
 /// The shopping list of one week, built from the week's plans.
 class ShoppingListScreen extends StatefulWidget {
@@ -55,6 +57,15 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
   List<ShoppingItem> _items = const [];
   ShoppingListState _state = const ShoppingListState();
 
+  /// EatPoint: the Monday of the week shown; the arrows and the week
+  /// picker move it.
+  late DateTime _week = DayPlan.weekStart(widget.weekOf);
+
+  /// When this household last synced, and whether a sync asked for here
+  /// is running.
+  DateTime? _lastSync;
+  bool _syncing = false;
+
   @override
   void initState() {
     super.initState();
@@ -78,6 +89,16 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
   ) {
     final id = recipeMeal.code;
     if (id == null) return null;
+    // EatPoint: a recipe of the cookbook buys its own ingredients.
+    final db = FoodDatabase.instance;
+    if (db?.recipeByCode(id) case final dish?) {
+      return CatalogueRecipe.forShopping(
+        dish,
+        db!,
+        dishGrams,
+        Localizations.localeOf(context).languageCode,
+      );
+    }
     final dbo = locator<RecipeDataSource>().getRecipeById(id);
     if (dbo == null) return null;
     final recipe = RecipeEntity.fromDBO(dbo);
@@ -90,7 +111,6 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
   }
 
   void _load() {
-    final plans = _source.getWeek(widget.weekOf);
     final household = _household?.getHousehold();
     final others = household == null
         ? const <MemberSnapshot>[]
@@ -98,11 +118,28 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
     final myName = household?.memberName ?? '';
     _owner = myName.isEmpty ? _defaultOwner : myName;
     _shared = others.isNotEmpty;
+    _lastSync = household?.lastSyncAt;
     _ownerKeys = {
       _owner: household?.memberId ?? _owner,
-      for (final m in others) (m.name.isEmpty ? m.memberId : m.name): m.memberId,
+      for (final m in others)
+        (m.name.isEmpty ? m.memberId : m.name): m.memberId,
     };
-    final start = DayPlan.weekStart(widget.weekOf);
+    final week = _listFor(_week, others);
+    if (!mounted) return;
+    setState(() {
+      _items = week.items;
+      _state = week.state;
+    });
+  }
+
+  /// The list of the week of [anyDay]: what its plans need plus the lines
+  /// added by hand, by aisle, and its ticks.
+  ({List<ShoppingItem> items, ShoppingListState state}) _listFor(
+    DateTime anyDay,
+    List<MemberSnapshot> others,
+  ) {
+    final plans = _source.getWeek(anyDay);
+    final start = DayPlan.weekStart(anyDay);
     final built = ShoppingListBuilder.build([
       for (final p in plans) (owner: _owner, plan: p),
       if (_jointView)
@@ -111,7 +148,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
             if (m.dayFor(start.add(Duration(days: i))) case final d?)
               (owner: m.name.isEmpty ? m.memberId : m.name, plan: d),
     ], recipeIngredients: _ingredientsOf);
-    final state = _source.getShopping(widget.weekOf);
+    final state = _source.getShopping(start);
     final keys = built.map((i) => i.key).toSet();
     final items = [
       ...built,
@@ -123,11 +160,137 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
           ? byAisle
           : a.name.toLowerCase().compareTo(b.name.toLowerCase());
     });
-    if (!mounted) return;
-    setState(() {
-      _items = items;
-      _state = state;
-    });
+    return (items: items, state: state);
+  }
+
+  /// Shows the week of [anyDay].
+  void _goTo(DateTime anyDay) {
+    setState(() => _week = DayPlan.weekStart(anyDay));
+    _load();
+  }
+
+  /// EatPoint: the other weeks that have a list, to open one, or any date.
+  Future<void> _pickWeek() async {
+    final s = S.of(context);
+    final locale = Localizations.localeOf(context).toString();
+    final household = _household?.getHousehold();
+    final others = household == null
+        ? const <MemberSnapshot>[]
+        : _household!.otherMembers();
+    final now = DayPlan.weekStart(DateTime.now());
+    final weeks = <({DateTime week, int items, int done})>[];
+    for (var w = 8; w >= -12; w--) {
+      final week = now.add(Duration(days: 7 * w));
+      if (week == _week) continue;
+      final list = _listFor(week, _jointView ? others : const []);
+      if (list.items.isEmpty) continue;
+      final done = list.items
+          .where((i) => list.state.checked.contains(i.key))
+          .length;
+      weeks.add((week: week, items: list.items.length, done: done));
+    }
+    final picked = await showModalBottomSheet<DateTime>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (context) => SafeArea(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+            maxHeight: MediaQuery.sizeOf(context).height * 0.7,
+          ),
+          child: ListView(
+            shrinkWrap: true,
+            children: [
+              Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  Dimens.spacing16,
+                  0,
+                  Dimens.spacing16,
+                  Dimens.spacing8,
+                ),
+                child: Text(
+                  s.shoppingOtherWeeks,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+              ),
+              if (weeks.isEmpty)
+                Padding(
+                  padding: const EdgeInsets.all(Dimens.spacing16),
+                  child: Text(s.shoppingNoOtherWeeks),
+                ),
+              for (final w in weeks)
+                Semantics(
+                  identifier: 'shopping-week-${DayPlan.dateKey(w.week)}',
+                  child: ListTile(
+                    leading: Icon(
+                      w.week == now
+                          ? Icons.today
+                          : w.week.isBefore(now)
+                          ? Icons.history
+                          : Icons.event_outlined,
+                    ),
+                    title: Text(_rangeText(w.week, locale)),
+                    subtitle: Text(
+                      s.shoppingWeekSummary('${w.items}', '${w.done}'),
+                    ),
+                    onTap: () => Navigator.pop(context, w.week),
+                  ),
+                ),
+              const Divider(),
+              Semantics(
+                identifier: 'shopping-week-date',
+                child: ListTile(
+                  leading: const Icon(Icons.calendar_month_outlined),
+                  title: Text(s.shoppingPickDate),
+                  onTap: () async {
+                    final date = await showDatePicker(
+                      context: context,
+                      initialDate: _week,
+                      firstDate: DateTime(2020),
+                      lastDate: DateTime.now().add(const Duration(days: 730)),
+                    );
+                    if (date != null && context.mounted) {
+                      Navigator.pop(context, date);
+                    }
+                  },
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (picked != null && mounted) _goTo(picked);
+  }
+
+  /// "23–29 Nov", as the weekly menu writes it.
+  static String _rangeText(DateTime weekStart, String locale) {
+    final end = weekStart.add(const Duration(days: 6));
+    return end.month == weekStart.month
+        ? '${weekStart.day}–${end.day} ${DateFormat.MMM(locale).format(end)}'
+        : '${DateFormat.MMMd(locale).format(weekStart)} – '
+              '${DateFormat.MMMd(locale).format(end)}';
+  }
+
+  /// EatPoint: a sync with the household now, from the button or by
+  /// pulling the list down.
+  Future<void> _syncNow() async {
+    if (_syncing) return;
+    setState(() => _syncing = true);
+    try {
+      await HouseholdAutoSync.instance.runNow();
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(S.of(context).shoppingSyncFailed)),
+        );
+      }
+    } finally {
+      if (mounted) {
+        setState(() => _syncing = false);
+        _load();
+      }
+    }
   }
 
   String _aisleName(ShoppingAisle aisle) {
@@ -190,7 +353,9 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
 
   Future<void> _save(ShoppingListState next) async {
     setState(() => _state = next);
-    await _source.saveShopping(widget.weekOf, next);
+    await _source.saveShopping(_week, next);
+    // EatPoint: the household sees a tick within seconds.
+    HouseholdAutoSync.instance.syncSoon(const Duration(seconds: 1));
   }
 
   Future<void> _addItem() async {
@@ -307,7 +472,7 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
     final s = S.of(context);
     final theme = Theme.of(context);
     final locale = Localizations.localeOf(context).toString();
-    final weekStart = DayPlan.weekStart(widget.weekOf);
+    final weekStart = _week;
     final done = _items.where((i) => _state.checked.contains(i.key)).length;
     final total = _items.length;
 
@@ -409,6 +574,14 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
         ),
         actions: [
           Semantics(
+            identifier: 'shopping-other-weeks',
+            child: IconButton(
+              tooltip: s.shoppingOtherWeeks,
+              icon: const Icon(Icons.calendar_month_outlined),
+              onPressed: _pickWeek,
+            ),
+          ),
+          Semantics(
             identifier: 'shopping-export',
             child: IconButton(
               tooltip: s.shoppingExport,
@@ -429,7 +602,114 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
       body: Column(
         children: [
           if (TravelModeGate.plannerPaused) const TravelModeBanner(),
+          _weekBar(context),
+          if (_household?.getHousehold() != null) _syncBar(context),
           Expanded(child: _body(context, total, children)),
+        ],
+      ),
+    );
+  }
+
+  /// EatPoint: the week shown, with arrows to the weeks around it.
+  Widget _weekBar(BuildContext context) {
+    final s = S.of(context);
+    final theme = Theme.of(context);
+    final locale = Localizations.localeOf(context).toString();
+    final current = DayPlan.weekStart(DateTime.now());
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: Dimens.spacing4),
+      child: Row(
+        children: [
+          Semantics(
+            identifier: 'shopping-week-prev',
+            child: IconButton(
+              tooltip: s.shoppingPreviousWeek,
+              icon: const Icon(Icons.chevron_left),
+              onPressed: () => _goTo(_week.subtract(const Duration(days: 7))),
+            ),
+          ),
+          Expanded(
+            child: InkWell(
+              borderRadius: Dimens.borderRadiusS,
+              onTap: _pickWeek,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: Dimens.spacing8),
+                child: Text(
+                  _rangeText(_week, locale),
+                  key: const ValueKey('shopping-week-range'),
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.titleMedium,
+                ),
+              ),
+            ),
+          ),
+          if (_week != current)
+            Semantics(
+              identifier: 'shopping-week-today',
+              child: TextButton(
+                onPressed: () => _goTo(current),
+                child: Text(s.shoppingThisWeek),
+              ),
+            ),
+          Semantics(
+            identifier: 'shopping-week-next',
+            child: IconButton(
+              tooltip: s.shoppingNextWeek,
+              icon: const Icon(Icons.chevron_right),
+              onPressed: () => _goTo(_week.add(const Duration(days: 7))),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  /// EatPoint: that the list is shared, when it last synced, and a button
+  /// to sync now.
+  Widget _syncBar(BuildContext context) {
+    final s = S.of(context);
+    final theme = Theme.of(context);
+    final locale = Localizations.localeOf(context).toString();
+    final last = _lastSync;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
+        Dimens.spacing16,
+        0,
+        Dimens.spacing4,
+        0,
+      ),
+      child: Row(
+        children: [
+          Icon(
+            Icons.group_outlined,
+            size: 16,
+            color: theme.colorScheme.onSurfaceVariant,
+          ),
+          const SizedBox(width: Dimens.spacing8),
+          Expanded(
+            child: Text(
+              last == null
+                  ? s.shoppingSharedNever
+                  : s.shoppingSharedSynced(DateFormat.Hm(locale).format(last)),
+              key: const ValueKey('shopping-sync-status'),
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: theme.colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ),
+          Semantics(
+            identifier: 'shopping-sync-now',
+            child: IconButton(
+              tooltip: s.shoppingSyncNow,
+              onPressed: _syncing ? null : _syncNow,
+              icon: _syncing
+                  ? const SizedBox.square(
+                      dimension: 18,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(Icons.sync),
+            ),
+          ),
         ],
       ),
     );
@@ -438,25 +718,54 @@ class _ShoppingListScreenState extends State<ShoppingListScreen> {
   Widget _body(BuildContext context, int total, List<Widget> children) {
     final s = S.of(context);
     final theme = Theme.of(context);
-    return total == 0
-          ? Center(
-              child: Padding(
-                padding: const EdgeInsets.all(Dimens.spacing32),
-                child: Text(
-                  s.shoppingEmpty,
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.bodyLarge,
+    final Widget content = total == 0
+        // EatPoint: an empty week can still get lines added by hand.
+        ? ListView(
+            padding: const EdgeInsets.all(Dimens.spacing32),
+            children: [
+              const SizedBox(height: Dimens.spacing32),
+              Icon(
+                Icons.shopping_basket_outlined,
+                size: 56,
+                color: theme.colorScheme.primary,
+              ),
+              const SizedBox(height: Dimens.spacing16),
+              Text(
+                s.shoppingEmptyManual,
+                textAlign: TextAlign.center,
+                style: theme.textTheme.bodyLarge,
+              ),
+              const SizedBox(height: Dimens.spacing8),
+              Text(
+                s.shoppingEmpty,
+                textAlign: TextAlign.center,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
                 ),
               ),
-            )
-          : Semantics(
-              identifier: 'shopping-list',
-              container: true,
-              child: ListView(
-                padding: const EdgeInsets.only(bottom: 96),
-                children: children,
+              const SizedBox(height: Dimens.spacing24),
+              Center(
+                child: Semantics(
+                  identifier: 'shopping-empty-add',
+                  child: FilledButton.icon(
+                    onPressed: _addItem,
+                    icon: const Icon(Icons.add),
+                    label: Text(s.shoppingAddItem),
+                  ),
+                ),
               ),
-            );
+            ],
+          )
+        : Semantics(
+            identifier: 'shopping-list',
+            container: true,
+            child: ListView(
+              padding: const EdgeInsets.only(bottom: 96),
+              children: children,
+            ),
+          );
+    if (_household?.getHousehold() == null) return content;
+    return RefreshIndicator(onRefresh: _syncNow, child: content);
   }
 
   Widget _row(ShoppingItem item, ThemeData theme) {

@@ -42,6 +42,11 @@ class _RecipeBuilderScreenState extends State<RecipeBuilderScreen> {
   late TextEditingController _totalWeightController;
   late TextEditingController _tagsController;
 
+  // EatPoint: rough times and the method, one step per line.
+  final _prepController = TextEditingController();
+  final _cookController = TextEditingController();
+  final _stepsController = TextEditingController();
+
   bool _initialized = false;
 
   @override
@@ -70,6 +75,9 @@ class _RecipeBuilderScreenState extends State<RecipeBuilderScreen> {
         _servingsController.text = r.servingsCount?.toString() ?? '';
         _totalWeightController.text = r.totalWeightG.toStringAsFixed(0);
         _tagsController.text = r.tags.join(', ');
+        _prepController.text = r.prepMinutes?.toString() ?? '';
+        _cookController.text = r.cookMinutes?.toString() ?? '';
+        _stepsController.text = r.steps.join('\n');
       }
     }
   }
@@ -81,6 +89,9 @@ class _RecipeBuilderScreenState extends State<RecipeBuilderScreen> {
     _servingsController.dispose();
     _totalWeightController.dispose();
     _tagsController.dispose();
+    _prepController.dispose();
+    _cookController.dispose();
+    _stepsController.dispose();
     super.dispose();
   }
 
@@ -215,6 +226,8 @@ class _RecipeBuilderScreenState extends State<RecipeBuilderScreen> {
                 },
               ),
               const SizedBox(height: Dimens.spacing12),
+              _timeFields(context, fieldBorder),
+              const SizedBox(height: Dimens.spacing12),
               TextField(
                 controller: _tagsController,
                 decoration: InputDecoration(
@@ -337,12 +350,80 @@ class _RecipeBuilderScreenState extends State<RecipeBuilderScreen> {
                 nutrimentsPer100: state.aggregatedNutrimentsPer100,
                 totalWeightG: state.totalWeightG,
               ),
+              const SizedBox(height: Dimens.spacing24),
+              // EatPoint: how to make it.
+              Text(
+                S.of(context).recipeStepsLabel,
+                style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              const SizedBox(height: Dimens.spacing8),
+              Semantics(
+                identifier: 'recipe-builder-steps',
+                child: TextField(
+                  controller: _stepsController,
+                  minLines: 3,
+                  maxLines: null,
+                  keyboardType: TextInputType.multiline,
+                  textCapitalization: TextCapitalization.sentences,
+                  decoration: InputDecoration(
+                    hintText: S.of(context).recipeStepsHint,
+                    helperText: S.of(context).recipeStepsHelper,
+                    helperMaxLines: 2,
+                    border: fieldBorder,
+                    enabledBorder: fieldBorder,
+                  ),
+                  onChanged: (v) => _bloc.add(UpdateStepsEvent(v.split('\n'))),
+                ),
+              ),
               const SizedBox(height: Dimens.spacing32),
             ],
           ),
           ),
         );
       },
+    );
+  }
+
+  /// EatPoint: rough minutes of preparing and of cooking, side by side.
+  Widget _timeFields(BuildContext context, InputBorder fieldBorder) {
+    final s = S.of(context);
+    int? parse(String v) => v.trim().isEmpty ? null : int.tryParse(v.trim());
+    void update() => _bloc.add(
+      UpdateTimesEvent(
+        prepMinutes: parse(_prepController.text),
+        cookMinutes: parse(_cookController.text),
+      ),
+    );
+    Widget field(String id, TextEditingController c, String label) =>
+        Expanded(
+          child: Semantics(
+            identifier: id,
+            child: TextField(
+              controller: c,
+              keyboardType: TextInputType.number,
+              inputFormatters: [
+                FilteringTextInputFormatter.digitsOnly,
+                LengthLimitingTextInputFormatter(4),
+              ],
+              decoration: InputDecoration(
+                labelText: label,
+                suffixText: s.recipeMinutesShort,
+                prefixIcon: const Icon(Icons.timer_outlined),
+                border: fieldBorder,
+                enabledBorder: fieldBorder,
+              ),
+              onChanged: (_) => update(),
+            ),
+          ),
+        );
+    return Row(
+      children: [
+        field('recipe-builder-prep', _prepController, s.recipePrepTimeLabel),
+        const SizedBox(width: Dimens.spacing12),
+        field('recipe-builder-cook', _cookController, s.recipeCookTimeLabel),
+      ],
     );
   }
 
@@ -362,6 +443,7 @@ class _RecipeBuilderScreenState extends State<RecipeBuilderScreen> {
         state.ingredients.isNotEmpty ||
         state.servingsCount != null ||
         state.tags.isNotEmpty ||
+        state.steps.any((step) => step.trim().isNotEmpty) ||
         state.imagePath != null;
   }
 

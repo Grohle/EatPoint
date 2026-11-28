@@ -55,7 +55,9 @@ class FoodFactsStore {
     final stored = locator.isRegistered<FoodFactsStore>()
         ? locator<FoodFactsStore>().get(code)
         : null;
-    return stored ?? FoodDatabase.instance?.byCode(code)?.facts;
+    return stored ??
+        FoodDatabase.instance?.byCode(code)?.facts ??
+        FoodDatabase.instance?.recipeByCode(code)?.facts;
   }
 
   /// Stores [facts] for [code] when the store is set up; never throws.

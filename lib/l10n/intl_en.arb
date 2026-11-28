@@ -5503,5 +5503,232 @@
   "plannerPlanImportHint": "From a text, a table, a file or a photo",
   "@plannerPlanImportHint": {
     "description": "Subtitle of Import in the plan sheet"
+  },
+  "recipeMinutesShort": "min",
+  "@recipeMinutesShort": {
+    "description": "Short unit for minutes"
+  },
+  "recipeHoursShort": "h",
+  "@recipeHoursShort": {
+    "description": "Short unit for hours"
+  },
+  "recipePrepTimeLabel": "Prep time",
+  "@recipePrepTimeLabel": {
+    "description": "Recipe editor: minutes of preparing"
+  },
+  "recipeCookTimeLabel": "Cooking time",
+  "@recipeCookTimeLabel": {
+    "description": "Recipe editor: minutes of cooking"
+  },
+  "recipeStepsLabel": "Method",
+  "@recipeStepsLabel": {
+    "description": "Heading of a recipe's steps"
+  },
+  "recipeStepsHint": "Chop the onion…\nFry it in the oil…",
+  "@recipeStepsHint": {
+    "description": "Hint of the steps field"
+  },
+  "recipeStepsHelper": "One step per line",
+  "@recipeStepsHelper": {
+    "description": "Helper of the steps field"
+  },
+  "recipeTimeQuick": "Quick",
+  "@recipeTimeQuick": {
+    "description": "Time gauge level"
+  },
+  "recipeTimeMedium": "Medium",
+  "@recipeTimeMedium": {
+    "description": "Time gauge level"
+  },
+  "recipeTimeLong": "Long",
+  "@recipeTimeLong": {
+    "description": "Time gauge level"
+  },
+  "recipePrepTime": "Prep {time}",
+  "@recipePrepTime": {
+    "description": "Time breakdown",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "recipeCookTime": "Cooking {time}",
+  "@recipeCookTime": {
+    "description": "Time breakdown",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "recipeRestTime": "+ {time} resting",
+  "@recipeRestTime": {
+    "description": "Time breakdown: waiting time",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "recipeFilterQuick": "Quick (≤ 15 min)",
+  "@recipeFilterQuick": {
+    "description": "Cookbook filter"
+  },
+  "recipeFilterVegan": "Vegan",
+  "@recipeFilterVegan": {
+    "description": "Cookbook filter / badge"
+  },
+  "recipeFilterVegetarian": "Vegetarian",
+  "@recipeFilterVegetarian": {
+    "description": "Cookbook filter / badge"
+  },
+  "recipeFilterDessert": "Dessert",
+  "@recipeFilterDessert": {
+    "description": "Cookbook filter"
+  },
+  "recipeCatalogueTitle": "Cookbook",
+  "@recipeCatalogueTitle": {
+    "description": "EatPoint's recipes from the food database"
+  },
+  "recipeCatalogueNeedsDb": "The cookbook comes with EatPoint's food database. Download it (or update it) to see the recipes.",
+  "@recipeCatalogueNeedsDb": {
+    "description": "Cookbook without the database"
+  },
+  "recipeCatalogueSearchHint": "Search recipes or ingredients",
+  "@recipeCatalogueSearchHint": {
+    "description": "Cookbook search hint"
+  },
+  "recipeCatalogueNoMatch": "No recipe matches.",
+  "@recipeCatalogueNoMatch": {
+    "description": "Cookbook: nothing found"
+  },
+  "recipeCatalogueSaved": "In my recipes",
+  "@recipeCatalogueSaved": {
+    "description": "A cookbook recipe the user saved"
+  },
+  "recipePointsPerServing": "{points} pts/serving",
+  "@recipePointsPerServing": {
+    "description": "Points of one serving",
+    "placeholders": {
+      "points": {
+        "type": "String"
+      }
+    }
+  },
+  "recipeToTasteLine": "To taste: {items}.",
+  "@recipeToTasteLine": {
+    "description": "Description line of a saved cookbook recipe",
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "recipeCatalogueSavedMessage": "Saved in your recipes",
+  "@recipeCatalogueSavedMessage": {
+    "description": "Snackbar after saving a cookbook recipe"
+  },
+  "recipeCatalogueOpenSaved": "Open",
+  "@recipeCatalogueOpenSaved": {
+    "description": "Snackbar action"
+  },
+  "recipePerServingTitle": "Per serving",
+  "@recipePerServingTitle": {
+    "description": "Cookbook recipe: values of one serving"
+  },
+  "recipeFibrePoints": "{points} fibre pts",
+  "@recipeFibrePoints": {
+    "description": "Fibre points of a serving",
+    "placeholders": {
+      "points": {
+        "type": "String"
+      }
+    }
+  },
+  "recipeServingsShort": "Servings",
+  "@recipeServingsShort": {
+    "description": "Servings stepper label"
+  },
+  "recipeCatalogueSave": "Save to my recipes",
+  "@recipeCatalogueSave": {
+    "description": "Cookbook action"
+  },
+  "recipeCatalogueSaveAgain": "Save another copy",
+  "@recipeCatalogueSaveAgain": {
+    "description": "Cookbook action, already saved"
+  },
+  "recipeCatalogueEdit": "Change it and save as mine",
+  "@recipeCatalogueEdit": {
+    "description": "Cookbook action: open the editor with a copy"
+  },
+  "recipeToTaste": "to taste",
+  "@recipeToTaste": {
+    "description": "Amount of an ingredient added to taste"
+  },
+  "recipeCatalogueBrowse": "Browse the cookbook",
+  "@recipeCatalogueBrowse": {
+    "description": "Recipes empty state: open the cookbook"
+  },
+  "shoppingPreviousWeek": "Previous week",
+  "@shoppingPreviousWeek": {
+    "description": "Shopping list week navigation"
+  },
+  "shoppingNextWeek": "Next week",
+  "@shoppingNextWeek": {
+    "description": "Shopping list week navigation"
+  },
+  "shoppingThisWeek": "This week",
+  "@shoppingThisWeek": {
+    "description": "Shopping list: back to the current week"
+  },
+  "shoppingOtherWeeks": "Other weeks",
+  "@shoppingOtherWeeks": {
+    "description": "Shopping list: pick another week's list"
+  },
+  "shoppingWeekSummary": "{items} items · {done} bought",
+  "@shoppingWeekSummary": {
+    "description": "A week's list in the week picker",
+    "placeholders": {
+      "items": {
+        "type": "String"
+      },
+      "done": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingPickDate": "Another date…",
+  "@shoppingPickDate": {
+    "description": "Week picker: choose any date"
+  },
+  "shoppingNoOtherWeeks": "No other week has a list yet.",
+  "@shoppingNoOtherWeeks": {
+    "description": "Week picker empty"
+  },
+  "shoppingEmptyManual": "Nothing is planned this week. You can still add what you need by hand.",
+  "@shoppingEmptyManual": {
+    "description": "Empty shopping list, with the add button"
+  },
+  "shoppingSharedSynced": "Shared with your household · synced at {time}",
+  "@shoppingSharedSynced": {
+    "description": "Shopping list sync status",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingSharedNever": "Shared with your household · not synced yet",
+  "@shoppingSharedNever": {
+    "description": "Shopping list sync status"
+  },
+  "shoppingSyncNow": "Sync now",
+  "@shoppingSyncNow": {
+    "description": "Shopping list: sync with the household"
+  },
+  "shoppingSyncFailed": "Couldn't sync right now; it will try again shortly.",
+  "@shoppingSyncFailed": {
+    "description": "Shopping list sync error"
   }
 }

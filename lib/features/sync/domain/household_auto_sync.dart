@@ -72,15 +72,49 @@ class HouseholdAutoSync {
     _debounced = Timer(delay, _run);
   }
 
-  Future<void> _run() async {
-    try {
-      if (!_available) return;
-      _merging = true;
-      await locator<HouseholdSyncService>().syncNow();
-    } catch (e) {
-      _log.fine('Background sync skipped: $e');
-    } finally {
-      _merging = false;
+  /// One round now, waiting for it; a round already running is followed
+  /// by another, so a change made meanwhile goes out too. Throws what the
+  /// round threw, for a screen to say so.
+  Future<void> runNow() {
+    _debounced?.cancel();
+    return _run(rethrowErrors: true);
+  }
+
+  Completer<void>? _round;
+  bool _again = false;
+
+  /// Whether a round is running.
+  bool get running => _round != null;
+
+  Future<void> _run({bool rethrowErrors = false}) async {
+    // EatPoint: a change made while a round runs (a tick on the shopping
+    // list) used to wait for the next periodic round; now it gets its own
+    // right after.
+    if (_round case final current?) {
+      _again = true;
+      await current.future;
+      return;
     }
+    final round = _round = Completer<void>();
+    Object? error;
+    try {
+      do {
+        _again = false;
+        if (!_available) break;
+        _merging = true;
+        try {
+          await locator<HouseholdSyncService>().syncNow();
+        } catch (e) {
+          error = e;
+          _log.fine('Background sync skipped: $e');
+        } finally {
+          _merging = false;
+        }
+      } while (_again);
+    } finally {
+      _round = null;
+      round.complete();
+    }
+    if (rethrowErrors && error != null) throw error;
   }
 }

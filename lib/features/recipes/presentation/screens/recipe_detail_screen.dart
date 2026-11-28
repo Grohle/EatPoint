@@ -14,6 +14,7 @@ import 'package:opennutritracker/features/recipes/presentation/bloc/recipe_detai
 import 'package:opennutritracker/features/recipes/presentation/screens/recipe_builder_screen.dart';
 import 'package:opennutritracker/features/recipes/presentation/widgets/ingredient_list_item.dart';
 import 'package:opennutritracker/features/recipes/presentation/widgets/recipe_nutrition_summary.dart';
+import 'package:opennutritracker/features/recipes/presentation/widgets/recipe_time_meter.dart';
 import 'package:opennutritracker/generated/l10n.dart';
 
 class RecipeDetailArguments {
@@ -143,6 +144,14 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
             ),
             const SizedBox(height: Dimens.spacing16),
           ],
+          // EatPoint: how long it takes.
+          if (recipe.totalMinutes != null) ...[
+            RecipeTimeMeter(
+              prepMinutes: recipe.prepMinutes,
+              cookMinutes: recipe.cookMinutes,
+            ),
+            const SizedBox(height: Dimens.spacing16),
+          ],
           RecipeNutritionSummary(
             nutrimentsPer100: recipe.aggregatedNutrimentsPer100,
             totalWeightG: recipe.totalWeightG,
@@ -156,6 +165,18 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
           ...recipe.ingredients.map(
             (i) => IngredientListItem(ingredient: i),
           ),
+          // EatPoint: the method.
+          if (recipe.steps.isNotEmpty) ...[
+            const SizedBox(height: Dimens.spacing24),
+            Text(
+              S.of(context).recipeStepsLabel,
+              style: textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+            const SizedBox(height: Dimens.spacing12),
+            RecipeStepsList(steps: recipe.steps),
+          ],
           const SizedBox(height: Dimens.spacing24),
           SizedBox(
             width: double.infinity,
@@ -205,6 +226,10 @@ class _RecipeDetailScreenState extends State<RecipeDetailScreen> {
           updatedAt: DateTime.now(),
           servingsCount: draft.servingsCount,
           tags: draft.tags,
+          steps: draft.steps,
+          prepMinutes: draft.prepMinutes,
+          cookMinutes: draft.cookMinutes,
+          sourceCode: draft.sourceCode,
         );
         await Navigator.of(context).pushNamed(
           NavigationOptions.recipeBuilderRoute,

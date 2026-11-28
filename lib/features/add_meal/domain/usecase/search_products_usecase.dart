@@ -118,6 +118,21 @@ class SearchProductsUseCase {
           const <FoodDbEntry>[])
         f.toMealEntity(language),
     ];
+    // EatPoint: the cookbook's recipes named after the search, after the
+    // first few foods.
+    final dishes = [
+      for (final r in FoodDatabase.instance?.searchRecipes(
+            searchString,
+            languageCode: language,
+            limit: 3,
+            namesOnly: true,
+          ) ??
+          const <DbRecipe>[])
+        r.toMealEntity(language),
+    ];
+    if (dishes.isNotEmpty) {
+      local.insertAll(local.length < 5 ? local.length : 5, dishes);
+    }
     return _buildResult(searchString, [...local, ...remote.meals],
         remoteFailed: remote.failed && local.isEmpty,
         cacheSource: MealSourceEntity.fdc);

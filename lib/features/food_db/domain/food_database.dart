@@ -117,11 +117,13 @@ class FoodDbEntry {
           source: FoodFactsSource.openFoodFacts,
         );
 
-  MealEntity toMealEntity(String languageCode) {
+  /// The food as a meal; [displayName] in place of its own name (a
+  /// recipe's "Tomate" for "Tomates, rojo, maduro, crudo").
+  MealEntity toMealEntity(String languageCode, {String? displayName}) {
     final unit = liquid ? 'ml' : 'g';
     return MealEntity(
       code: code,
-      name: name(languageCode),
+      name: displayName ?? name(languageCode),
       brands: brand,
       url: switch (barcode) {
         final b? => 'https://world.openfoodfacts.org/product/$b',
@@ -225,14 +227,237 @@ class FoodDbEntry {
   }
 }
 
+/// One ingredient of a [DbRecipe]: a food of the database and its grams,
+/// or, with no food, something added to taste (salt, spices).
+class DbRecipeIngredient {
+  final String? foodId;
+  final double grams;
+  final String? nameEs;
+  final String? nameEn;
+
+  const DbRecipeIngredient({
+    required this.foodId,
+    required this.grams,
+    this.nameEs,
+    this.nameEn,
+  });
+
+  bool get toTaste => foodId == null || grams <= 0;
+
+  String name(String languageCode) {
+    final preferred = languageCode == 'es' ? nameEs : nameEn;
+    return preferred ?? nameEs ?? nameEn ?? foodId ?? '';
+  }
+
+  static DbRecipeIngredient? fromJson(Object? json) {
+    if (json is! Map) return null;
+    final food = json['f'];
+    final grams = json['g'];
+    if (food is! String? || grams is! num) return null;
+    return DbRecipeIngredient(
+      foodId: food,
+      grams: grams.toDouble(),
+      nameEs: json['es'] as String?,
+      nameEn: json['en'] as String?,
+    );
+  }
+}
+
+/// EatPoint: a recipe of the downloadable database, with its servings,
+/// times, ingredients and method. Its values are per 100 g of the whole
+/// dish, which weighs [totalGrams] and makes [servings] servings.
+class DbRecipe {
+  /// The database id, `r:<slug>`.
+  final String id;
+  final String? nameEs;
+  final String? nameEn;
+  final int servings;
+  final int prepMinutes;
+  final int cookMinutes;
+
+  /// Time it waits on its own (in the fridge, the freezer), not counted
+  /// as work.
+  final int restMinutes;
+
+  /// Which meals it suits: breakfast, lunch, dinner, snack, dessert.
+  final Set<String> meals;
+  final double totalGrams;
+  final double kcal;
+  final double carbs;
+  final double protein;
+  final double fat;
+  final double? fibre;
+  final Set<DietTrait> allergens;
+  final Set<FoodLabel> labels;
+  final List<DbRecipeIngredient> ingredients;
+  final List<String> stepsEs;
+  final List<String> stepsEn;
+  final String searchText;
+
+  DbRecipe({
+    required this.id,
+    this.nameEs,
+    this.nameEn,
+    required this.servings,
+    required this.prepMinutes,
+    required this.cookMinutes,
+    this.restMinutes = 0,
+    this.meals = const {},
+    required this.totalGrams,
+    required this.kcal,
+    required this.carbs,
+    required this.protein,
+    required this.fat,
+    this.fibre,
+    this.allergens = const {},
+    this.labels = const {},
+    this.ingredients = const [],
+    this.stepsEs = const [],
+    this.stepsEn = const [],
+  }) : searchText = FoodKnowledge.fold(
+         [
+           nameEs,
+           nameEn,
+           for (final i in ingredients) ...[i.nameEs, i.nameEn],
+         ].whereType<String>().join(' | '),
+       );
+
+  /// The prefix of the code a meal made from a database recipe carries.
+  static const codePrefix = 'eatpoint-recipe:';
+
+  String get slug => id.startsWith('r:') ? id.substring(2) : id;
+
+  String get code => '$codePrefix$slug';
+
+  /// Minutes of work: preparing and cooking.
+  int get activeMinutes => prepMinutes + cookMinutes;
+
+  double get servingGrams => totalGrams / (servings <= 0 ? 1 : servings);
+
+  bool get vegan => labels.contains(FoodLabel.vegan);
+
+  bool get vegetarian => vegan || labels.contains(FoodLabel.vegetarian);
+
+  String name(String languageCode) {
+    final preferred = languageCode == 'es' ? nameEs : nameEn;
+    return preferred ?? nameEs ?? nameEn ?? slug;
+  }
+
+  List<String> steps(String languageCode) {
+    final preferred = languageCode == 'es' ? stepsEs : stepsEn;
+    return preferred.isNotEmpty
+        ? preferred
+        : (stepsEs.isNotEmpty ? stepsEs : stepsEn);
+  }
+
+  /// Allergens and traits, for the diet check.
+  FoodFacts? get facts => allergens.isEmpty && labels.isEmpty
+      ? null
+      : FoodFacts(
+          contains: allergens,
+          labels: labels,
+          source: FoodFactsSource.label,
+        );
+
+  /// The whole dish as a meal: per-100 g values, a serving of
+  /// [servingGrams].
+  MealEntity toMealEntity(String languageCode) => MealEntity(
+    code: code,
+    name: name(languageCode),
+    brands: null,
+    url: null,
+    mealQuantity: totalGrams.toString(),
+    mealUnit: 'g',
+    servingQuantity: servingGrams,
+    servingUnit: 'g',
+    servingSize: '${servingGrams.round()} g',
+    nutriments: MealNutrimentsEntity(
+      energyKcal100: kcal,
+      carbohydrates100: carbs,
+      fat100: fat,
+      proteins100: protein,
+      sugars100: null,
+      saturatedFat100: null,
+      fiber100: fibre,
+    ),
+    source: MealSourceEntity.recipe,
+  );
+
+  static DbRecipe? fromJson(Object? json) {
+    if (json is! Map) return null;
+    final id = json['i'];
+    final grams = FoodDbEntry._num(json['w']);
+    final kcal = FoodDbEntry._num(json['k']);
+    final carbs = FoodDbEntry._num(json['c']);
+    final protein = FoodDbEntry._num(json['p']);
+    final fat = FoodDbEntry._num(json['f']);
+    if (id is! String ||
+        grams == null ||
+        grams <= 0 ||
+        kcal == null ||
+        carbs == null ||
+        protein == null ||
+        fat == null) {
+      return null;
+    }
+    final steps = json['st'];
+    List<String> stepList(Object? list) => [
+      if (list is List)
+        for (final s in list)
+          if (s is String) s,
+    ];
+    final labels = json['lb'];
+    final meals = json['m'];
+    return DbRecipe(
+      id: id,
+      nameEs: json['es'] as String?,
+      nameEn: json['en'] as String?,
+      servings: (FoodDbEntry._num(json['sv']) ?? 1).round().clamp(1, 99),
+      prepMinutes: (FoodDbEntry._num(json['pt']) ?? 0).round(),
+      cookMinutes: (FoodDbEntry._num(json['ct']) ?? 0).round(),
+      restMinutes: (FoodDbEntry._num(json['rt']) ?? 0).round(),
+      meals: {
+        if (meals is List)
+          for (final m in meals)
+            if (m is String) m,
+      },
+      totalGrams: grams,
+      kcal: kcal,
+      carbs: carbs,
+      protein: protein,
+      fat: fat,
+      fibre: FoodDbEntry._num(json['fi']),
+      allergens: FoodDbEntry._traits(json['a']),
+      labels: {
+        if (labels is List)
+          for (final n in labels)
+            ?FoodLabel.values.where((l) => l.name == n).firstOrNull,
+      },
+      ingredients: [
+        for (final i in json['ing'] as List? ?? const [])
+          ?DbRecipeIngredient.fromJson(i),
+      ],
+      stepsEs: steps is Map ? stepList(steps['es']) : const [],
+      stepsEn: steps is Map ? stepList(steps['en']) : const [],
+    );
+  }
+}
+
 /// EatPoint's downloadable food database, held in memory once loaded.
 class FoodDatabase {
   final int version;
   final String? generated;
   final List<FoodDbSource> sources;
   final List<FoodDbEntry> foods;
+
+  /// EatPoint's recipes, from version 5 on.
+  final List<DbRecipe> recipes;
   late final Map<String, FoodDbEntry> _byCode = {
     for (final f in foods) f.code: f,
+  };
+  late final Map<String, FoodDbEntry> _byId = {for (final f in foods) f.id: f};
+  late final Map<String, DbRecipe> _recipesByCode = {
+    for (final r in recipes) r.code: r,
   };
 
   FoodDatabase({
@@ -240,6 +465,7 @@ class FoodDatabase {
     this.generated,
     this.sources = const [],
     required this.foods,
+    this.recipes = const [],
   });
 
   static FoodDatabase? _instance;
@@ -268,10 +494,59 @@ class FoodDatabase {
         for (final f in json['foods'] as List? ?? const [])
           ?FoodDbEntry.fromJson(f),
       ],
+      recipes: [
+        for (final r in json['recipes'] as List? ?? const [])
+          ?DbRecipe.fromJson(r),
+      ],
     );
   }
 
   FoodDbEntry? byCode(String? code) => code == null ? null : _byCode[code];
+
+  /// The food with database id [id] (`u:123`, `e:4`, `o:<barcode>`).
+  FoodDbEntry? byId(String? id) => id == null ? null : _byId[id];
+
+  /// The recipe a meal's [code] points to.
+  DbRecipe? recipeByCode(String? code) =>
+      code == null ? null : _recipesByCode[code];
+
+  /// Recipes whose name or ingredients have every word of [query] as the
+  /// start of a word, those named after it first. An empty [query] lists
+  /// them all, quickest first.
+  /// With [namesOnly], only recipes named after every word count.
+  List<DbRecipe> searchRecipes(
+    String query, {
+    String languageCode = 'en',
+    int? limit,
+    bool namesOnly = false,
+  }) {
+    final q = FoodKnowledge.fold(query).trim();
+    List<DbRecipe> take(List<DbRecipe> list) =>
+        limit == null ? list : list.take(limit).toList();
+    if (q.isEmpty) {
+      final all = [...recipes]
+        ..sort((a, b) => a.activeMinutes.compareTo(b.activeMinutes));
+      return take(all);
+    }
+    final patterns = [
+      for (final w in q.split(RegExp(r'\s+')).where((w) => w.isNotEmpty))
+        RegExp('(^|[^a-z0-9])${RegExp.escape(w)}'),
+    ];
+    final scored = <(DbRecipe, double)>[];
+    for (final r in recipes) {
+      if (!patterns.every((p) => p.hasMatch(r.searchText))) continue;
+      final name = FoodKnowledge.fold(r.name(languageCode));
+      final named = patterns.every((p) => p.hasMatch(name));
+      if (namesOnly && !named) continue;
+      var score = 0.0;
+      if (named) score += 50;
+      if (name.startsWith(q)) score += 25;
+      score -= r.activeMinutes / 10;
+      scored.add((r, score));
+    }
+    scored.sort((a, b) => b.$2.compareTo(a.$2));
+    return take([for (final (r, _) in scored) r]);
+  }
 
   /// Foods whose name (in either language, or brand) has every word of
   /// [query] as the start of a word; names that start with the query and

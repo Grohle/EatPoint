@@ -66,7 +66,8 @@ class HouseholdSyncService {
       if (!day.isEmpty || day.logged.isNotEmpty) days.add(day);
     }
     final shopping = <String, ShoppingListState>{};
-    for (var w = -1; w <= 3; w++) {
+    // EatPoint: two weeks back, as the shopping list can show past weeks.
+    for (var w = -2; w <= 3; w++) {
       final weekDay = today.add(Duration(days: 7 * w));
       final state = _planner.getShopping(weekDay);
       if (state.checked.isNotEmpty ||

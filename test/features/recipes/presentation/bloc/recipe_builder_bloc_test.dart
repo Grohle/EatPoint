@@ -278,4 +278,65 @@ void main() {
       });
     });
   });
+
+  // EatPoint: the method and rough times.
+  group('steps and times', () {
+    test('are saved, blank steps dropped and the others trimmed', () async {
+      bloc.add(const InitializeBuilderEvent());
+      bloc.add(const UpdateNameEvent('Gazpacho'));
+      bloc.add(AddIngredientEvent(meal: _meal('tomato', kcal: 18), amount: 500, unit: 'g'));
+      bloc.add(const UpdateStepsEvent([' Chop it all ', '', 'Blend', '  ']));
+      bloc.add(const UpdateTimesEvent(prepMinutes: 15, cookMinutes: 0));
+      bloc.add(const SaveRecipeEvent());
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+
+      final saved = repo.saved.single;
+      expect(saved.steps, ['Chop it all', 'Blend']);
+      expect(saved.prepMinutes, 15);
+      expect(saved.cookMinutes, 0);
+      expect(saved.totalMinutes, 15);
+    });
+
+    test('an opened recipe keeps them, and a copy from the cookbook keeps '
+        'where it came from', () async {
+      final now = DateTime(2026, 11, 28);
+      bloc.add(InitializeBuilderEvent(
+        existing: RecipeEntity(
+          id: '',
+          name: 'Dal',
+          description: null,
+          ingredients: [
+            RecipeIngredientEntity(
+              snapshotMeal: _meal('lentils', kcal: 350),
+              amount: 200,
+              unit: 'g',
+              convertedAmountG: 200,
+            ),
+          ],
+          totalWeightG: 200,
+          aggregatedNutrimentsPer100: MealNutrimentsEntity.empty(),
+          createdAt: now,
+          updatedAt: now,
+          servingsCount: 3,
+          steps: const ['Fry the onion', 'Add the lentils'],
+          prepMinutes: 10,
+          cookMinutes: 20,
+          sourceCode: 'eatpoint-recipe:dal-lentejas-rojas',
+        ),
+      ));
+      await Future<void>.delayed(Duration.zero);
+      expect(bloc.state.isExistingRecipe, isFalse); // a new recipe
+      expect(bloc.state.steps, ['Fry the onion', 'Add the lentils']);
+
+      bloc.add(const UpdateTimesEvent(prepMinutes: 5));
+      bloc.add(const SaveRecipeEvent());
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+      final saved = repo.saved.single;
+      expect(saved.id, isNotEmpty);
+      expect(saved.prepMinutes, 5);
+      expect(saved.cookMinutes, isNull);
+      expect(saved.sourceCode, 'eatpoint-recipe:dal-lentejas-rojas');
+      expect(saved.steps, ['Fry the onion', 'Add the lentils']);
+    });
+  });
 }
