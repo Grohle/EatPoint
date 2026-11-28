@@ -177,4 +177,76 @@ void main() {
     expect(stored.name, 'Andalusian gazpacho');
     await reopened.close();
   });
+
+  test('a recipe with swaps keeps them when saved to the phone', () async {
+    final r = recipe('tacos-pollo-pico-gallo');
+    final chicken = r.ingredients.indexWhere(
+      (i) => i.nameEs == 'Pechuga de pollo',
+    );
+    final onion = r.ingredients.indexWhere((i) => i.nameEs == 'Cebolla');
+    final tofuSwap = r.ingredients[chicken].swaps.firstWhere(
+      (w) => w.nameEs == 'Tofu firme',
+    );
+    final tofu = db.byId(tofuSwap.foodId)!;
+    final changes = {
+      chicken: IngredientChange.swap(
+        tofu.toMealEntity('es'),
+        'Tofu firme',
+        250,
+      ),
+      onion: const IngredientChange.removed('Cebolla'),
+    };
+    final mine = CatalogueRecipe.toRecipeEntity(
+      r,
+      db,
+      'es',
+      changes: changes,
+      changesLabel: (items) => 'Cambios: $items.',
+      without: (name) => 'sin $name',
+    ).copyWith(id: 'tacos-tofu');
+    expect(mine.ingredients.map((i) => i.snapshotMeal.name), [
+      'Tortillas de maíz',
+      'Tofu firme',
+      'Tomate',
+      'Cilantro',
+      'Zumo de lima',
+      'Aguacate',
+      'Aceite de oliva',
+    ]);
+    expect(
+      mine.description,
+      'Cambios: Pechuga de pollo → Tofu firme (250 g), sin Cebolla.',
+    );
+    final changed = CatalogueRecipe.mealFor(r, db, 'es', changes: changes);
+    expect(changed.code, 'eatpoint-recipe-changed:tacos-pollo-pico-gallo');
+    expect(changed.nutriments.energyKcal100, isNot(r.kcal));
+
+    final dir = await Directory.systemTemp.createTemp('swaps_test');
+    addTearDown(() => dir.delete(recursive: true));
+    Hive.init(dir.path);
+    registerHiveAdaptersOnce();
+    final box = await Hive.openBox<RecipeDBO>('recipes_swaps');
+    await box.put(mine.id, mine.toDBO());
+    await box.close();
+    final reopened = await Hive.openBox<RecipeDBO>('recipes_swaps');
+    final stored = RecipeEntity.fromDBO(reopened.get('tacos-tofu')!);
+    expect(stored.ingredients[1].snapshotMeal.name, 'Tofu firme');
+    expect(stored.ingredients[1].convertedAmountG, 250);
+    expect(stored.description, mine.description);
+    expect(stored.totalWeightG, closeTo(mine.totalWeightG, 0.01));
+    await reopened.close();
+  });
+
+  test('ingredients offer swaps from the database', () {
+    final swaps = recipe('pollo-ajillo').ingredients.first.swaps;
+    expect(swaps.map((w) => w.nameEs), contains('Tofu firme'));
+    for (final r in db.recipes) {
+      for (final i in r.ingredients) {
+        for (final w in i.swaps) {
+          expect(db.byId(w.foodId), isNotNull, reason: '${r.id} ${w.foodId}');
+          expect(w.foodId, isNot(i.foodId));
+        }
+      }
+    }
+  });
 }

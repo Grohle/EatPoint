@@ -263,6 +263,36 @@ void main() {
       await capture(tester, '$tag/recipe_method');
     }, skip: !screenshotsEnabled);
 
+    testWidgets('swap ingredients ($tag)', (tester) async {
+      await loadAppFonts();
+      usePhone(tester);
+      final tacos = foods.recipeByCode(
+        'eatpoint-recipe:tacos-pollo-pico-gallo',
+      )!;
+      await tester.pumpWidget(
+        app(locale, CatalogueRecipeScreen(recipe: tacos)),
+      );
+      await settle(tester);
+      await tester.ensureVisible(id('catalogue-ingredient-1'));
+      await tester.pumpAndSettle();
+      await tester.tap(id('catalogue-ingredient-1'));
+      await tester.pumpAndSettle();
+      await capture(tester, '$tag/recipe_swap_sheet');
+      await tester.tap(id('swap-option-e:235'));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(id('catalogue-ingredient-3'));
+      await tester.pumpAndSettle();
+      await tester.tap(id('catalogue-ingredient-3'));
+      await tester.pumpAndSettle();
+      await tester.tap(id('swap-remove'));
+      await tester.pumpAndSettle();
+      await tester.drag(find.byType(Scrollable).first, const Offset(0, 3000));
+      await tester.pumpAndSettle();
+      await tester.drag(find.byType(Scrollable).first, const Offset(0, -330));
+      await tester.pumpAndSettle();
+      await capture(tester, '$tag/recipe_swapped');
+    }, skip: !screenshotsEnabled);
+
     testWidgets('recipe copy in the editor ($tag)', (tester) async {
       await loadAppFonts();
       usePhone(tester);

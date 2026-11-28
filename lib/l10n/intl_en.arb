@@ -5852,5 +5852,86 @@
   "aiRecipeAgain": "Try again",
   "@aiRecipeAgain": {
     "description": "AI recipe action"
+  },
+  "recipeChangesLine": "Changes: {items}.",
+  "@recipeChangesLine": {
+    "description": "Description line of a changed cookbook recipe",
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "recipeWithout": "without {name}",
+  "@recipeWithout": {
+    "description": "An ingredient taken out",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recipeChanged": "Changed",
+  "@recipeChanged": {
+    "description": "Chip on a cookbook recipe with swaps"
+  },
+  "recipeSwapHint": "Tap an ingredient to swap it for another, change its amount or take it out.",
+  "@recipeSwapHint": {
+    "description": "Hint above a cookbook recipe's ingredients"
+  },
+  "recipeRestoreOriginal": "Back to the original recipe",
+  "@recipeRestoreOriginal": {
+    "description": "Undo every swap"
+  },
+  "recipeRemoved": "taken out",
+  "@recipeRemoved": {
+    "description": "Amount of an ingredient taken out"
+  },
+  "recipeInsteadOf": "instead of {name}",
+  "@recipeInsteadOf": {
+    "description": "Under a swapped ingredient",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recipeSwapTitle": "Change {name}",
+  "@recipeSwapTitle": {
+    "description": "Swap sheet title",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recipeSwapAmount": "Amount",
+  "@recipeSwapAmount": {
+    "description": "Swap sheet grams field"
+  },
+  "recipeSwapKeepFood": "Change only the amount",
+  "@recipeSwapKeepFood": {
+    "description": "Swap sheet: same food, new grams"
+  },
+  "recipeSwapSuggested": "Use instead",
+  "@recipeSwapSuggested": {
+    "description": "Swap sheet suggestions header"
+  },
+  "recipeSwapSearch": "Search another food",
+  "@recipeSwapSearch": {
+    "description": "Swap sheet search hint"
+  },
+  "recipeSwapRemove": "Take it out of the recipe",
+  "@recipeSwapRemove": {
+    "description": "Swap sheet action"
+  },
+  "recipeSwapRestore": "Back to {name}",
+  "@recipeSwapRestore": {
+    "description": "Swap sheet action",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }

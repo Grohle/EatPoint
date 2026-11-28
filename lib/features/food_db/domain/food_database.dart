@@ -235,11 +235,15 @@ class DbRecipeIngredient {
   final String? nameEs;
   final String? nameEn;
 
+  /// EatPoint: foods that can take its place (chicken → turkey, tofu…).
+  final List<DbRecipeSwap> swaps;
+
   const DbRecipeIngredient({
     required this.foodId,
     required this.grams,
     this.nameEs,
     this.nameEn,
+    this.swaps = const [],
   });
 
   bool get toTaste => foodId == null || grams <= 0;
@@ -254,9 +258,39 @@ class DbRecipeIngredient {
     final food = json['f'];
     final grams = json['g'];
     if (food is! String? || grams is! num) return null;
+    final swaps = json['sw'];
     return DbRecipeIngredient(
       foodId: food,
       grams: grams.toDouble(),
+      nameEs: json['es'] as String?,
+      nameEn: json['en'] as String?,
+      swaps: [
+        if (swaps is List)
+          for (final w in swaps) ?DbRecipeSwap.fromJson(w),
+      ],
+    );
+  }
+}
+
+/// EatPoint: a food that can replace an ingredient of a [DbRecipe].
+class DbRecipeSwap {
+  final String foodId;
+  final String? nameEs;
+  final String? nameEn;
+
+  const DbRecipeSwap({required this.foodId, this.nameEs, this.nameEn});
+
+  String name(String languageCode) {
+    final preferred = languageCode == 'es' ? nameEs : nameEn;
+    return preferred ?? nameEs ?? nameEn ?? foodId;
+  }
+
+  static DbRecipeSwap? fromJson(Object? json) {
+    if (json is! Map) return null;
+    final food = json['f'];
+    if (food is! String) return null;
+    return DbRecipeSwap(
+      foodId: food,
       nameEs: json['es'] as String?,
       nameEn: json['en'] as String?,
     );

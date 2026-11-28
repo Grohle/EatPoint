@@ -2590,5 +2590,19 @@
   "aiRecipeMissing": "No se encontraron {count} ingredientes: añádelos en el editor.",
   "aiRecipeSteps": "{count} pasos",
   "aiRecipeReview": "Revisar y guardar",
-  "aiRecipeAgain": "Probar otra vez"
+  "aiRecipeAgain": "Probar otra vez",
+  "recipeChangesLine": "Cambios: {items}.",
+  "recipeWithout": "sin {name}",
+  "recipeChanged": "Modificada",
+  "recipeSwapHint": "Toca un ingrediente para cambiarlo por otro, ajustar la cantidad o quitarlo.",
+  "recipeRestoreOriginal": "Volver a la receta original",
+  "recipeRemoved": "quitado",
+  "recipeInsteadOf": "en vez de {name}",
+  "recipeSwapTitle": "Cambiar {name}",
+  "recipeSwapAmount": "Cantidad",
+  "recipeSwapKeepFood": "Cambiar solo la cantidad",
+  "recipeSwapSuggested": "Puedes usar en su lugar",
+  "recipeSwapSearch": "Busca otro alimento",
+  "recipeSwapRemove": "Quitar de la receta",
+  "recipeSwapRestore": "Volver a {name}"
 }

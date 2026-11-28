@@ -1,9 +1,9 @@
 {
   "format": "eatpoint-foods-manifest",
-  "version": 5,
-  "file": "eatpoint-foods-v5.json.gz",
-  "bytes": 413326,
-  "sha256": "1e0b2659656aa925316b5101c2ca456d33ee4c21bc3056a51f0394a606d1600e",
+  "version": 6,
+  "file": "eatpoint-foods-v6.json.gz",
+  "bytes": 415813,
+  "sha256": "bcc1c655530e5018f0752d18c425576539251df72c14d9c16b8014d2e5af44a4",
   "count": 8825,
   "counts": {
     "eatpoint": 355,
