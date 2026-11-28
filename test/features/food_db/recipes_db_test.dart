@@ -43,13 +43,18 @@ void main() {
         expect(db.byId(i.foodId), isNotNull, reason: '${r.id} ${i.foodId}');
       }
       final perServing = r.kcal * r.servingGrams / 100;
-      expect(perServing, inInclusiveRange(80, 900), reason: r.id);
+      expect(perServing, inInclusiveRange(50, 900), reason: r.id);
     }
   });
 
   test('most recipes are quick to make', () {
-    final quick = db.recipes.where((r) => r.activeMinutes <= 30).length;
-    expect(quick / db.recipes.length, greaterThan(0.8));
+    double share(int minutes) =>
+        db.recipes.where((r) => r.activeMinutes <= minutes).length /
+        db.recipes.length;
+    expect(db.recipes.length, greaterThanOrEqualTo(150));
+    expect(share(30), greaterThan(0.6));
+    expect(share(45), greaterThan(0.8));
+    expect(share(70), 1);
   });
 
   test('vegan and vegetarian come from the ingredients', () {

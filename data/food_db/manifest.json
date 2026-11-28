@@ -2,8 +2,8 @@
   "format": "eatpoint-foods-manifest",
   "version": 6,
   "file": "eatpoint-foods-v6.json.gz",
-  "bytes": 415813,
-  "sha256": "bcc1c655530e5018f0752d18c425576539251df72c14d9c16b8014d2e5af44a4",
+  "bytes": 490263,
+  "sha256": "959c40bbff37af53192100b0915fca2a9bee2f1cfe1fa7804b37b34881657e25",
   "count": 8825,
   "counts": {
     "eatpoint": 355,
@@ -31,5 +31,5 @@
       "url": "https://world.openfoodfacts.org/"
     }
   ],
-  "recipes": 54
+  "recipes": 174
 }
