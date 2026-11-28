@@ -4857,7 +4857,7 @@
   "@generatorEfficient": {
     "description": "Switch"
   },
-  "generatorEfficientHelp": "Fewer different products: the same few vegetables, starches and fruit, one food per kind of protein. Fish and meat early in the week, eggs and pulses later. Every other lunch is the previous dinner, cooked in double. The week stays balanced and varied.",
+  "generatorEfficientHelp": "Fewer different products: the same few vegetables, starches and fruit, one food per kind of protein, and recipes that reuse what you bought in different dishes, days apart. Fish and meat early in the week, eggs and pulses later. The week stays balanced and varied.",
   "@generatorEfficientHelp": {
     "description": "Switch subtitle"
   },
@@ -5852,5 +5852,102 @@
   "aiRecipeAgain": "Try again",
   "@aiRecipeAgain": {
     "description": "AI recipe action"
+  },
+  "recipeChangesLine": "Changes: {items}.",
+  "@recipeChangesLine": {
+    "description": "Description line of a changed cookbook recipe",
+    "placeholders": {
+      "items": {
+        "type": "String"
+      }
+    }
+  },
+  "recipeWithout": "without {name}",
+  "@recipeWithout": {
+    "description": "An ingredient taken out",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recipeChanged": "Changed",
+  "@recipeChanged": {
+    "description": "Chip on a cookbook recipe with swaps"
+  },
+  "recipeSwapHint": "Tap an ingredient to swap it for another, change its amount or take it out.",
+  "@recipeSwapHint": {
+    "description": "Hint above a cookbook recipe's ingredients"
+  },
+  "recipeRestoreOriginal": "Back to the original recipe",
+  "@recipeRestoreOriginal": {
+    "description": "Undo every swap"
+  },
+  "recipeRemoved": "taken out",
+  "@recipeRemoved": {
+    "description": "Amount of an ingredient taken out"
+  },
+  "recipeInsteadOf": "instead of {name}",
+  "@recipeInsteadOf": {
+    "description": "Under a swapped ingredient",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recipeSwapTitle": "Change {name}",
+  "@recipeSwapTitle": {
+    "description": "Swap sheet title",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recipeSwapAmount": "Amount",
+  "@recipeSwapAmount": {
+    "description": "Swap sheet grams field"
+  },
+  "recipeSwapKeepFood": "Change only the amount",
+  "@recipeSwapKeepFood": {
+    "description": "Swap sheet: same food, new grams"
+  },
+  "recipeSwapSuggested": "Use instead",
+  "@recipeSwapSuggested": {
+    "description": "Swap sheet suggestions header"
+  },
+  "recipeSwapSearch": "Search another food",
+  "@recipeSwapSearch": {
+    "description": "Swap sheet search hint"
+  },
+  "recipeSwapRemove": "Take it out of the recipe",
+  "@recipeSwapRemove": {
+    "description": "Swap sheet action"
+  },
+  "recipeSwapRestore": "Back to {name}",
+  "@recipeSwapRestore": {
+    "description": "Swap sheet action",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "generatorUseRecipes": "Plan with recipes",
+  "@generatorUseRecipes": {
+    "description": "Generator switch"
+  },
+  "generatorUseRecipesHelp": "Lunches, dinners and some breakfasts as whole recipes from the cookbook and your own, each ingredient as far apart as the plan allows (on the phone).",
+  "@generatorUseRecipesHelp": {
+    "description": "Generator switch help"
+  },
+  "generatorLeftoversOption": "Leftovers for the next lunch",
+  "@generatorLeftoversOption": {
+    "description": "Generator switch"
+  },
+  "generatorLeftoversHelp": "Cook the dinner double and eat it again at the next day's lunch, every other day.",
+  "@generatorLeftoversHelp": {
+    "description": "Generator switch help"
   }
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:opennutritracker/core/data/repository/recipe_repository.dart';
 import 'package:opennutritracker/core/domain/entity/intake_type_entity.dart';
+import 'package:opennutritracker/core/domain/entity/recipe_entity.dart';
 import 'package:opennutritracker/core/domain/usecase/get_config_usecase.dart';
 import 'package:opennutritracker/core/domain/usecase/save_recipe_usecase.dart';
 import 'package:opennutritracker/core/styles/app_palette.dart';
@@ -409,6 +410,9 @@ class _CatalogueRecipeScreenState extends State<CatalogueRecipeScreen> {
   late int _servings = widget.recipe.servings;
   String? _savedId;
 
+  /// EatPoint: what the user swapped or took out, by ingredient index.
+  final Map<int, IngredientChange> _changes = {};
+
   DbRecipe get _recipe => widget.recipe;
 
   @override
@@ -439,25 +443,64 @@ class _CatalogueRecipeScreenState extends State<CatalogueRecipeScreen> {
         'snack' => s.snackLabel,
         _ => s.recipeFilterDessert,
       },
-    if (_recipe.vegan)
-      s.recipeFilterVegan
-    else if (_recipe.vegetarian)
-      s.recipeFilterVegetarian,
+    // A changed recipe may no longer be vegan or vegetarian.
+    if (_changes.isEmpty)
+      if (_recipe.vegan)
+        s.recipeFilterVegan
+      else if (_recipe.vegetarian)
+        s.recipeFilterVegetarian,
   ];
 
-  Future<void> _save() async {
+  /// The recipe as the user has it, for saving or changing in the editor.
+  RecipeEntity? _draft() {
     final db = FoodDatabase.instance;
-    if (db == null) return;
+    if (db == null) return null;
     final s = S.of(context);
     final lang = Localizations.localeOf(context).languageCode;
-    final draft = CatalogueRecipe.toRecipeEntity(
+    return CatalogueRecipe.toRecipeEntity(
       _recipe,
       db,
       lang,
       servings: _servings,
       toTasteLabel: s.recipeToTasteLine,
       tags: _tags(s),
+      changes: _changes,
+      changesLabel: s.recipeChangesLine,
+      without: s.recipeWithout,
     );
+  }
+
+  /// EatPoint: another food for ingredient [index], its grams, or none.
+  Future<void> _change(int index) async {
+    final db = FoodDatabase.instance;
+    if (db == null) return;
+    final ingredient = _recipe.ingredients[index];
+    final result = await showModalBottomSheet<_SwapResult>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (_) => _SwapSheet(
+        recipe: _recipe,
+        ingredient: ingredient,
+        current: _changes[index],
+        factor: _factor,
+        db: db,
+      ),
+    );
+    if (result == null || !mounted) return;
+    setState(() {
+      if (result.restore) {
+        _changes.remove(index);
+      } else {
+        _changes[index] = result.change!;
+      }
+    });
+  }
+
+  Future<void> _save() async {
+    final draft = _draft();
+    if (draft == null) return;
+    final s = S.of(context);
     final saved = await locator<SaveRecipeUseCase>().save(
       draft.copyWith(id: IdGenerator.getUniqueID()),
     );
@@ -485,18 +528,8 @@ class _CatalogueRecipeScreenState extends State<CatalogueRecipeScreen> {
   }
 
   Future<void> _edit() async {
-    final db = FoodDatabase.instance;
-    if (db == null) return;
-    final s = S.of(context);
-    final lang = Localizations.localeOf(context).languageCode;
-    final draft = CatalogueRecipe.toRecipeEntity(
-      _recipe,
-      db,
-      lang,
-      servings: _servings,
-      toTasteLabel: s.recipeToTasteLine,
-      tags: _tags(s),
-    );
+    final draft = _draft();
+    if (draft == null) return;
     await Navigator.of(context).pushNamed(
       NavigationOptions.recipeBuilderRoute,
       arguments: RecipeBuilderArguments(existing: draft),
@@ -535,7 +568,14 @@ class _CatalogueRecipeScreenState extends State<CatalogueRecipeScreen> {
     Navigator.of(context).pushNamed(
       NavigationOptions.mealDetailRoute,
       arguments: MealDetailScreenArguments(
-        _recipe.toMealEntity(lang),
+        FoodDatabase.instance == null
+            ? _recipe.toMealEntity(lang)
+            : CatalogueRecipe.mealFor(
+                _recipe,
+                FoodDatabase.instance!,
+                lang,
+                changes: _changes,
+              ),
         type,
         DateTime.now(),
         config.usesImperialFoodUnits,
@@ -551,10 +591,19 @@ class _CatalogueRecipeScreenState extends State<CatalogueRecipeScreen> {
     final isDark = theme.brightness == Brightness.dark;
     final palette = isDark ? AppPalette.dark : AppPalette.light;
     final lang = Localizations.localeOf(context).languageCode;
-    final meal = _recipe.toMealEntity(lang);
-    final points = meal.nutriments.macroPointsFor(_recipe.servingGrams);
-    final fibre = meal.nutriments.fibrePointsFor(_recipe.servingGrams);
-    final kcal = (_recipe.kcal * _recipe.servingGrams / 100).round();
+    // With the user's changes, when there are any.
+    final meal = FoodDatabase.instance == null
+        ? _recipe.toMealEntity(lang)
+        : CatalogueRecipe.mealFor(
+            _recipe,
+            FoodDatabase.instance!,
+            lang,
+            changes: _changes,
+          );
+    final serving = meal.servingQuantity ?? _recipe.servingGrams;
+    final points = meal.nutriments.macroPointsFor(serving);
+    final fibre = meal.nutriments.fibrePointsFor(serving);
+    final kcal = ((meal.nutriments.energyKcal100 ?? 0) * serving / 100).round();
     final header = theme.textTheme.titleMedium?.copyWith(
       fontWeight: FontWeight.w700,
     );
@@ -575,6 +624,13 @@ class _CatalogueRecipeScreenState extends State<CatalogueRecipeScreen> {
             children: [
               for (final tag in _tags(s))
                 Chip(label: Text(tag), visualDensity: VisualDensity.compact),
+              if (_changes.isNotEmpty)
+                Chip(
+                  key: const ValueKey('catalogue-changed'),
+                  avatar: const Icon(Icons.swap_horiz, size: 18),
+                  label: Text(s.recipeChanged),
+                  visualDensity: VisualDensity.compact,
+                ),
               if (_savedId != null)
                 ActionChip(
                   avatar: const Icon(Icons.bookmark_added, size: 18),
@@ -651,7 +707,26 @@ class _CatalogueRecipeScreenState extends State<CatalogueRecipeScreen> {
               ),
             ],
           ),
-          for (final i in _recipe.ingredients) _ingredientRow(context, i),
+          Text(
+            s.recipeSwapHint,
+            style: theme.textTheme.bodySmall?.copyWith(
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+          ),
+          for (var index = 0; index < _recipe.ingredients.length; index++)
+            _ingredientRow(context, index),
+          if (_changes.isNotEmpty)
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: Semantics(
+                identifier: 'catalogue-restore',
+                child: TextButton.icon(
+                  onPressed: () => setState(_changes.clear),
+                  icon: const Icon(Icons.restore),
+                  label: Text(s.recipeRestoreOriginal),
+                ),
+              ),
+            ),
           const SizedBox(height: Dimens.spacing24),
           Text(s.recipeStepsLabel, style: header),
           const SizedBox(height: Dimens.spacing12),
@@ -693,46 +768,311 @@ class _CatalogueRecipeScreenState extends State<CatalogueRecipeScreen> {
     );
   }
 
-  Widget _ingredientRow(BuildContext context, DbRecipeIngredient i) {
+  Widget _ingredientRow(BuildContext context, int index) {
     final s = S.of(context);
     final theme = Theme.of(context);
     final format = PointsFormat.of(context);
     final lang = Localizations.localeOf(context).languageCode;
-    final name = i.name(lang);
+    final i = _recipe.ingredients[index];
+    final change = _changes[index];
+    final original = i.name(lang);
     final food = FoodDatabase.instance?.byId(i.foodId);
-    final grams = i.grams * _factor;
-    final unit = food?.liquid == true ? 'ml' : 'g';
-    final portion = i.toTaste
+    final removed = change?.removed ?? false;
+    final name = change == null || removed ? original : change.name;
+    final grams = (change == null ? i.grams : change.grams) * _factor;
+    final liquid = change?.meal?.isLiquid ?? food?.liquid ?? false;
+    final unit = liquid ? 'ml' : 'g';
+    final toTaste = change == null && i.toTaste;
+    final portion = toTaste || removed
         ? null
-        : PortionFormatter.forFood(name, grams, code: food?.code)?.label(lang);
-    final amount = i.toTaste
+        : PortionFormatter.forFood(
+            name,
+            grams,
+            code: change == null ? food?.code : change.meal?.code,
+          )?.label(lang);
+    final amount = toTaste
         ? s.recipeToTaste
+        : removed
+        ? s.recipeRemoved
         : '${format.grams(grams.roundToDouble())} $unit';
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 6),
-      child: Row(
-        children: [
-          Icon(
-            i.toTaste ? Icons.spa_outlined : Icons.circle,
-            size: i.toTaste ? 16 : 8,
-            color: theme.colorScheme.primary,
-          ),
-          const SizedBox(width: Dimens.spacing12),
-          Expanded(child: Text(name, style: theme.textTheme.bodyLarge)),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
+    final muted = theme.colorScheme.onSurfaceVariant;
+    return Semantics(
+      identifier: 'catalogue-ingredient-$index',
+      button: true,
+      child: InkWell(
+        borderRadius: Dimens.borderRadiusS,
+        onTap: () => _change(index),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 6),
+          child: Row(
             children: [
-              Text(amount, style: theme.textTheme.bodyMedium),
-              if (portion != null)
-                Text(
-                  '≈ $portion',
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
-                  ),
+              Icon(
+                change != null
+                    ? Icons.swap_horiz
+                    : toTaste
+                    ? Icons.spa_outlined
+                    : Icons.circle,
+                size: change != null ? 18 : (toTaste ? 16 : 8),
+                color: change != null
+                    ? theme.colorScheme.tertiary
+                    : theme.colorScheme.primary,
+              ),
+              const SizedBox(width: Dimens.spacing12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      name,
+                      style: theme.textTheme.bodyLarge?.copyWith(
+                        decoration: removed ? TextDecoration.lineThrough : null,
+                        color: removed ? muted : null,
+                      ),
+                    ),
+                    if (change != null && !removed && change.name != original)
+                      Text(
+                        s.recipeInsteadOf(original),
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: muted,
+                        ),
+                      ),
+                  ],
                 ),
+              ),
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text(amount, style: theme.textTheme.bodyMedium),
+                  if (portion != null)
+                    Text(
+                      '≈ $portion',
+                      style: theme.textTheme.bodySmall?.copyWith(color: muted),
+                    ),
+                ],
+              ),
+              const SizedBox(width: 4),
+              Icon(Icons.chevron_right, size: 18, color: muted),
             ],
           ),
-        ],
+        ),
+      ),
+    );
+  }
+}
+
+/// What the swap sheet answers: a change, or back to the original.
+class _SwapResult {
+  final IngredientChange? change;
+  final bool restore;
+
+  const _SwapResult.change(IngredientChange this.change) : restore = false;
+  const _SwapResult.restore() : change = null, restore = true;
+}
+
+/// EatPoint: the foods that can replace one ingredient of a cookbook
+/// recipe (the recipe's own suggestions, or any food of the database),
+/// its grams, and a way to take it out.
+class _SwapSheet extends StatefulWidget {
+  final DbRecipe recipe;
+  final DbRecipeIngredient ingredient;
+  final IngredientChange? current;
+
+  /// The servings shown over the recipe's own.
+  final double factor;
+  final FoodDatabase db;
+
+  const _SwapSheet({
+    required this.recipe,
+    required this.ingredient,
+    required this.current,
+    required this.factor,
+    required this.db,
+  });
+
+  @override
+  State<_SwapSheet> createState() => _SwapSheetState();
+}
+
+class _SwapSheetState extends State<_SwapSheet> {
+  final _search = TextEditingController();
+  late final _grams = TextEditingController(
+    text: _shownGrams().round().toString(),
+  );
+
+  double _shownGrams() {
+    final current = widget.current;
+    final base = current != null && !current.removed
+        ? current.grams
+        : widget.ingredient.grams;
+    return base * widget.factor;
+  }
+
+  @override
+  void dispose() {
+    _search.dispose();
+    _grams.dispose();
+    super.dispose();
+  }
+
+  /// Grams typed, for the recipe's own servings.
+  double get _baseGrams {
+    final typed = PointsFormat.parse(_grams.text.trim());
+    final shown = typed == null || typed <= 0 ? _shownGrams() : typed;
+    return shown / widget.factor;
+  }
+
+  void _pick(FoodDbEntry food, String name) => Navigator.pop(
+    context,
+    _SwapResult.change(
+      IngredientChange.swap(
+        food.toMealEntity(Localizations.localeOf(context).languageCode),
+        name,
+        _baseGrams,
+      ),
+    ),
+  );
+
+  Widget _option(BuildContext context, FoodDbEntry food, String name) {
+    final format = PointsFormat.of(context);
+    final s = S.of(context);
+    final lang = Localizations.localeOf(context).languageCode;
+    final grams = _baseGrams * widget.factor;
+    final points = food
+        .toMealEntity(lang)
+        .nutriments
+        .macroPointsFor(grams)
+        .total;
+    return Semantics(
+      identifier: 'swap-option-${food.id}',
+      child: ListTile(
+        dense: true,
+        leading: const Icon(Icons.swap_horiz),
+        title: Text(name),
+        subtitle: food.name(lang) == name
+            ? null
+            : Text(
+                food.name(lang),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+              ),
+        trailing: Text('${format.points(points)} ${s.pointsShort}'),
+        onTap: () => _pick(food, name),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = S.of(context);
+    final theme = Theme.of(context);
+    final lang = Localizations.localeOf(context).languageCode;
+    final ingredient = widget.ingredient;
+    final name = ingredient.name(lang);
+    final suggestions = [
+      for (final w in ingredient.swaps)
+        if (widget.db.byId(w.foodId) case final food?) (food, w.name(lang)),
+    ];
+    final query = _search.text.trim();
+    final found = query.length < 2
+        ? const <FoodDbEntry>[]
+        : widget.db.search(query, languageCode: lang, limit: 12);
+    final original = widget.db.byId(ingredient.foodId);
+    return Padding(
+      padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          maxHeight: MediaQuery.sizeOf(context).height * 0.8,
+        ),
+        child: ListView(
+          shrinkWrap: true,
+          padding: const EdgeInsets.fromLTRB(
+            Dimens.spacing16,
+            0,
+            Dimens.spacing16,
+            Dimens.spacing24,
+          ),
+          children: [
+            Text(s.recipeSwapTitle(name), style: theme.textTheme.titleMedium),
+            const SizedBox(height: Dimens.spacing12),
+            if (!ingredient.toTaste || widget.current != null)
+              Semantics(
+                identifier: 'swap-grams',
+                child: TextField(
+                  controller: _grams,
+                  keyboardType: const TextInputType.numberWithOptions(
+                    decimal: true,
+                  ),
+                  decoration: InputDecoration(
+                    labelText: s.recipeSwapAmount,
+                    suffixText: 'g',
+                    border: const OutlineInputBorder(),
+                    isDense: true,
+                  ),
+                  onChanged: (_) => setState(() {}),
+                ),
+              ),
+            if (original != null && widget.current == null) ...[
+              const SizedBox(height: Dimens.spacing8),
+              Align(
+                alignment: AlignmentDirectional.centerEnd,
+                child: Semantics(
+                  identifier: 'swap-keep-amount',
+                  child: TextButton(
+                    onPressed: () => _pick(original, name),
+                    child: Text(s.recipeSwapKeepFood),
+                  ),
+                ),
+              ),
+            ],
+            if (suggestions.isNotEmpty) ...[
+              const SizedBox(height: Dimens.spacing8),
+              Text(s.recipeSwapSuggested, style: theme.textTheme.labelLarge),
+              for (final (food, label) in suggestions)
+                _option(context, food, label),
+            ],
+            const SizedBox(height: Dimens.spacing12),
+            Semantics(
+              identifier: 'swap-search',
+              child: TextField(
+                controller: _search,
+                decoration: InputDecoration(
+                  prefixIcon: const Icon(Icons.search),
+                  hintText: s.recipeSwapSearch,
+                  border: const OutlineInputBorder(),
+                  isDense: true,
+                ),
+                onChanged: (_) => setState(() {}),
+              ),
+            ),
+            for (final food in found) _option(context, food, food.name(lang)),
+            const Divider(height: Dimens.spacing24),
+            if (widget.current?.removed != true)
+              Semantics(
+                identifier: 'swap-remove',
+                child: ListTile(
+                  leading: Icon(
+                    Icons.remove_circle_outline,
+                    color: theme.colorScheme.error,
+                  ),
+                  title: Text(s.recipeSwapRemove),
+                  onTap: () => Navigator.pop(
+                    context,
+                    _SwapResult.change(IngredientChange.removed(name)),
+                  ),
+                ),
+              ),
+            if (widget.current != null)
+              Semantics(
+                identifier: 'swap-restore',
+                child: ListTile(
+                  leading: const Icon(Icons.restore),
+                  title: Text(s.recipeSwapRestore(name)),
+                  onTap: () =>
+                      Navigator.pop(context, const _SwapResult.restore()),
+                ),
+              ),
+          ],
+        ),
       ),
     );
   }

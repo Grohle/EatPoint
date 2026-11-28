@@ -75,6 +75,11 @@ class _MenuGeneratorScreenState extends State<MenuGeneratorScreen> {
   /// EatPoint: an efficient shopping basket.
   bool _efficient = false;
 
+  /// EatPoint: whole recipes for lunches, dinners and some breakfasts;
+  /// leftover lunches only when asked.
+  bool _useRecipes = true;
+  bool _leftovers = false;
+
   /// Household members who let others plan for them, and the ones this
   /// menu is also for.
   List<MemberSnapshot> _members = const [];
@@ -260,6 +265,9 @@ class _MenuGeneratorScreenState extends State<MenuGeneratorScreen> {
           slots: _slots,
           nameOf: (slot) => names[slot]!,
           pool: pool,
+          recipes: _useRecipes
+              ? MenuGeneratorPool.recipes(knowledge, lang)
+              : const [],
           options: MenuGeneratorOptions(
             days: _dates,
             diet: lead?.diet ?? _profile.diet,
@@ -268,6 +276,8 @@ class _MenuGeneratorScreenState extends State<MenuGeneratorScreen> {
             checker: lead == null ? checker : lead.checker,
             languageCode: lang,
             efficient: _efficient,
+            useRecipes: _useRecipes,
+            leftovers: _leftovers,
             companions: companions.values.toList(),
             leftoversLabel: s.generatorLeftovers,
             fixed: {
@@ -456,6 +466,16 @@ class _MenuGeneratorScreenState extends State<MenuGeneratorScreen> {
             ),
           ),
           Semantics(
+            identifier: 'generator-use-recipes',
+            child: SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(s.generatorUseRecipes),
+              subtitle: Text(s.generatorUseRecipesHelp),
+              value: _useRecipes,
+              onChanged: (v) => setState(() => _useRecipes = v),
+            ),
+          ),
+          Semantics(
             identifier: 'generator-efficient',
             child: SwitchListTile(
               contentPadding: EdgeInsets.zero,
@@ -464,6 +484,19 @@ class _MenuGeneratorScreenState extends State<MenuGeneratorScreen> {
               value: _efficient,
               onChanged: (v) => setState(() {
                 _efficient = v;
+                if (v) _engine = _Engine.phone;
+              }),
+            ),
+          ),
+          Semantics(
+            identifier: 'generator-leftovers',
+            child: SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(s.generatorLeftoversOption),
+              subtitle: Text(s.generatorLeftoversHelp),
+              value: _leftovers,
+              onChanged: (v) => setState(() {
+                _leftovers = v;
                 if (v) _engine = _Engine.phone;
               }),
             ),
@@ -581,7 +614,11 @@ class _MenuGeneratorScreenState extends State<MenuGeneratorScreen> {
                   value: _Engine.ai,
                   icon: const Icon(Icons.auto_awesome_rounded),
                   label: Text(s.generatorEngineAi),
-                  enabled: _aiAvailable && _with.isEmpty && !_efficient,
+                  enabled:
+                      _aiAvailable &&
+                      _with.isEmpty &&
+                      !_efficient &&
+                      !_leftovers,
                 ),
               ],
               selected: {_engine},

@@ -6,7 +6,10 @@ import 'package:opennutritracker/core/domain/usecase/get_intake_usecase.dart';
 import 'package:opennutritracker/core/utils/calc/points_calc.dart';
 import 'package:opennutritracker/core/utils/locator.dart';
 import 'package:opennutritracker/features/add_meal/domain/entity/meal_entity.dart';
+import 'package:opennutritracker/features/diet_profile/domain/diet_checker.dart';
 import 'package:opennutritracker/features/diet_profile/domain/diet_profile.dart';
+import 'package:opennutritracker/features/diet_profile/domain/food_facts.dart';
+import 'package:opennutritracker/features/food_db/domain/food_database.dart';
 import 'package:opennutritracker/features/food_knowledge/domain/food_knowledge.dart';
 import 'package:opennutritracker/features/menu_generator/domain/menu_generator.dart';
 import 'package:opennutritracker/features/menu_import/data/menu_food_matcher.dart';
@@ -68,6 +71,125 @@ class MenuGeneratorPool {
         if (!ownKeys.contains(MenuFoodMatcher.key(food.name(languageCode))))
           GenFood.of(food.toMealEntity(languageCode), knowledge: knowledge),
     ];
+  }
+
+  /// EatPoint: the recipes the generator can plan as whole meals: the
+  /// user's own and the cookbook's of the food database.
+  static List<GenRecipe> recipes(
+    FoodKnowledge knowledge,
+    String languageCode, {
+    FoodDatabase? database,
+    List<RecipeEntity>? own,
+  }) {
+    final out = <GenRecipe>[];
+    final names = <String>{};
+    List<RecipeEntity> mine = own ?? const [];
+    if (own == null) {
+      try {
+        if (locator.isRegistered<RecipeDataSource>()) {
+          mine = [
+            for (final dbo in locator<RecipeDataSource>().getAllRecipes())
+              RecipeEntity.fromDBO(dbo),
+          ];
+        }
+      } catch (e) {
+        _log.fine('Recipes unavailable: $e');
+      }
+    }
+    for (final r in mine) {
+      final recipe = _ownRecipe(r, knowledge);
+      if (recipe != null && names.add(MenuFoodMatcher.key(recipe.name))) {
+        out.add(recipe);
+      }
+    }
+    for (final r
+        in (database ?? FoodDatabase.instance)?.recipes ?? const <DbRecipe>[]) {
+      final recipe = _cookbookRecipe(r, languageCode);
+      if (names.add(MenuFoodMatcher.key(recipe.name))) out.add(recipe);
+    }
+    return out;
+  }
+
+  static String _key(String name) => FoodKnowledge.fold(name);
+
+  static GenRecipe _cookbookRecipe(DbRecipe r, String languageCode) {
+    final weighed = [
+      for (final i in r.ingredients)
+        if (!i.toTaste) i,
+    ];
+    bool staple(DbRecipeIngredient i) =>
+        GenRecipe.staple.hasMatch(_key(i.nameEs ?? '')) ||
+        GenRecipe.staple.hasMatch(_key(i.nameEn ?? ''));
+    return GenRecipe(
+      dish: GenFood(
+        meal: r.toMealEntity(languageCode),
+        tags: const {'recipe'},
+        facts: r.facts ?? FoodFacts(labels: r.labels),
+        ingredientText: [
+          for (final i in r.ingredients) i.name(languageCode),
+        ].join(', '),
+      ),
+      ingredients: {
+        for (final i in weighed)
+          if (!staple(i)) i.foodId ?? _key(i.name(languageCode)),
+      },
+      ingredientNames: [
+        for (final i in weighed)
+          if (!staple(i)) i.name(languageCode),
+      ],
+      kind: GenRecipe.kindOf([
+        for (final i in weighed)
+          ('${i.nameEs ?? ''} ${i.nameEn ?? ''}', i.grams / r.servings),
+      ]),
+      meals: r.meals,
+    );
+  }
+
+  static GenRecipe? _ownRecipe(RecipeEntity r, FoodKnowledge knowledge) {
+    if (r.ingredients.isEmpty || r.totalWeightG <= 0) return null;
+    final servings = (r.servingsCount ?? 1) <= 0 ? 1 : r.servingsCount!;
+    final parts = [
+      for (final i in r.ingredients)
+        (
+          food: GenFood.of(i.snapshotMeal, knowledge: knowledge),
+          grams: i.convertedAmountG,
+        ),
+    ];
+    bool all(DietStyle diet) =>
+        parts.every((p) => MenuGenerator.allowedFor(p.food, diet));
+    final kind = GenRecipe.kindOf([
+      for (final p in parts) (p.food.name, p.grams / servings),
+    ]);
+    final tags = r.tags.map(_key).join(' ');
+    final breakfast = RegExp(r'desayuno|breakfast').hasMatch(tags);
+    return GenRecipe(
+      dish: GenFood(
+        meal: r.toMealEntity(),
+        tags: const {'recipe'},
+        own: true,
+        facts: FoodFacts(
+          contains: {if (!all(DietStyle.pescatarian)) DietTrait.meat},
+          labels: {
+            if (all(DietStyle.vegan)) FoodLabel.vegan,
+            if (all(DietStyle.vegetarian)) FoodLabel.vegetarian,
+          },
+        ),
+        ingredientText: [for (final p in parts) p.food.name].join(', '),
+      ),
+      ingredients: {
+        for (final p in parts)
+          if (!GenRecipe.staple.hasMatch(_key(p.food.name))) _key(p.food.name),
+      },
+      ingredientNames: [
+        for (final p in parts)
+          if (!GenRecipe.staple.hasMatch(_key(p.food.name))) p.food.name,
+      ],
+      kind: kind,
+      meals: {
+        if (breakfast) 'breakfast',
+        if (!breakfast && kind != null) ...{'lunch', 'dinner'},
+      },
+    );
   }
 
   /// The user's own dish names, most recent first, for the AI brief.

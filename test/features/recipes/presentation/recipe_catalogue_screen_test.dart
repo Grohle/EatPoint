@@ -124,4 +124,112 @@ void main() {
     expect(find.text('In my recipes'), findsOneWidget);
     expect(find.text('Save another copy'), findsOneWidget);
   });
+
+  testWidgets('swaps an ingredient, takes one out and changes an amount, '
+      'then saves the changed recipe as mine', (tester) async {
+    final recipe = db.recipeByCode('eatpoint-recipe:pollo-ajillo')!;
+    await pump(tester, CatalogueRecipeScreen(recipe: recipe));
+    final before = tester.widget<Text>(find.textContaining(' pts · ')).data!;
+
+    // Chicken → firm tofu, from the recipe's own suggestions.
+    await tester.tap(bySemanticsId('catalogue-ingredient-0'));
+    await tester.pumpAndSettle();
+    expect(find.text('Change Chicken breast'), findsOneWidget);
+    expect(find.text('Use instead'), findsOneWidget);
+    await tester.tap(bySemanticsId('swap-option-e:235'));
+    await tester.pumpAndSettle();
+    expect(find.text('Firm tofu'), findsOneWidget);
+    expect(find.text('instead of Chicken breast'), findsOneWidget);
+    expect(find.byKey(const ValueKey('catalogue-changed')), findsOneWidget);
+    expect(
+      tester.widget<Text>(find.textContaining(' pts · ')).data,
+      isNot(before),
+    );
+
+    // Garlic out.
+    await tester.tap(bySemanticsId('catalogue-ingredient-1'));
+    await tester.pumpAndSettle();
+    await tester.tap(bySemanticsId('swap-remove'));
+    await tester.pumpAndSettle();
+    expect(find.text('taken out'), findsOneWidget);
+
+    // Less oil, any food searched: 10 g.
+    await tester.tap(bySemanticsId('catalogue-ingredient-2'));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.descendant(
+        of: bySemanticsId('swap-grams'),
+        matching: find.byType(TextField),
+      ),
+      '10',
+    );
+    await tester.tap(bySemanticsId('swap-keep-amount'));
+    await tester.pumpAndSettle();
+    expect(
+      find.descendant(
+        of: bySemanticsId('catalogue-ingredient-2'),
+        matching: find.text('10 g'),
+      ),
+      findsOneWidget,
+    );
+
+    await tester.tap(bySemanticsId('catalogue-save'));
+    await tester.pumpAndSettle();
+    final mine = repo.saved.single;
+    final names = mine.ingredients.map((i) => i.snapshotMeal.name).toList();
+    expect(names, contains('Firm tofu'));
+    expect(names, isNot(contains('Chicken breast')));
+    expect(names, isNot(contains('Garlic')));
+    expect(
+      mine.ingredients
+          .firstWhere((i) => i.snapshotMeal.name == 'Olive oil')
+          .convertedAmountG,
+      10,
+    );
+    expect(mine.ingredients.first.convertedAmountG, 400);
+    expect(
+      mine.description,
+      startsWith(
+        'Changes: Chicken breast → Firm tofu (400 g), without Garlic, '
+        'Olive oil 10 g.',
+      ),
+    );
+    expect(mine.steps, recipe.stepsEn);
+    expect(mine.sourceCode, recipe.code);
+    // No longer the original's diet: only the meals as tags.
+    expect(mine.tags, ['Lunch', 'Dinner']);
+
+    // Back to the original.
+    await tester.tap(bySemanticsId('catalogue-restore'));
+    await tester.pumpAndSettle();
+    expect(find.text('Chicken breast'), findsOneWidget);
+    expect(find.text('Firm tofu'), findsNothing);
+    expect(tester.widget<Text>(find.textContaining(' pts · ')).data, before);
+  });
+
+  testWidgets('any food of the database can replace an ingredient', (
+    tester,
+  ) async {
+    final recipe = db.recipeByCode('eatpoint-recipe:pollo-ajillo')!;
+    await pump(tester, CatalogueRecipeScreen(recipe: recipe));
+    await tester.tap(bySemanticsId('catalogue-ingredient-0'));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.descendant(
+        of: bySemanticsId('swap-search'),
+        matching: find.byType(TextField),
+      ),
+      'turkey breast',
+    );
+    await tester.pumpAndSettle();
+    final option = find.byWidgetPredicate(
+      (w) =>
+          w is Semantics &&
+          (w.properties.identifier?.startsWith('swap-option-u:') ?? false),
+    );
+    expect(option, findsWidgets);
+    await tester.tap(option.first);
+    await tester.pumpAndSettle();
+    expect(find.text('instead of Chicken breast'), findsOneWidget);
+  });
 }

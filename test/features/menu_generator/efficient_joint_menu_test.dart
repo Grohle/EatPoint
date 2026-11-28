@@ -26,6 +26,7 @@ void main() {
 
   GeneratedMenu run({
     bool efficient = false,
+    bool? leftovers,
     List<MenuCompanion> companions = const [],
     int seed = 3,
   }) => MenuGenerator.generate(
@@ -36,6 +37,8 @@ void main() {
       days: days,
       seed: seed,
       efficient: efficient,
+      // As before 0.7.1, the efficient basket with its leftover lunches.
+      leftovers: leftovers ?? efficient,
       companions: companions,
       leftoversLabel: 'Leftovers',
     ),

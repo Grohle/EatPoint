@@ -23,6 +23,9 @@ import 'package:opennutritracker/features/recipes/presentation/screens/recipe_bu
 import 'package:opennutritracker/features/recipes/presentation/screens/recipe_catalogue_screen.dart';
 import 'package:opennutritracker/features/recipes/presentation/screens/ai_recipe_screen.dart';
 import 'package:opennutritracker/features/menu_import/data/menu_food_matcher.dart';
+import 'package:opennutritracker/features/menu_generator/data/menu_generator_sources.dart';
+import 'package:opennutritracker/features/menu_generator/domain/menu_generator.dart';
+import 'package:opennutritracker/features/menu_import/presentation/menu_import_review_screen.dart';
 import 'package:opennutritracker/features/menu_import/data/remote_menu_extractor.dart';
 import 'package:opennutritracker/features/menu_import/domain/imported_recipe.dart';
 import 'package:opennutritracker/core/utils/ai_credential_storage.dart';
@@ -263,6 +266,36 @@ void main() {
       await capture(tester, '$tag/recipe_method');
     }, skip: !screenshotsEnabled);
 
+    testWidgets('swap ingredients ($tag)', (tester) async {
+      await loadAppFonts();
+      usePhone(tester);
+      final tacos = foods.recipeByCode(
+        'eatpoint-recipe:tacos-pollo-pico-gallo',
+      )!;
+      await tester.pumpWidget(
+        app(locale, CatalogueRecipeScreen(recipe: tacos)),
+      );
+      await settle(tester);
+      await tester.ensureVisible(id('catalogue-ingredient-1'));
+      await tester.pumpAndSettle();
+      await tester.tap(id('catalogue-ingredient-1'));
+      await tester.pumpAndSettle();
+      await capture(tester, '$tag/recipe_swap_sheet');
+      await tester.tap(id('swap-option-e:235'));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(id('catalogue-ingredient-3'));
+      await tester.pumpAndSettle();
+      await tester.tap(id('catalogue-ingredient-3'));
+      await tester.pumpAndSettle();
+      await tester.tap(id('swap-remove'));
+      await tester.pumpAndSettle();
+      await tester.drag(find.byType(Scrollable).first, const Offset(0, 3000));
+      await tester.pumpAndSettle();
+      await tester.drag(find.byType(Scrollable).first, const Offset(0, -330));
+      await tester.pumpAndSettle();
+      await capture(tester, '$tag/recipe_swapped');
+    }, skip: !screenshotsEnabled);
+
     testWidgets('recipe copy in the editor ($tag)', (tester) async {
       await loadAppFonts();
       usePhone(tester);
@@ -352,6 +385,52 @@ void main() {
       await tester.drag(find.byType(Scrollable).first, const Offset(0, -520));
       await tester.pumpAndSettle();
       await capture(tester, '$tag/ai_recipe_result');
+    }, skip: !screenshotsEnabled);
+
+    testWidgets('generated menu with recipes ($tag)', (tester) async {
+      await loadAppFonts();
+      usePhone(tester);
+      final knowledge = FoodKnowledge.instance!;
+      final generated = MenuGenerator.generate(
+        slots: demoSlots,
+        nameOf: (slot) => slot.name ?? slot.baseType.name,
+        pool: [
+          for (final f in knowledge.foods)
+            GenFood.of(f.toMealEntity(tag), knowledge: knowledge),
+        ],
+        recipes: MenuGeneratorPool.recipes(
+          knowledge,
+          tag,
+          database: foods,
+          own: const [],
+        ),
+        options: MenuGeneratorOptions(
+          days: [for (var i = 0; i < 7; i++) today.add(Duration(days: i))],
+          seed: 4,
+          efficient: true,
+          languageCode: tag,
+        ),
+      );
+      await tester.pumpWidget(
+        app(
+          locale,
+          MenuImportReviewScreen(
+            menu: generated.menu,
+            slots: demoSlots,
+            initialWeek: today,
+            matcher: GeneratedFoodMatcher(
+              generated.foods,
+              languageCode: tag,
+              searchDatabases: false,
+            ),
+          ),
+        ),
+      );
+      await settle(tester);
+      await settle(tester);
+      await tester.drag(find.byType(Scrollable).first, const Offset(0, -1250));
+      await tester.pumpAndSettle();
+      await capture(tester, '$tag/generated_recipes');
     }, skip: !screenshotsEnabled);
 
     testWidgets('shopping list of any week ($tag)', (tester) async {
