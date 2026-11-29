@@ -2279,5 +2279,14 @@
   "generatorUseRecipes": "Pianifica con ricette",
   "generatorUseRecipesHelp": "Pranzi, cene e alcune colazioni con ricette complete del ricettario e tue, con ogni ingrediente il più distanziato possibile (sul telefono).",
   "generatorLeftoversOption": "Avanzi per il pranzo successivo",
-  "generatorLeftoversHelp": "Cucina la cena doppia e rimangiala a pranzo il giorno dopo, un giorno sì e uno no."
+  "generatorLeftoversHelp": "Cucina la cena doppia e rimangiala a pranzo il giorno dopo, un giorno sì e uno no.",
+  "recipeFitMacros": "Adatta alle mie macro",
+  "recipeFitTitle": "Adatta una porzione a…",
+  "recipeFitHelp": "La quantità di ogni ingrediente cambia un po' (più dell'uno, meno dell'altro) perché una porzione si avvicini il più possibile a carboidrati, proteine e grassi di quel pasto.",
+  "recipeFitMe": "Io",
+  "recipeFitNoBudget": "Configura prima il tuo budget di punti nelle Impostazioni.",
+  "recipeFitDone": "Quantità adattate a {meal}",
+  "recipeServingVsBudget": "Una porzione: {points} di {budget} pt",
+  "recipeAmountTitle": "Quantità di {name}",
+  "aiRecipeTapAmount": "Tocca un alimento per cambiarne la quantità."
 }

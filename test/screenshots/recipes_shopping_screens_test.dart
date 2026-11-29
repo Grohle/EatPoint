@@ -22,6 +22,9 @@ import 'package:opennutritracker/features/recipes/presentation/bloc/recipe_build
 import 'package:opennutritracker/features/recipes/presentation/screens/recipe_builder_screen.dart';
 import 'package:opennutritracker/features/recipes/presentation/screens/recipe_catalogue_screen.dart';
 import 'package:opennutritracker/features/recipes/presentation/screens/ai_recipe_screen.dart';
+import 'package:opennutritracker/features/recipes/presentation/widgets/macro_fit_sheet.dart';
+import 'package:opennutritracker/features/points/domain/entity/meal_slot.dart';
+import 'package:opennutritracker/core/utils/calc/points_calc.dart';
 import 'package:opennutritracker/features/menu_import/data/menu_food_matcher.dart';
 import 'package:opennutritracker/features/menu_generator/data/menu_generator_sources.dart';
 import 'package:opennutritracker/features/menu_generator/domain/menu_generator.dart';
@@ -294,6 +297,54 @@ void main() {
       await tester.drag(find.byType(Scrollable).first, const Offset(0, -330));
       await tester.pumpAndSettle();
       await capture(tester, '$tag/recipe_swapped');
+    }, skip: !screenshotsEnabled);
+
+    testWidgets('fit a recipe to my macros ($tag)', (tester) async {
+      await loadAppFonts();
+      usePhone(tester);
+      final slots = MealSlot.builtIn();
+      MacroFitSheet.debugPeople = [
+        MacroFitPerson(
+          name: '',
+          slots: slots,
+          budgets: const {
+            'breakfast': MacroPoints(carbs: 2.4, protein: 1.2, fat: 0.9),
+            'lunch': MacroPoints(carbs: 3.2, protein: 2.4, fat: 1.4),
+            'dinner': MacroPoints(carbs: 2.2, protein: 2, fat: 1.2),
+            'snack': MacroPoints(carbs: 1, protein: 0.6, fat: 0.4),
+          },
+        ),
+        MacroFitPerson(
+          memberId: 'bbbbbbbbbbbbbbbb',
+          name: 'Leo',
+          slots: slots,
+          budgets: const {
+            'breakfast': MacroPoints(carbs: 3, protein: 1.6, fat: 1.1),
+            'lunch': MacroPoints(carbs: 4.4, protein: 3.2, fat: 1.8),
+            'dinner': MacroPoints(carbs: 3, protein: 2.8, fat: 1.5),
+          },
+        ),
+      ];
+      addTearDown(() => MacroFitSheet.debugPeople = null);
+      final pasta = foods.recipeByCode('eatpoint-recipe:pasta-pesto-pollo')!;
+      await tester.pumpWidget(
+        app(locale, CatalogueRecipeScreen(recipe: pasta)),
+      );
+      await settle(tester);
+      await tester.ensureVisible(id('catalogue-fit'));
+      await tester.pumpAndSettle();
+      await tester.tap(id('catalogue-fit'));
+      await tester.pumpAndSettle();
+      await tester.tap(id('fit-person-1'));
+      await tester.pumpAndSettle();
+      await capture(tester, '$tag/recipe_fit_sheet');
+      await tester.tap(id('fit-slot-lunch'));
+      await tester.pumpAndSettle();
+      await tester.drag(find.byType(Scrollable).first, const Offset(0, 3000));
+      await tester.pumpAndSettle();
+      await tester.drag(find.byType(Scrollable).first, const Offset(0, -300));
+      await tester.pumpAndSettle();
+      await capture(tester, '$tag/recipe_fitted');
     }, skip: !screenshotsEnabled);
 
     testWidgets('recipe copy in the editor ($tag)', (tester) async {

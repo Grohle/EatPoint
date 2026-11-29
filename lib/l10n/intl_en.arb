@@ -5949,5 +5949,59 @@
   "generatorLeftoversHelp": "Cook the dinner double and eat it again at the next day's lunch, every other day.",
   "@generatorLeftoversHelp": {
     "description": "Generator switch help"
+  },
+  "recipeFitMacros": "Fit to my macros",
+  "@recipeFitMacros": {
+    "description": "Button: rescale a recipe's ingredients to a meal's macros"
+  },
+  "recipeFitTitle": "Fit one serving to…",
+  "@recipeFitTitle": {
+    "description": "Macro fit sheet title"
+  },
+  "recipeFitHelp": "Each ingredient's amount changes a little (more of one, less of another) so one serving comes as close as possible to that meal's carbs, protein and fat.",
+  "@recipeFitHelp": {
+    "description": "Macro fit sheet help"
+  },
+  "recipeFitMe": "Me",
+  "@recipeFitMe": {
+    "description": "The user, in the person chooser"
+  },
+  "recipeFitNoBudget": "Set up your points budget first, in Settings.",
+  "@recipeFitNoBudget": {
+    "description": "Macro fit without budgets"
+  },
+  "recipeFitDone": "Amounts fitted to {meal}",
+  "@recipeFitDone": {
+    "description": "Snackbar after fitting",
+    "placeholders": {
+      "meal": {
+        "type": "String"
+      }
+    }
+  },
+  "recipeServingVsBudget": "One serving: {points} of {budget} pts",
+  "@recipeServingVsBudget": {
+    "description": "A serving against a meal budget",
+    "placeholders": {
+      "points": {
+        "type": "String"
+      },
+      "budget": {
+        "type": "String"
+      }
+    }
+  },
+  "recipeAmountTitle": "Amount of {name}",
+  "@recipeAmountTitle": {
+    "description": "Dialog to change an ingredient's amount",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "aiRecipeTapAmount": "Tap a food to change its amount.",
+  "@aiRecipeTapAmount": {
+    "description": "Hint on the AI recipe review"
   }
 }

@@ -2394,5 +2394,14 @@
   "generatorUseRecipes": "Planifier avec des recettes",
   "generatorUseRecipesHelp": "Déjeuners, dîners et quelques petits-déjeuners en recettes complètes (livre de recettes et les vôtres), chaque ingrédient aussi espacé que possible (sur le téléphone).",
   "generatorLeftoversOption": "Restes pour le déjeuner suivant",
-  "generatorLeftoversHelp": "Cuisinez le dîner en double et mangez-le au déjeuner du lendemain, un jour sur deux."
+  "generatorLeftoversHelp": "Cuisinez le dîner en double et mangez-le au déjeuner du lendemain, un jour sur deux.",
+  "recipeFitMacros": "Ajuster à mes macros",
+  "recipeFitTitle": "Ajuster une portion à…",
+  "recipeFitHelp": "La quantité de chaque ingrédient change un peu (plus de l'un, moins de l'autre) pour qu'une portion approche au mieux les glucides, protéines et lipides de ce repas.",
+  "recipeFitMe": "Moi",
+  "recipeFitNoBudget": "Configurez d'abord votre budget de points dans les Réglages.",
+  "recipeFitDone": "Quantités ajustées à {meal}",
+  "recipeServingVsBudget": "Une portion : {points} sur {budget} pts",
+  "recipeAmountTitle": "Quantité de {name}",
+  "aiRecipeTapAmount": "Touchez un aliment pour changer sa quantité."
 }
