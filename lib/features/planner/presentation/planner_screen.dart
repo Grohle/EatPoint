@@ -38,6 +38,7 @@ import 'package:opennutritracker/features/insights/presentation/week_insights_ca
 import 'package:opennutritracker/features/menu_import/presentation/menu_import_screen.dart';
 import 'package:opennutritracker/features/planner/data/planned_meal_logger.dart';
 import 'package:opennutritracker/features/planner/data/planner_data_source.dart';
+import 'package:opennutritracker/features/planner/data/shared_meals.dart';
 import 'package:opennutritracker/features/planner/data/planner_reminder_service.dart';
 import 'package:opennutritracker/features/planner/domain/entity/planner_entities.dart';
 import 'package:opennutritracker/features/planner/domain/shopping_list_builder.dart';
@@ -548,6 +549,29 @@ class _PlannerScreenState extends State<PlannerScreen> {
                     onTap: () => Navigator.of(context).pop(m.memberId),
                   ),
                 ),
+              // EatPoint: the user's meals planned for everyone.
+              const Divider(height: Dimens.spacing16),
+              StatefulBuilder(
+                builder: (context, setSheetState) => Semantics(
+                  identifier: 'planner-shared-meals',
+                  child: SwitchListTile(
+                    secondary: const Icon(Icons.diversity_3_rounded),
+                    title: Text(s.plannerSharedMeals),
+                    subtitle: Text(
+                      SharedMeals.members.isEmpty
+                          ? s.plannerSharedMealsNobody
+                          : s.plannerSharedMealsHelp(
+                              SharedMeals.members.map((m) => m.name).join(', '),
+                            ),
+                    ),
+                    value: _household?.sharedMeals ?? false,
+                    onChanged: (v) async {
+                      await _household?.setSharedMeals(v);
+                      setSheetState(() {});
+                    },
+                  ),
+                ),
+              ),
               const SizedBox(height: Dimens.spacing8),
             ],
           ),
@@ -580,7 +604,7 @@ class _PlannerScreenState extends State<PlannerScreen> {
   /// changed meals go to their phone as edits, on the next sync.
   Future<void> _saveFor(String? memberId, DayPlan plan) async {
     if (memberId == null) {
-      await _source.saveDay(plan);
+      await _saveMine(plan);
       await _rescheduleReminders();
       return;
     }
@@ -610,6 +634,20 @@ class _PlannerScreenState extends State<PlannerScreen> {
       sent = true;
     }
     if (sent) HouseholdAutoSync.instance.syncSoon(Duration.zero);
+  }
+
+  /// EatPoint: saves a day of the user's menu and, with "the same meals for
+  /// the whole household" on, plans its changed meals for the others.
+  Future<void> _saveMine(DayPlan plan) async {
+    final before = _source.getDay(plan.date);
+    await _source.saveDay(plan);
+    if (!SharedMeals.enabled || !mounted) return;
+    await SharedMeals.share(
+      before: before,
+      after: plan,
+      mySlots: _mySlots,
+      languageCode: Localizations.localeOf(context).languageCode,
+    );
   }
 
   static bool _sameItems(List<PlannedItem> a, List<PlannedItem> b) =>
@@ -1206,7 +1244,7 @@ class _PlannerScreenState extends State<PlannerScreen> {
     );
     if (chosen == null) return;
     for (final d in chosen) {
-      await _source.saveDay(source.copyTo(d));
+      await _saveMine(source.copyTo(d));
     }
     await _rescheduleReminders();
   }

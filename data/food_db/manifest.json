@@ -1,16 +1,16 @@
 {
   "format": "eatpoint-foods-manifest",
-  "version": 6,
-  "file": "eatpoint-foods-v6.json.gz",
-  "bytes": 490263,
-  "sha256": "959c40bbff37af53192100b0915fca2a9bee2f1cfe1fa7804b37b34881657e25",
+  "version": 7,
+  "file": "eatpoint-foods-v7.json.gz",
+  "bytes": 501099,
+  "sha256": "4d770d7b5de64235d9ebb608d0ed086d90302d43d8d7c13a9553393c9e352d79",
   "count": 8825,
   "counts": {
     "eatpoint": 355,
     "usda": 4432,
     "off": 4038
   },
-  "generated": "2026-11-28",
+  "generated": "2026-11-29",
   "sources": [
     {
       "id": "eatpoint",
@@ -31,5 +31,5 @@
       "url": "https://world.openfoodfacts.org/"
     }
   ],
-  "recipes": 174
+  "recipes": 210
 }

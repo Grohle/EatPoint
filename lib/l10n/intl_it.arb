@@ -2293,5 +2293,8 @@
   "generatorSourceBoth": "Entrambi",
   "generatorSourceRecipesHelp": "Ogni pasto è una ricetta del ricettario o tua: pranzi, cene, colazioni e spuntini, nessuna due volte finché un'altra va bene. Alimenti solo dove nessuna ricetta va bene.",
   "generatorSourceFoodsHelp": "Piatti semplici composti da alimenti: una proteina, un amido, verdura e olio a pranzo e a cena. Senza ricette.",
-  "generatorSourceBothHelp": "Un mix: ogni giorno un pasto principale è una ricetta e l'altro un piatto di alimenti, e una colazione su due è una ricetta."
+  "generatorSourceBothHelp": "Un mix: ogni giorno un pasto principale è una ricetta e l'altro un piatto di alimenti, e una colazione su due è una ricetta.",
+  "plannerSharedMeals": "Stessi pasti per tutta la casa",
+  "plannerSharedMealsHelp": "Quello che pianifichi nel tuo menù viene pianificato anche per {names}: gli stessi piatti nello stesso pasto, ognuno con la sua porzione e con sostituzioni per ciò che non può mangiare.",
+  "plannerSharedMealsNobody": "Nessuno in casa permette ancora ad altri di pianificare il suo menù: può attivarlo nelle impostazioni della casa."
 }

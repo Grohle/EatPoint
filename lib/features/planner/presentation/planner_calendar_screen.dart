@@ -8,6 +8,7 @@ import 'package:opennutritracker/core/utils/locator.dart';
 import 'package:opennutritracker/features/menu_generator/presentation/menu_generator_screen.dart';
 import 'package:opennutritracker/features/menu_import/presentation/menu_import_screen.dart';
 import 'package:opennutritracker/features/planner/data/planner_data_source.dart';
+import 'package:opennutritracker/features/planner/data/shared_meals.dart';
 import 'package:opennutritracker/features/planner/domain/entity/planner_entities.dart';
 import 'package:opennutritracker/features/points/domain/entity/meal_slot.dart';
 import 'package:opennutritracker/features/points/domain/usecase/get_points_budget_usecase.dart';
@@ -787,6 +788,20 @@ class _PlannerCalendarScreenState extends State<PlannerCalendarScreen> {
     return ok == true;
   }
 
+  /// EatPoint: saves a day of the user's menu and, with "the same meals for
+  /// the whole household" on, plans its changed meals for the others.
+  Future<void> _saveMine(DayPlan plan) async {
+    final before = _source.getDay(plan.date);
+    await _source.saveDay(plan);
+    if (!SharedMeals.enabled || !mounted) return;
+    await SharedMeals.share(
+      before: before,
+      after: plan,
+      mySlots: _mySlots,
+      languageCode: Localizations.localeOf(context).languageCode,
+    );
+  }
+
   /// Empties one meal of [memberId]'s menu (null: the user's). The user's
   /// diary is not touched; a member's change goes to their phone.
   Future<void> _deleteMeal(
@@ -796,7 +811,7 @@ class _PlannerCalendarScreenState extends State<PlannerCalendarScreen> {
   ) async {
     if (memberId == null) {
       final day = _source.getDay(date);
-      await _source.saveDay(
+      await _saveMine(
         day.withMeal(slotId, const []).withLogged(slotId, false),
       );
       return;
@@ -1065,7 +1080,7 @@ class _PlannerCalendarScreenState extends State<PlannerCalendarScreen> {
     var copied = 0;
     for (final date in _pickedSorted) {
       if (date == plan.date) continue;
-      await _source.saveDay(plan.copyTo(date));
+      await _saveMine(plan.copyTo(date));
       copied++;
     }
     setState(_picked.clear);

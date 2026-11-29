@@ -2324,5 +2324,8 @@
   "generatorSourceBoth": "Beidem",
   "generatorSourceRecipesHelp": "Jede Mahlzeit ist ein Rezept aus dem Kochbuch oder ein eigenes: Mittag- und Abendessen, Frühstück und Snacks, keins doppelt, solange ein anderes passt. Lebensmittel nur dort, wo kein Rezept passt.",
   "generatorSourceFoodsHelp": "Einfache Teller aus Lebensmitteln: Eiweiß, eine Sättigungsbeilage, Gemüse und Öl mittags und abends. Ohne Rezepte.",
-  "generatorSourceBothHelp": "Eine Mischung: Jeden Tag ist eine Hauptmahlzeit ein Rezept und die andere ein Teller aus Lebensmitteln, und jedes zweite Frühstück ist ein Rezept."
+  "generatorSourceBothHelp": "Eine Mischung: Jeden Tag ist eine Hauptmahlzeit ein Rezept und die andere ein Teller aus Lebensmitteln, und jedes zweite Frühstück ist ein Rezept.",
+  "plannerSharedMeals": "Gleiche Mahlzeiten für den ganzen Haushalt",
+  "plannerSharedMealsHelp": "Was du in deinem Menü planst, wird auch für {names} geplant: dieselben Gerichte zur selben Mahlzeit, jeweils in der eigenen Portion und mit Ersatz für das, was sie nicht essen können.",
+  "plannerSharedMealsNobody": "Noch erlaubt niemand im Haushalt anderen, sein Menü zu planen: Das lässt sich in den Haushaltseinstellungen einschalten."
 }

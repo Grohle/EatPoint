@@ -12204,5 +12204,2203 @@
     "Brown the breasts in an ovenproof pan with the rest of the oil for 2 minutes a side. Arrange the potatoes, beans and tomatoes around them and bake for 15 minutes, until the chicken is cooked through."
    ]
   }
+ },
+ {
+  "id": "espaguetis-integrales-pollo-champinones",
+  "es": "Espaguetis integrales con pollo y champiñones",
+  "en": "Wholemeal spaghetti with chicken and mushrooms",
+  "servings": 1,
+  "prep": 10,
+  "cook": 15,
+  "rest": 0,
+  "meal": [
+   "lunch",
+   "dinner"
+  ],
+  "ingredients": [
+   [
+    "pasta_integral",
+    50
+   ],
+   [
+    "pollo",
+    125
+   ],
+   [
+    "champinones",
+    80
+   ],
+   [
+    "cebolla",
+    60
+   ],
+   [
+    "tomate_frito",
+    50
+   ],
+   [
+    "aceite",
+    5
+   ],
+   [
+    "sal",
+    0
+   ],
+   [
+    "pimienta",
+    0
+   ]
+  ],
+  "steps": {
+   "es": [
+    "Pon a hervir agua con sal y cuece los espaguetis el tiempo que indique el paquete.",
+    "Mientras, pica la cebolla, lamina los champiñones y corta el pollo en tiras.",
+    "Dora la cebolla en una sartén con el aceite, añade el pollo y después los champiñones; salpimienta.",
+    "Incorpora el tomate frito, deja que se caliente un par de minutos y mézclalo con la pasta escurrida."
+   ],
+   "en": [
+    "Bring salted water to the boil and cook the spaghetti as the packet says.",
+    "Meanwhile chop the onion, slice the mushrooms and cut the chicken into strips.",
+    "Brown the onion in a pan with the oil, add the chicken and then the mushrooms; season.",
+    "Stir in the tomato sauce, let it warm for a couple of minutes and toss with the drained pasta."
+   ]
+  }
+ },
+ {
+  "id": "tortilla-champinones",
+  "es": "Tortilla de champiñones",
+  "en": "Mushroom omelette",
+  "servings": 1,
+  "prep": 5,
+  "cook": 8,
+  "rest": 0,
+  "meal": [
+   "dinner",
+   "lunch"
+  ],
+  "ingredients": [
+   [
+    "huevo",
+    60
+   ],
+   [
+    "champinones",
+    80
+   ],
+   [
+    "cebolla",
+    30
+   ],
+   [
+    "aceite",
+    5
+   ],
+   [
+    "sal",
+    0
+   ],
+   [
+    "pimienta",
+    0
+   ]
+  ],
+  "steps": {
+   "es": [
+    "Pica la cebolla y lamina los champiñones.",
+    "Saltéalos en una sartén pequeña con el aceite hasta que suelten el agua y se doren.",
+    "Bate el huevo con sal y pimienta y viértelo sobre las verduras.",
+    "Cuaja la tortilla a fuego medio, dale la vuelta con un plato y termina un minuto más."
+   ],
+   "en": [
+    "Chop the onion and slice the mushrooms.",
+    "Sauté them in a small pan with the oil until their liquid evaporates and they colour.",
+    "Beat the egg with salt and pepper and pour it over the vegetables.",
+    "Set the omelette over medium heat, flip it with a plate and cook one more minute."
+   ]
+  }
+ },
+ {
+  "id": "ensalada-garbanzos-bonito-huevo",
+  "es": "Ensalada de garbanzos con bonito y huevo",
+  "en": "Chickpea salad with tuna and egg",
+  "servings": 1,
+  "prep": 10,
+  "cook": 10,
+  "rest": 0,
+  "meal": [
+   "lunch",
+   "dinner"
+  ],
+  "ingredients": [
+   [
+    "garbanzos",
+    100
+   ],
+   [
+    "huevo",
+    60
+   ],
+   [
+    "atun",
+    60
+   ],
+   [
+    "pepino",
+    100
+   ],
+   [
+    "tomate",
+    120
+   ],
+   [
+    "queso_fresco",
+    40
+   ],
+   [
+    "cebolla_morada",
+    25
+   ],
+   [
+    "pipas_calabaza",
+    10
+   ],
+   [
+    "aceite",
+    8
+   ],
+   [
+    "sal",
+    0
+   ]
+  ],
+  "steps": {
+   "es": [
+    "Cuece el huevo 10 minutos, enfríalo y pélalo.",
+    "Enjuaga y escurre los garbanzos.",
+    "Trocea el pepino, el tomate, la cebolla morada y el queso fresco.",
+    "Junta todo en un bol con el bonito escurrido y el huevo en cuartos.",
+    "Aliña con aceite y sal y espolvorea las pipas de calabaza."
+   ],
+   "en": [
+    "Boil the egg for 10 minutes, cool and peel it.",
+    "Rinse and drain the chickpeas.",
+    "Dice the cucumber, tomato, red onion and fresh cheese.",
+    "Combine everything in a bowl with the drained tuna and the egg in quarters.",
+    "Dress with oil and salt and scatter over the pumpkin seeds."
+   ]
+  }
+ },
+ {
+  "id": "ensalada-salmon-ahumado-feta",
+  "es": "Ensalada de salmón ahumado con feta y aguacate",
+  "en": "Smoked salmon salad with feta and avocado",
+  "servings": 1,
+  "prep": 10,
+  "cook": 0,
+  "rest": 0,
+  "meal": [
+   "lunch",
+   "dinner"
+  ],
+  "ingredients": [
+   [
+    "canonigos",
+    40
+   ],
+   [
+    "salmon_ahumado",
+    60
+   ],
+   [
+    "feta",
+    30
+   ],
+   [
+    "tomate_cherry",
+    80
+   ],
+   [
+    "aguacate",
+    40
+   ],
+   [
+    "aceite",
+    5
+   ],
+   [
+    "limon",
+    5
+   ],
+   [
+    "pimienta",
+    0
+   ]
+  ],
+  "steps": {
+   "es": [
+    "Lava y escurre los canónigos y colócalos en el plato.",
+    "Parte los tomates cherry por la mitad y el aguacate en láminas.",
+    "Reparte por encima el salmón en tiras y el feta desmenuzado.",
+    "Aliña con aceite, unas gotas de limón y pimienta."
+   ],
+   "en": [
+    "Wash and drain the lamb's lettuce and put it on the plate.",
+    "Halve the cherry tomatoes and slice the avocado.",
+    "Top with the salmon in strips and the crumbled feta.",
+    "Dress with oil, a few drops of lemon and pepper."
+   ]
+  }
+ },
+ {
+  "id": "sopa-fria-sandia-tomate",
+  "es": "Sopa fría de sandía y tomate",
+  "en": "Chilled watermelon and tomato soup",
+  "servings": 1,
+  "prep": 10,
+  "cook": 0,
+  "rest": 60,
+  "meal": [
+   "lunch",
+   "dinner"
+  ],
+  "ingredients": [
+   [
+    "sandia",
+    50
+   ],
+   [
+    "tomate",
+    360
+   ],
+   [
+    "albahaca",
+    3
+   ],
+   [
+    "aceite",
+    10
+   ],
+   [
+    "sal",
+    0
+   ],
+   [
+    "pimienta",
+    0
+   ]
+  ],
+  "steps": {
+   "es": [
+    "Retira la corteza y las pepitas de la sandía.",
+    "Quita la parte dura a los tomates y córtalos en trozos.",
+    "Tritura sandía y tomate con sal y pimienta hasta que quede fino y pásalo por un colador.",
+    "Tritura las hojas de albahaca con el aceite.",
+    "Enfría la sopa en la nevera y sírvela con un hilo del aceite de albahaca."
+   ],
+   "en": [
+    "Remove the rind and seeds from the watermelon.",
+    "Core the tomatoes and cut them into pieces.",
+    "Blend watermelon and tomato with salt and pepper until smooth, then strain.",
+    "Blend the basil leaves with the oil.",
+    "Chill the soup and serve with a drizzle of the basil oil."
+   ]
+  }
+ },
+ {
+  "id": "ensalada-aguacate-mango-pollo",
+  "es": "Ensalada de aguacate, mango y pollo",
+  "en": "Avocado, mango and chicken salad",
+  "servings": 1,
+  "prep": 10,
+  "cook": 10,
+  "rest": 0,
+  "meal": [
+   "lunch",
+   "dinner"
+  ],
+  "ingredients": [
+   [
+    "pollo",
+    150
+   ],
+   [
+    "aguacate",
+    70
+   ],
+   [
+    "mango",
+    60
+   ],
+   [
+    "tomate",
+    90
+   ],
+   [
+    "espinacas",
+    30
+   ],
+   [
+    "aceite",
+    5
+   ],
+   [
+    "sal",
+    0
+   ],
+   [
+    "pimienta",
+    0
+   ]
+  ],
+  "steps": {
+   "es": [
+    "Salpimienta la pechuga y hazla a la plancha unos 4 minutos por lado; déjala templar y córtala en tiras.",
+    "Pela y trocea el aguacate y el mango; corta el tomate en dados.",
+    "Pon las espinacas en un plato y reparte encima la fruta, el tomate y el pollo.",
+    "Aliña con el aceite y una pizca de sal."
+   ],
+   "en": [
+    "Season the breast and grill it about 4 minutes a side; let it cool slightly and slice.",
+    "Peel and dice the avocado and mango; dice the tomato.",
+    "Lay the spinach on a plate and top with the fruit, tomato and chicken.",
+    "Dress with the oil and a pinch of salt."
+   ]
+  }
+ },
+ {
+  "id": "noodles-calabacin-zanahoria-champinones",
+  "es": "Noodles de calabacín, zanahoria y champiñones",
+  "en": "Courgette and carrot noodles with mushrooms",
+  "servings": 1,
+  "prep": 10,
+  "cook": 8,
+  "rest": 0,
+  "meal": [
+   "dinner",
+   "lunch"
+  ],
+  "ingredients": [
+   [
+    "calabacin",
+    100
+   ],
+   [
+    "zanahoria",
+    60
+   ],
+   [
+    "champinones",
+    80
+   ],
+   [
+    "cebolla",
+    30
+   ],
+   [
+    "aceite",
+    5
+   ],
+   [
+    "sal",
+    0
+   ],
+   [
+    "pimienta",
+    0
+   ]
+  ],
+  "steps": {
+   "es": [
+    "Pela la zanahoria y corta zanahoria y calabacín en tiras largas con un espiralizador o pelador.",
+    "Pica la cebolla fina y lamina los champiñones.",
+    "Sofríe la cebolla en el aceite a fuego medio y añade los champiñones.",
+    "Agrega las tiras de verdura y saltea 5 minutos, que queden al dente; salpimienta."
+   ],
+   "en": [
+    "Peel the carrot and cut carrot and courgette into long ribbons with a spiraliser or peeler.",
+    "Finely chop the onion and slice the mushrooms.",
+    "Soften the onion in the oil over medium heat and add the mushrooms.",
+    "Add the vegetable ribbons and stir-fry 5 minutes until just tender; season."
+   ]
+  }
+ },
+ {
+  "id": "salteado-garbanzos-verduras",
+  "es": "Salteado de garbanzos con verduras",
+  "en": "Chickpea and vegetable stir-fry",
+  "servings": 1,
+  "prep": 10,
+  "cook": 12,
+  "rest": 0,
+  "meal": [
+   "lunch",
+   "dinner"
+  ],
+  "ingredients": [
+   [
+    "garbanzos",
+    100
+   ],
+   [
+    "cebolla",
+    60
+   ],
+   [
+    "calabacin",
+    100
+   ],
+   [
+    "zanahoria",
+    40
+   ],
+   [
+    "brocoli",
+    80
+   ],
+   [
+    "aceite",
+    8
+   ],
+   [
+    "sal",
+    0
+   ],
+   [
+    "pimienta",
+    0
+   ]
+  ],
+  "steps": {
+   "es": [
+    "Enjuaga y escurre los garbanzos.",
+    "Corta la cebolla, el calabacín y la zanahoria en trozos pequeños y separa el brócoli en ramilletes.",
+    "Saltea primero la cebolla y la zanahoria en el aceite, luego el brócoli y el calabacín.",
+    "Añade los garbanzos, salpimienta y deja 3 minutos más removiendo."
+   ],
+   "en": [
+    "Rinse and drain the chickpeas.",
+    "Cut the onion, courgette and carrot small and break the broccoli into florets.",
+    "Stir-fry the onion and carrot in the oil first, then the broccoli and courgette.",
+    "Add the chickpeas, season and cook 3 more minutes, stirring."
+   ]
+  }
+ },
+ {
+  "id": "ensalada-patata-espinacas-atun",
+  "es": "Ensalada templada de patata, espinacas y atún",
+  "en": "Potato, spinach and tuna salad",
+  "servings": 1,
+  "prep": 10,
+  "cook": 20,
+  "rest": 0,
+  "meal": [
+   "lunch",
+   "dinner"
+  ],
+  "ingredients": [
+   [
+    "patata",
+    200
+   ],
+   [
+    "espinacas",
+    40
+   ],
+   [
+    "atun",
+    60
+   ],
+   [
+    "tomate",
+    120
+   ],
+   [
+    "aceite",
+    8
+   ],
+   [
+    "sal",
+    0
+   ]
+  ],
+  "steps": {
+   "es": [
+    "Cuece la patata con piel unos 20 minutos, hasta que esté tierna; pélala y córtala en dados.",
+    "Lava las espinacas y trocea el tomate.",
+    "Mezcla la patata con las espinacas, el tomate y el atún escurrido.",
+    "Aliña con aceite y sal; se puede tomar templada o fría."
+   ],
+   "en": [
+    "Boil the potato in its skin for about 20 minutes until tender; peel and dice it.",
+    "Wash the spinach and chop the tomato.",
+    "Toss the potato with the spinach, tomato and drained tuna.",
+    "Dress with oil and salt; serve warm or cold."
+   ]
+  }
+ },
+ {
+  "id": "verduras-horno-mozzarella",
+  "es": "Verduras al horno con mozzarella",
+  "en": "Roast vegetables with mozzarella",
+  "servings": 1,
+  "prep": 10,
+  "cook": 25,
+  "rest": 0,
+  "meal": [
+   "dinner",
+   "lunch"
+  ],
+  "ingredients": [
+   [
+    "berenjena",
+    80
+   ],
+   [
+    "calabacin",
+    60
+   ],
+   [
+    "tomate_cherry",
+    80
+   ],
+   [
+    "mozzarella",
+    40
+   ],
+   [
+    "aceite",
+    8
+   ],
+   [
+    "oregano",
+    0
+   ],
+   [
+    "sal",
+    0
+   ],
+   [
+    "pimienta",
+    0
+   ]
+  ],
+  "steps": {
+   "es": [
+    "Precalienta el horno a 200 °C.",
+    "Corta la berenjena y el calabacín en rodajas y colócalos en una bandeja con los cherry.",
+    "Riega con el aceite, salpimienta y hornea unos 20 minutos.",
+    "Reparte la mozzarella en trozos y el orégano y gratina 5 minutos más."
+   ],
+   "en": [
+    "Heat the oven to 200 °C.",
+    "Slice the aubergine and courgette and lay them on a tray with the cherry tomatoes.",
+    "Drizzle with the oil, season and roast about 20 minutes.",
+    "Scatter over the torn mozzarella and oregano and grill 5 more minutes."
+   ]
+  }
+ },
+ {
+  "id": "ensalada-pimientos-asados-cherry",
+  "es": "Ensalada de pimientos asados, cebolla morada y cherry",
+  "en": "Roast pepper, red onion and cherry tomato salad",
+  "servings": 1,
+  "prep": 5,
+  "cook": 35,
+  "rest": 10,
+  "meal": [
+   "lunch",
+   "dinner"
+  ],
+  "ingredients": [
+   [
+    "pimiento_rojo",
+    150
+   ],
+   [
+    "cebolla_morada",
+    40
+   ],
+   [
+    "tomate_cherry",
+    100
+   ],
+   [
+    "aceite",
+    8
+   ],
+   [
+    "vinagre",
+    5
+   ],
+   [
+    "sal",
+    0
+   ]
+  ],
+  "steps": {
+   "es": [
+    "Asa el pimiento entero en el horno a 200 °C unos 35 minutos, dándole la vuelta a mitad.",
+    "Tápalo para que sude, pélalo y córtalo en tiras.",
+    "Corta la cebolla morada en juliana y los tomates cherry por la mitad.",
+    "Mézclalo todo y aliña con aceite, vinagre y sal."
+   ],
+   "en": [
+    "Roast the whole pepper at 200 °C for about 35 minutes, turning halfway.",
+    "Cover it to steam, then peel and cut into strips.",
+    "Thinly slice the red onion and halve the cherry tomatoes.",
+    "Combine and dress with oil, vinegar and salt."
+   ]
+  }
+ },
+ {
+  "id": "mini-pizzas-berenjena",
+  "es": "Mini pizzas de berenjena",
+  "en": "Aubergine mini pizzas",
+  "servings": 1,
+  "prep": 10,
+  "cook": 15,
+  "rest": 0,
+  "meal": [
+   "dinner",
+   "lunch"
+  ],
+  "ingredients": [
+   [
+    "berenjena",
+    150
+   ],
+   [
+    "tomate_frito",
+    40
+   ],
+   [
+    "jamon_york",
+    40
+   ],
+   [
+    "mozzarella_rallada",
+    30
+   ],
+   [
+    "aceite",
+    5
+   ],
+   [
+    "oregano",
+    0
+   ],
+   [
+    "sal",
+    0
+   ]
+  ],
+  "steps": {
+   "es": [
+    "Precalienta el horno a 200 °C y corta la berenjena en rodajas de un dedo.",
+    "Úntalas con el aceite, sálalas y hornéalas 8-10 minutos hasta que estén tiernas.",
+    "Cubre cada rodaja con tomate frito, jamón en trocitos y queso.",
+    "Gratínalas unos 5 minutos y espolvorea orégano."
+   ],
+   "en": [
+    "Heat the oven to 200 °C and slice the aubergine about 1 cm thick.",
+    "Brush with the oil, salt and bake 8-10 minutes until soft.",
+    "Top each slice with tomato sauce, chopped ham and cheese.",
+    "Grill about 5 minutes and sprinkle with oregano."
+   ]
+  }
+ },
+ {
+  "id": "salteado-guisantes-cebolla-cherry",
+  "es": "Salteado de guisantes con cebolla y tomates cherry",
+  "en": "Peas sautéed with onion and cherry tomatoes",
+  "servings": 1,
+  "prep": 5,
+  "cook": 8,
+  "rest": 0,
+  "meal": [
+   "dinner",
+   "lunch"
+  ],
+  "ingredients": [
+   [
+    "guisantes",
+    60
+   ],
+   [
+    "cebolla",
+    30
+   ],
+   [
+    "tomate_cherry",
+    80
+   ],
+   [
+    "aceite",
+    5
+   ],
+   [
+    "sal",
+    0
+   ],
+   [
+    "pimienta",
+    0
+   ]
+  ],
+  "steps": {
+   "es": [
+    "Pica la cebolla y parte los cherry por la mitad.",
+    "Pocha la cebolla en el aceite a fuego medio.",
+    "Añade los guisantes y los tomates y saltea 4-5 minutos.",
+    "Salpimienta y sirve."
+   ],
+   "en": [
+    "Chop the onion and halve the cherry tomatoes.",
+    "Soften the onion in the oil over medium heat.",
+    "Add the peas and tomatoes and sauté 4-5 minutes.",
+    "Season and serve."
+   ]
+  }
+ },
+ {
+  "id": "salteado-brocoli-champinones-pimientos",
+  "es": "Salteado de brócoli, champiñones y pimientos",
+  "en": "Broccoli, mushroom and pepper stir-fry",
+  "servings": 1,
+  "prep": 10,
+  "cook": 10,
+  "rest": 0,
+  "meal": [
+   "dinner",
+   "lunch"
+  ],
+  "ingredients": [
+   [
+    "brocoli",
+    120
+   ],
+   [
+    "champinones",
+    80
+   ],
+   [
+    "cebolla",
+    30
+   ],
+   [
+    "pimiento_rojo",
+    50
+   ],
+   [
+    "pimiento_verde",
+    60
+   ],
+   [
+    "aceite",
+    8
+   ],
+   [
+    "sal",
+    0
+   ],
+   [
+    "pimienta",
+    0
+   ]
+  ],
+  "steps": {
+   "es": [
+    "Separa el brócoli en ramilletes y escáldalo 2 minutos en agua hirviendo.",
+    "Corta la cebolla y los pimientos en tiras y lamina los champiñones.",
+    "Saltea cebolla y pimientos en el aceite a fuego vivo, luego añade los champiñones.",
+    "Incorpora el brócoli, salpimienta y saltea 2-3 minutos más."
+   ],
+   "en": [
+    "Break the broccoli into florets and blanch 2 minutes in boiling water.",
+    "Cut the onion and peppers into strips and slice the mushrooms.",
+    "Stir-fry onion and peppers in the oil over high heat, then add the mushrooms.",
+    "Add the broccoli, season and cook 2-3 more minutes."
+   ]
+  }
+ },
+ {
+  "id": "ensalada-lentejas-aguacate-huevo",
+  "es": "Ensalada de lentejas con aguacate y huevo",
+  "en": "Lentil salad with avocado and egg",
+  "servings": 1,
+  "prep": 10,
+  "cook": 10,
+  "rest": 0,
+  "meal": [
+   "lunch",
+   "dinner"
+  ],
+  "ingredients": [
+   [
+    "lentejas_cocidas",
+    100
+   ],
+   [
+    "tomate",
+    120
+   ],
+   [
+    "zanahoria",
+    40
+   ],
+   [
+    "aguacate",
+    70
+   ],
+   [
+    "feta",
+    30
+   ],
+   [
+    "huevo",
+    60
+   ],
+   [
+    "aceite",
+    5
+   ],
+   [
+    "vinagre",
+    5
+   ],
+   [
+    "sal",
+    0
+   ]
+  ],
+  "steps": {
+   "es": [
+    "Cuece el huevo 10 minutos, enfríalo y pélalo.",
+    "Enjuaga las lentejas y escúrrelas bien.",
+    "Ralla la zanahoria y corta en dados el tomate y el aguacate.",
+    "Mezcla todo con las lentejas, añade el queso desmenuzado y el huevo en trozos.",
+    "Aliña con aceite, vinagre y sal."
+   ],
+   "en": [
+    "Boil the egg for 10 minutes, cool and peel it.",
+    "Rinse the lentils and drain well.",
+    "Grate the carrot and dice the tomato and avocado.",
+    "Mix everything with the lentils, add the crumbled cheese and the chopped egg.",
+    "Dress with oil, vinegar and salt."
+   ]
+  }
+ },
+ {
+  "id": "guisantes-verduras-quinoa-huevo",
+  "es": "Guisantes con verduras, quinoa y huevo",
+  "en": "Peas with vegetables, quinoa and egg",
+  "servings": 1,
+  "prep": 10,
+  "cook": 20,
+  "rest": 0,
+  "meal": [
+   "lunch",
+   "dinner"
+  ],
+  "ingredients": [
+   [
+    "quinoa",
+    40
+   ],
+   [
+    "guisantes",
+    50
+   ],
+   [
+    "cebolla",
+    30
+   ],
+   [
+    "pimiento_verde",
+    60
+   ],
+   [
+    "pimiento_rojo",
+    50
+   ],
+   [
+    "champinones",
+    60
+   ],
+   [
+    "huevo",
+    60
+   ],
+   [
+    "aceite",
+    8
+   ],
+   [
+    "sal",
+    0
+   ],
+   [
+    "pimienta",
+    0
+   ]
+  ],
+  "steps": {
+   "es": [
+    "Lava la quinoa y cuécela en el doble de agua unos 15 minutos.",
+    "Pica la cebolla y los pimientos y lamina los champiñones.",
+    "Sofríe las verduras en el aceite y añade los guisantes los últimos 5 minutos.",
+    "Mezcla con la quinoa escurrida y salpimienta.",
+    "Haz el huevo a la plancha y ponlo por encima."
+   ],
+   "en": [
+    "Rinse the quinoa and simmer it in twice its volume of water for about 15 minutes.",
+    "Chop the onion and peppers and slice the mushrooms.",
+    "Sauté the vegetables in the oil and add the peas for the last 5 minutes.",
+    "Stir in the drained quinoa and season.",
+    "Fry the egg on a griddle and put it on top."
+   ]
+  }
+ },
+ {
+  "id": "ensalada-pasta-atun-feta",
+  "es": "Ensalada de pasta integral con atún y feta",
+  "en": "Wholemeal pasta salad with tuna and feta",
+  "servings": 1,
+  "prep": 10,
+  "cook": 12,
+  "rest": 0,
+  "meal": [
+   "lunch",
+   "dinner"
+  ],
+  "ingredients": [
+   [
+    "pasta_integral",
+    50
+   ],
+   [
+    "atun",
+    60
+   ],
+   [
+    "tomate",
+    120
+   ],
+   [
+    "feta",
+    30
+   ],
+   [
+    "maiz",
+    30
+   ],
+   [
+    "cebolla_morada",
+    25
+   ],
+   [
+    "huevo",
+    60
+   ],
+   [
+    "aceite",
+    5
+   ],
+   [
+    "sal",
+    0
+   ]
+  ],
+  "steps": {
+   "es": [
+    "Cuece la pasta en agua con sal y el huevo en otro cazo durante 10 minutos.",
+    "Escurre la pasta y enfríala bajo el grifo; pela el huevo.",
+    "Trocea el tomate, la cebolla morada y el feta.",
+    "Mezcla la pasta con el atún, el maíz, las verduras, el queso y el huevo en trozos y aliña con aceite."
+   ],
+   "en": [
+    "Cook the pasta in salted water and boil the egg in another pan for 10 minutes.",
+    "Drain the pasta and cool it under the tap; peel the egg.",
+    "Dice the tomato, red onion and feta.",
+    "Toss the pasta with the tuna, sweetcorn, vegetables, cheese and chopped egg and dress with oil."
+   ]
+  }
+ },
+ {
+  "id": "mini-pizzas-calabacin",
+  "es": "Mini pizzas de calabacín",
+  "en": "Courgette mini pizzas",
+  "servings": 1,
+  "prep": 10,
+  "cook": 15,
+  "rest": 0,
+  "meal": [
+   "dinner",
+   "lunch"
+  ],
+  "ingredients": [
+   [
+    "calabacin",
+    120
+   ],
+   [
+    "tomate_frito",
+    40
+   ],
+   [
+    "tomate_cherry",
+    40
+   ],
+   [
+    "jamon_york",
+    40
+   ],
+   [
+    "mozzarella_rallada",
+    30
+   ],
+   [
+    "aceite",
+    5
+   ],
+   [
+    "oregano",
+    0
+   ],
+   [
+    "sal",
+    0
+   ]
+  ],
+  "steps": {
+   "es": [
+    "Precalienta el horno a 200 °C y corta el calabacín en rodajas gruesas o a lo largo.",
+    "Úntalas con aceite, sálalas y hornéalas unos 8 minutos.",
+    "Pon encima tomate frito, cherry en rodajas, jamón y queso.",
+    "Gratina 5 minutos y añade orégano al sacarlas."
+   ],
+   "en": [
+    "Heat the oven to 200 °C and cut the courgette into thick rounds or lengthways.",
+    "Brush with oil, salt and bake about 8 minutes.",
+    "Top with tomato sauce, sliced cherry tomatoes, ham and cheese.",
+    "Grill 5 minutes and add oregano when they come out."
+   ]
+  }
+ },
+ {
+  "id": "salteado-pollo-pimientos-champinones",
+  "es": "Salteado de pollo con pimientos y champiñones",
+  "en": "Chicken stir-fry with peppers and mushrooms",
+  "servings": 1,
+  "prep": 10,
+  "cook": 12,
+  "rest": 0,
+  "meal": [
+   "lunch",
+   "dinner"
+  ],
+  "ingredients": [
+   [
+    "pollo",
+    200
+   ],
+   [
+    "cebolla",
+    60
+   ],
+   [
+    "pimiento_rojo",
+    50
+   ],
+   [
+    "pimiento_verde",
+    60
+   ],
+   [
+    "champinones",
+    80
+   ],
+   [
+    "aceite",
+    8
+   ],
+   [
+    "sal",
+    0
+   ],
+   [
+    "pimienta",
+    0
+   ]
+  ],
+  "steps": {
+   "es": [
+    "Corta el pollo en tiras y salpimiéntalo.",
+    "Corta la cebolla y los pimientos en tiras y lamina los champiñones.",
+    "Dora el pollo en el aceite a fuego fuerte y sácalo.",
+    "En la misma sartén saltea las verduras unos 6 minutos, devuelve el pollo y mezcla 2 minutos."
+   ],
+   "en": [
+    "Cut the chicken into strips and season.",
+    "Cut the onion and peppers into strips and slice the mushrooms.",
+    "Brown the chicken in the oil over high heat and set aside.",
+    "In the same pan stir-fry the vegetables about 6 minutes, return the chicken and toss for 2 minutes."
+   ]
+  }
+ },
+ {
+  "id": "salmon-papillote-verduras",
+  "es": "Salmón en papillote con verduras",
+  "en": "Salmon en papillote with vegetables",
+  "servings": 1,
+  "prep": 10,
+  "cook": 20,
+  "rest": 0,
+  "meal": [
+   "lunch",
+   "dinner"
+  ],
+  "ingredients": [
+   [
+    "salmon",
+    125
+   ],
+   [
+    "puerro",
+    60
+   ],
+   [
+    "zanahoria",
+    60
+   ],
+   [
+    "calabacin",
+    50
+   ],
+   [
+    "aceite",
+    8
+   ],
+   [
+    "romero",
+    0
+   ],
+   [
+    "perejil",
+    3
+   ],
+   [
+    "sal",
+    0
+   ],
+   [
+    "pimienta",
+    0
+   ]
+  ],
+  "steps": {
+   "es": [
+    "Precalienta el horno a 180 °C.",
+    "Corta el puerro, la zanahoria y el calabacín en tiras finas y saltéalos 3 minutos con la mitad del aceite.",
+    "Pon las verduras sobre papel de horno o aluminio, el salmón encima, salpimienta, añade las hierbas y el resto del aceite.",
+    "Cierra bien el paquete y hornea unos 15 minutos."
+   ],
+   "en": [
+    "Heat the oven to 180 °C.",
+    "Cut the leek, carrot and courgette into thin strips and sauté for 3 minutes with half the oil.",
+    "Lay the vegetables on baking paper or foil, put the salmon on top, season, add the herbs and the rest of the oil.",
+    "Seal the parcel tightly and bake about 15 minutes."
+   ]
+  }
+ },
+ {
+  "id": "guisantes-jamon-huevo-plancha",
+  "es": "Guisantes con cebolla, jamón y huevo a la plancha",
+  "en": "Peas with onion, ham and a fried egg",
+  "servings": 1,
+  "prep": 5,
+  "cook": 12,
+  "rest": 0,
+  "meal": [
+   "lunch",
+   "dinner"
+  ],
+  "ingredients": [
+   [
+    "guisantes",
+    120
+   ],
+   [
+    "cebolla",
+    30
+   ],
+   [
+    "jamon",
+    30
+   ],
+   [
+    "huevo",
+    60
+   ],
+   [
+    "aceite",
+    5
+   ],
+   [
+    "pimienta",
+    0
+   ]
+  ],
+  "steps": {
+   "es": [
+    "Pica la cebolla y pochala en el aceite a fuego suave.",
+    "Añade los tacos de jamón y saltéalos un minuto.",
+    "Incorpora los guisantes escurridos y cocina 5 minutos removiendo.",
+    "Haz el huevo a la plancha y sírvelo encima de los guisantes."
+   ],
+   "en": [
+    "Chop the onion and soften it gently in the oil.",
+    "Add the diced ham and sauté for a minute.",
+    "Stir in the drained peas and cook 5 minutes, stirring.",
+    "Fry the egg on a griddle and serve it on the peas."
+   ]
+  }
+ },
+ {
+  "id": "garbanzos-verduras-quinoa",
+  "es": "Garbanzos con verduras y quinoa",
+  "en": "Chickpeas with vegetables and quinoa",
+  "servings": 1,
+  "prep": 10,
+  "cook": 20,
+  "rest": 0,
+  "meal": [
+   "lunch",
+   "dinner"
+  ],
+  "ingredients": [
+   [
+    "quinoa",
+    40
+   ],
+   [
+    "garbanzos",
+    100
+   ],
+   [
+    "cebolla",
+    30
+   ],
+   [
+    "pimiento_verde",
+    60
+   ],
+   [
+    "pimiento_rojo",
+    50
+   ],
+   [
+    "calabacin",
+    50
+   ],
+   [
+    "brocoli",
+    60
+   ],
+   [
+    "aceite",
+    8
+   ],
+   [
+    "sal",
+    0
+   ],
+   [
+    "pimienta",
+    0
+   ]
+  ],
+  "steps": {
+   "es": [
+    "Lava la quinoa y cuécela en el doble de agua unos 15 minutos (o usa arroz).",
+    "Trocea la cebolla, los pimientos, el calabacín y el brócoli.",
+    "Saltea las verduras en el aceite hasta que estén tiernas.",
+    "Añade los garbanzos escurridos y la quinoa, salpimienta y mezcla 2 minutos."
+   ],
+   "en": [
+    "Rinse the quinoa and simmer in twice its volume of water for about 15 minutes (or use rice).",
+    "Chop the onion, peppers, courgette and broccoli.",
+    "Stir-fry the vegetables in the oil until tender.",
+    "Add the drained chickpeas and the quinoa, season and toss for 2 minutes."
+   ]
+  }
+ },
+ {
+  "id": "merluza-salteado-verdura-garbanzos",
+  "es": "Merluza con salteado de verduras y garbanzos",
+  "en": "Hake with sautéed vegetables and chickpeas",
+  "servings": 1,
+  "prep": 10,
+  "cook": 15,
+  "rest": 0,
+  "meal": [
+   "lunch",
+   "dinner"
+  ],
+  "ingredients": [
+   [
+    "merluza",
+    150
+   ],
+   [
+    "zanahoria",
+    60
+   ],
+   [
+    "calabacin",
+    50
+   ],
+   [
+    "cebolla",
+    40
+   ],
+   [
+    "garbanzos",
+    40
+   ],
+   [
+    "champinones",
+    60
+   ],
+   [
+    "aceite",
+    8
+   ],
+   [
+    "limon",
+    5
+   ],
+   [
+    "sal",
+    0
+   ],
+   [
+    "pimienta",
+    0
+   ]
+  ],
+  "steps": {
+   "es": [
+    "Corta la zanahoria, el calabacín y la cebolla en tiras y lamina los champiñones.",
+    "Saltea las verduras con parte del aceite unos 8 minutos y añade los garbanzos al final.",
+    "Salpimienta la merluza y hazla a la plancha con el resto del aceite, 3-4 minutos por lado.",
+    "Sirve el pescado sobre las verduras con unas gotas de limón."
+   ],
+   "en": [
+    "Cut the carrot, courgette and onion into strips and slice the mushrooms.",
+    "Sauté the vegetables in some of the oil for about 8 minutes, adding the chickpeas at the end.",
+    "Season the hake and griddle it in the remaining oil, 3-4 minutes a side.",
+    "Serve the fish on the vegetables with a few drops of lemon."
+   ]
+  }
+ },
+ {
+  "id": "pollo-especiado-horno",
+  "es": "Pollo especiado al horno",
+  "en": "Spiced baked chicken",
+  "servings": 1,
+  "prep": 5,
+  "cook": 12,
+  "rest": 10,
+  "meal": [
+   "lunch",
+   "dinner"
+  ],
+  "ingredients": [
+   [
+    "pollo",
+    150
+   ],
+   [
+    "aceite",
+    5
+   ],
+   [
+    "pimenton",
+    0
+   ],
+   [
+    "romero",
+    0
+   ],
+   [
+    "oregano",
+    0
+   ],
+   [
+    "perejil",
+    2
+   ],
+   [
+    "curcuma",
+    0
+   ],
+   [
+    "ajo_polvo",
+    0
+   ],
+   [
+    "cebolla_polvo",
+    0
+   ],
+   [
+    "sal",
+    0
+   ]
+  ],
+  "steps": {
+   "es": [
+    "Precalienta el horno a 200 °C y corta la pechuga en filetes.",
+    "Mezcla todas las especias en un recipiente con tapa.",
+    "Unta los filetes con el aceite y rebózalos en la mezcla de especias.",
+    "Envuélvelos en papel de horno o una bolsa de asar, sin amontonar, y hornea 12 minutos.",
+    "Déjalos reposar 10 minutos antes de servir."
+   ],
+   "en": [
+    "Heat the oven to 200 °C and slice the breast into fillets.",
+    "Mix all the spices in a lidded container.",
+    "Rub the fillets with the oil and coat them in the spice mix.",
+    "Wrap them in baking paper or a roasting bag in one layer and bake 12 minutes.",
+    "Rest 10 minutes before serving."
+   ]
+  }
+ },
+ {
+  "id": "lentejas-estofadas-verduras",
+  "es": "Lentejas estofadas con verduras",
+  "en": "Lentil stew with vegetables",
+  "servings": 1,
+  "prep": 10,
+  "cook": 40,
+  "rest": 0,
+  "meal": [
+   "lunch",
+   "dinner"
+  ],
+  "ingredients": [
+   [
+    "lentejas_pardinas",
+    60
+   ],
+   [
+    "pimiento_verde",
+    60
+   ],
+   [
+    "pimiento_rojo",
+    40
+   ],
+   [
+    "ajo",
+    4
+   ],
+   [
+    "puerro",
+    60
+   ],
+   [
+    "calabacin",
+    50
+   ],
+   [
+    "tomate_frito",
+    30
+   ],
+   [
+    "aceite",
+    8
+   ],
+   [
+    "pimenton",
+    0
+   ],
+   [
+    "laurel",
+    0
+   ],
+   [
+    "curcuma",
+    0
+   ],
+   [
+    "pimienta",
+    0
+   ],
+   [
+    "sal",
+    0
+   ],
+   [
+    "agua",
+    0
+   ]
+  ],
+  "steps": {
+   "es": [
+    "Lava las lentejas.",
+    "Pica el ajo, el puerro, los pimientos y el calabacín y rehógalos en el aceite en una olla.",
+    "Añade el pimentón, la cúrcuma, el tomate frito y las lentejas y remueve un minuto.",
+    "Cubre con agua, echa el laurel y cuece a fuego suave unos 35 minutos, hasta que estén tiernas; sala al final."
+   ],
+   "en": [
+    "Rinse the lentils.",
+    "Chop the garlic, leek, peppers and courgette and soften them in the oil in a pot.",
+    "Add the paprika, turmeric, tomato sauce and lentils and stir for a minute.",
+    "Cover with water, add the bay leaves and simmer about 35 minutes until tender; salt at the end."
+   ]
+  }
+ },
+ {
+  "id": "ensalada-aguacate-pollo-feta",
+  "es": "Ensalada de aguacate y pollo con feta",
+  "en": "Avocado and chicken salad with feta",
+  "servings": 1,
+  "prep": 10,
+  "cook": 10,
+  "rest": 0,
+  "meal": [
+   "lunch",
+   "dinner"
+  ],
+  "ingredients": [
+   [
+    "pollo",
+    125
+   ],
+   [
+    "tomate",
+    120
+   ],
+   [
+    "aguacate",
+    70
+   ],
+   [
+    "feta",
+    30
+   ],
+   [
+    "canonigos",
+    40
+   ],
+   [
+    "aceite",
+    5
+   ],
+   [
+    "sal",
+    0
+   ],
+   [
+    "pimienta",
+    0
+   ]
+  ],
+  "steps": {
+   "es": [
+    "Salpimienta el pollo y hazlo a la plancha unos 4 minutos por lado; córtalo en tiras.",
+    "Trocea el tomate y el aguacate.",
+    "Pon los canónigos en el plato con el tomate, el aguacate y el pollo.",
+    "Desmenuza el feta por encima y aliña con el aceite."
+   ],
+   "en": [
+    "Season the chicken and griddle it about 4 minutes a side; slice into strips.",
+    "Chop the tomato and avocado.",
+    "Arrange the lamb's lettuce on a plate with the tomato, avocado and chicken.",
+    "Crumble the feta over and dress with the oil."
+   ]
+  }
+ },
+ {
+  "id": "ensalada-judias-verdes-patata-huevo",
+  "es": "Ensalada de judías verdes, patata y huevo",
+  "en": "Green bean, potato and egg salad",
+  "servings": 1,
+  "prep": 10,
+  "cook": 20,
+  "rest": 0,
+  "meal": [
+   "lunch",
+   "dinner"
+  ],
+  "ingredients": [
+   [
+    "patata",
+    200
+   ],
+   [
+    "judias_verdes",
+    100
+   ],
+   [
+    "tomate",
+    120
+   ],
+   [
+    "cebolla_morada",
+    50
+   ],
+   [
+    "huevo",
+    60
+   ],
+   [
+    "aceite",
+    8
+   ],
+   [
+    "vinagre",
+    5
+   ],
+   [
+    "sal",
+    0
+   ]
+  ],
+  "steps": {
+   "es": [
+    "Cuece la patata en dados con las judías verdes troceadas unos 15 minutos y el huevo 10 minutos aparte.",
+    "Escurre y deja enfriar; pela el huevo.",
+    "Corta el tomate en dados y la cebolla morada en juliana fina.",
+    "Mezcla todo, añade el huevo en trozos y aliña con aceite, vinagre y sal."
+   ],
+   "en": [
+    "Boil the diced potato with the chopped green beans for about 15 minutes and the egg separately for 10.",
+    "Drain and let cool; peel the egg.",
+    "Dice the tomato and thinly slice the red onion.",
+    "Combine everything, add the chopped egg and dress with oil, vinegar and salt."
+   ]
+  }
+ },
+ {
+  "id": "tortilla-espinacas-cebolla",
+  "es": "Tortilla de espinacas y cebolla",
+  "en": "Spinach and onion omelette",
+  "servings": 1,
+  "prep": 5,
+  "cook": 8,
+  "rest": 0,
+  "meal": [
+   "dinner",
+   "lunch"
+  ],
+  "ingredients": [
+   [
+    "huevo",
+    60
+   ],
+   [
+    "espinacas",
+    30
+   ],
+   [
+    "cebolla",
+    30
+   ],
+   [
+    "aceite",
+    5
+   ],
+   [
+    "sal",
+    0
+   ],
+   [
+    "pimienta",
+    0
+   ]
+  ],
+  "steps": {
+   "es": [
+    "Pica la cebolla y pochala en el aceite.",
+    "Añade las espinacas y saltéalas hasta que se reduzcan.",
+    "Bate el huevo con sal y pimienta y viértelo en la sartén.",
+    "Cuaja a fuego medio, dale la vuelta y termina un minuto más."
+   ],
+   "en": [
+    "Chop the onion and soften it in the oil.",
+    "Add the spinach and cook until wilted.",
+    "Beat the egg with salt and pepper and pour it into the pan.",
+    "Set over medium heat, flip and cook one more minute."
+   ]
+  }
+ },
+ {
+  "id": "salteado-judias-verdes-champinones",
+  "es": "Salteado de judías verdes con champiñones",
+  "en": "Green beans sautéed with mushrooms",
+  "servings": 1,
+  "prep": 5,
+  "cook": 15,
+  "rest": 0,
+  "meal": [
+   "dinner",
+   "lunch"
+  ],
+  "ingredients": [
+   [
+    "judias_verdes",
+    100
+   ],
+   [
+    "cebolla",
+    30
+   ],
+   [
+    "champinones",
+    80
+   ],
+   [
+    "aceite",
+    5
+   ],
+   [
+    "sal",
+    0
+   ],
+   [
+    "pimienta",
+    0
+   ]
+  ],
+  "steps": {
+   "es": [
+    "Despunta las judías, trocéalas y cuécelas 8 minutos en agua con sal (o usa cocidas).",
+    "Pica la cebolla y lamina los champiñones.",
+    "Sofríe la cebolla en el aceite, añade los champiñones y después las judías escurridas.",
+    "Saltea 3-4 minutos y salpimienta."
+   ],
+   "en": [
+    "Top and tail the beans, cut them up and boil 8 minutes in salted water (or use cooked ones).",
+    "Chop the onion and slice the mushrooms.",
+    "Fry the onion in the oil, add the mushrooms and then the drained beans.",
+    "Sauté 3-4 minutes and season."
+   ]
+  }
+ },
+ {
+  "id": "salteado-brocoli-champinones-cebolla",
+  "es": "Salteado de brócoli, champiñones y cebolla",
+  "en": "Broccoli, mushroom and onion stir-fry",
+  "servings": 1,
+  "prep": 5,
+  "cook": 10,
+  "rest": 0,
+  "meal": [
+   "dinner",
+   "lunch"
+  ],
+  "ingredients": [
+   [
+    "brocoli",
+    150
+   ],
+   [
+    "champinones",
+    80
+   ],
+   [
+    "cebolla",
+    30
+   ],
+   [
+    "aceite",
+    5
+   ],
+   [
+    "sal",
+    0
+   ],
+   [
+    "pimienta",
+    0
+   ]
+  ],
+  "steps": {
+   "es": [
+    "Separa el brócoli en ramilletes pequeños, pica la cebolla y lamina los champiñones.",
+    "Saltea la cebolla en el aceite un par de minutos.",
+    "Añade el brócoli con un chorrito de agua y tapa 4 minutos.",
+    "Destapa, agrega los champiñones y saltea hasta que se doren; salpimienta."
+   ],
+   "en": [
+    "Break the broccoli into small florets, chop the onion and slice the mushrooms.",
+    "Sauté the onion in the oil for a couple of minutes.",
+    "Add the broccoli with a splash of water and cover for 4 minutes.",
+    "Uncover, add the mushrooms and stir-fry until golden; season."
+   ]
+  }
+ },
+ {
+  "id": "ensalada-garbanzos-quinoa-atun",
+  "es": "Ensalada de garbanzos y quinoa con atún",
+  "en": "Chickpea and quinoa salad with tuna",
+  "servings": 1,
+  "prep": 10,
+  "cook": 15,
+  "rest": 0,
+  "meal": [
+   "lunch",
+   "dinner"
+  ],
+  "ingredients": [
+   [
+    "garbanzos",
+    120
+   ],
+   [
+    "quinoa",
+    20
+   ],
+   [
+    "huevo",
+    60
+   ],
+   [
+    "atun",
+    60
+   ],
+   [
+    "aguacate",
+    70
+   ],
+   [
+    "tomate",
+    120
+   ],
+   [
+    "queso_fresco",
+    30
+   ],
+   [
+    "cebolla_morada",
+    25
+   ],
+   [
+    "pipas_calabaza",
+    10
+   ],
+   [
+    "aceite",
+    5
+   ],
+   [
+    "sal",
+    0
+   ]
+  ],
+  "steps": {
+   "es": [
+    "Cuece la quinoa lavada unos 15 minutos y el huevo 10 minutos; enfría ambos.",
+    "Enjuaga los garbanzos y trocea el tomate, el aguacate, la cebolla morada y el queso.",
+    "Junta todo en un bol con el atún escurrido y el huevo en cuartos.",
+    "Aliña con aceite y sal y termina con las pipas."
+   ],
+   "en": [
+    "Simmer the rinsed quinoa for about 15 minutes and boil the egg for 10; cool both.",
+    "Rinse the chickpeas and dice the tomato, avocado, red onion and cheese.",
+    "Combine everything in a bowl with the drained tuna and the egg in quarters.",
+    "Dress with oil and salt and finish with the seeds."
+   ]
+  }
+ },
+ {
+  "id": "salmon-horno-boniato-zanahoria",
+  "es": "Salmón al horno con boniato, zanahoria y cebolla",
+  "en": "Baked salmon with sweet potato, carrot and onion",
+  "servings": 1,
+  "prep": 10,
+  "cook": 30,
+  "rest": 0,
+  "meal": [
+   "lunch",
+   "dinner"
+  ],
+  "ingredients": [
+   [
+    "salmon",
+    125
+   ],
+   [
+    "boniato",
+    120
+   ],
+   [
+    "zanahoria",
+    60
+   ],
+   [
+    "cebolla",
+    30
+   ],
+   [
+    "aceite",
+    8
+   ],
+   [
+    "sal",
+    0
+   ],
+   [
+    "pimienta",
+    0
+   ]
+  ],
+  "steps": {
+   "es": [
+    "Precalienta el horno a 200 °C.",
+    "Pela el boniato y la zanahoria y córtalos en rodajas finas junto con la cebolla.",
+    "Ponlos en una bandeja con el aceite y sal y hornéalos unos 15 minutos.",
+    "Coloca el salmón salpimentado encima de las verduras y hornea 12-15 minutos más."
+   ],
+   "en": [
+    "Heat the oven to 200 °C.",
+    "Peel the sweet potato and carrot and slice them thinly with the onion.",
+    "Toss on a tray with the oil and salt and roast about 15 minutes.",
+    "Lay the seasoned salmon on the vegetables and bake 12-15 more minutes."
+   ]
+  }
+ },
+ {
+  "id": "espaguetis-integrales-brocoli-espinacas",
+  "es": "Espaguetis integrales con brócoli y espinacas",
+  "en": "Wholemeal spaghetti with broccoli and spinach",
+  "servings": 1,
+  "prep": 10,
+  "cook": 15,
+  "rest": 0,
+  "meal": [
+   "lunch",
+   "dinner"
+  ],
+  "ingredients": [
+   [
+    "pasta_integral",
+    50
+   ],
+   [
+    "cebolla",
+    60
+   ],
+   [
+    "ajo",
+    5
+   ],
+   [
+    "brocoli",
+    100
+   ],
+   [
+    "espinacas",
+    60
+   ],
+   [
+    "aceite",
+    8
+   ],
+   [
+    "sal",
+    0
+   ],
+   [
+    "pimienta",
+    0
+   ]
+  ],
+  "steps": {
+   "es": [
+    "Cuece los espaguetis en agua con sal; los últimos 4 minutos añade el brócoli en ramilletes.",
+    "Mientras, pica la cebolla y el ajo y sofríelos en el aceite.",
+    "Agrega las espinacas a la sartén hasta que se reduzcan.",
+    "Escurre pasta y brócoli, mézclalos con la sartén y salpimienta."
+   ],
+   "en": [
+    "Cook the spaghetti in salted water, adding the broccoli florets for the last 4 minutes.",
+    "Meanwhile chop the onion and garlic and soften them in the oil.",
+    "Add the spinach to the pan until wilted.",
+    "Drain the pasta and broccoli, toss with the pan contents and season."
+   ]
+  }
+ },
+ {
+  "id": "esparragos-cherry-mozzarella",
+  "es": "Espárragos verdes con tomates cherry y mozzarella",
+  "en": "Asparagus with cherry tomatoes and mozzarella",
+  "servings": 1,
+  "prep": 5,
+  "cook": 10,
+  "rest": 0,
+  "meal": [
+   "dinner",
+   "lunch"
+  ],
+  "ingredients": [
+   [
+    "esparragos",
+    150
+   ],
+   [
+    "tomate_cherry",
+    80
+   ],
+   [
+    "mozzarella",
+    60
+   ],
+   [
+    "aceite",
+    5
+   ],
+   [
+    "sal",
+    0
+   ],
+   [
+    "pimienta",
+    0
+   ]
+  ],
+  "steps": {
+   "es": [
+    "Corta la parte dura de los espárragos.",
+    "Hazlos a la plancha con el aceite unos 6-8 minutos, dándoles la vuelta.",
+    "Parte los cherry por la mitad y la mozzarella en trozos.",
+    "Sirve los espárragos con los tomates y el queso y salpimienta."
+   ],
+   "en": [
+    "Snap off the woody ends of the asparagus.",
+    "Griddle them in the oil for 6-8 minutes, turning.",
+    "Halve the cherry tomatoes and tear the mozzarella.",
+    "Serve the asparagus with the tomatoes and cheese and season."
+   ]
+  }
+ },
+ {
+  "id": "salteado-setas-guisantes-cebolletas",
+  "es": "Salteado de setas, guisantes y cebolleta",
+  "en": "Mushrooms sautéed with peas and spring onion",
+  "servings": 1,
+  "prep": 5,
+  "cook": 10,
+  "rest": 0,
+  "meal": [
+   "dinner",
+   "lunch"
+  ],
+  "ingredients": [
+   [
+    "setas",
+    120
+   ],
+   [
+    "guisantes",
+    120
+   ],
+   [
+    "cebolleta",
+    60
+   ],
+   [
+    "aceite",
+    8
+   ],
+   [
+    "sal",
+    0
+   ],
+   [
+    "pimienta",
+    0
+   ]
+  ],
+  "steps": {
+   "es": [
+    "Corta las cebolletas en rodajas (o lamina dos dientes de ajo) y trocea las setas.",
+    "Saltea la cebolleta en el aceite un par de minutos.",
+    "Añade las setas a fuego fuerte hasta que se doren.",
+    "Incorpora los guisantes escurridos, salpimienta y cocina 3-4 minutos."
+   ],
+   "en": [
+    "Slice the spring onions (or two garlic cloves) and tear the mushrooms.",
+    "Sauté the spring onion in the oil for a couple of minutes.",
+    "Add the mushrooms over high heat until golden.",
+    "Stir in the drained peas, season and cook 3-4 minutes."
+   ]
+  }
+ },
+ {
+  "id": "salteado-guisantes-champinones-arroz-integral",
+  "es": "Salteado de guisantes con champiñones, pollo y arroz integral",
+  "en": "Peas, mushrooms and chicken with brown rice",
+  "servings": 1,
+  "prep": 10,
+  "cook": 30,
+  "rest": 0,
+  "meal": [
+   "lunch",
+   "dinner"
+  ],
+  "ingredients": [
+   [
+    "arroz_integral",
+    40
+   ],
+   [
+    "guisantes",
+    120
+   ],
+   [
+    "champinones",
+    80
+   ],
+   [
+    "cebolla",
+    30
+   ],
+   [
+    "pollo",
+    125
+   ],
+   [
+    "aceite",
+    8
+   ],
+   [
+    "guindilla",
+    0
+   ],
+   [
+    "sal",
+    0
+   ],
+   [
+    "pimienta",
+    0
+   ]
+  ],
+  "steps": {
+   "es": [
+    "Cuece el arroz integral en agua con sal unos 25-30 minutos y escúrrelo.",
+    "Corta el pollo en dados, pica la cebolla y lamina los champiñones.",
+    "Dora el pollo en el aceite y añade la cebolla y los champiñones; si te gusta, una pizca de guindilla.",
+    "Incorpora los guisantes escurridos, cocina 5 minutos y mezcla con el arroz o sírvelo al lado."
+   ],
+   "en": [
+    "Cook the brown rice in salted water for 25-30 minutes and drain.",
+    "Dice the chicken, chop the onion and slice the mushrooms.",
+    "Brown the chicken in the oil and add the onion and mushrooms; a pinch of chilli if you like.",
+    "Stir in the drained peas, cook 5 minutes and mix with the rice or serve it alongside."
+   ]
+  }
  }
 ]
