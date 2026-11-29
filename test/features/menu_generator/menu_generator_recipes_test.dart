@@ -52,7 +52,7 @@ void main() {
     bool efficient = false,
     DietChecker? checker,
     DietStyle diet = DietStyle.omnivore,
-    bool useRecipes = true,
+    MenuDishSource source = MenuDishSource.recipes,
   }) => MenuGenerator.generate(
     slots: slots,
     nameOf: (s) => s.baseType.name,
@@ -64,7 +64,7 @@ void main() {
       efficient: efficient,
       checker: checker,
       diet: diet,
-      useRecipes: useRecipes,
+      source: source,
     ),
   );
 
@@ -74,17 +74,20 @@ void main() {
         for (final f in m.foods) ?byName[f.name],
   ];
 
-  /// The ingredients of each day's recipes.
-  List<Set<String>> ingredientsByDay(GeneratedMenu g) => [
+  /// Every food of each day by name (a recipe's ingredients, a plate's
+  /// foods), oil aside.
+  List<Set<String>> foodsByDay(GeneratedMenu g) => [
     for (final d in g.menu.days)
       {
         for (final m in d.meals)
-          for (final f in m.foods) ...?byName[f.name]?.ingredients,
+          for (final f in m.foods)
+            for (final n in byName[f.name]?.ingredientNames ?? [f.name])
+              if (!n.startsWith('Aceite de oliva')) n,
       },
   ];
 
   int consecutiveRepeats(GeneratedMenu g) {
-    final days = ingredientsByDay(g);
+    final days = foodsByDay(g);
     var n = 0;
     for (var i = 1; i < days.length; i++) {
       n += days[i].intersection(days[i - 1]).length;
@@ -132,30 +135,39 @@ void main() {
     }
   });
 
-  test('ingredients come back as far apart as the plan allows', () {
-    for (final efficient in [false, true]) {
-      var total = 0;
-      for (final seed in [1, 2, 3, 4]) {
-        total += consecutiveRepeats(run(seed: seed, efficient: efficient));
+  test('foods come back as far apart as the plan allows', () {
+    for (final source in MenuDishSource.values) {
+      for (final efficient in [false, true]) {
+        var total = 0;
+        for (final seed in [1, 2, 3, 4]) {
+          total += consecutiveRepeats(
+            run(seed: seed, efficient: efficient, source: source),
+          );
+        }
+        // Some 20 foods a day: about one shared by two days running.
+        expect(
+          total / 4,
+          lessThan(14),
+          reason: '${source.name} efficient: $efficient',
+        );
       }
-      // About 90 ingredients over two weeks: barely any on two days running.
-      expect(total / 4, lessThan(5), reason: 'efficient: $efficient');
     }
   });
 
-  test('the efficient basket reuses ingredients in different dishes', () {
-    var normal = 0, efficient = 0;
-    for (final seed in [1, 2, 3, 4]) {
-      Set<String> all(GeneratedMenu g) => {
-        for (final r in dishesOf(g)) ...r.ingredients,
-      };
-      normal += all(run(seed: seed)).length;
-      final e = run(seed: seed, efficient: true);
-      efficient += all(e).length;
-      final names = dishesOf(e).map((r) => r.name).toList();
-      expect(names.toSet().length, names.length, reason: 'no dish twice');
+  test('the efficient basket buys fewer different foods, no dish twice', () {
+    for (final source in MenuDishSource.values) {
+      var normal = 0, efficient = 0;
+      for (final seed in [1, 2, 3, 4]) {
+        int distinct(GeneratedMenu g) =>
+            {...foodsByDay(g).expand((d) => d)}.length;
+        normal += distinct(run(seed: seed, source: source));
+        final e = run(seed: seed, efficient: true, source: source);
+        efficient += distinct(e);
+        final names = dishesOf(e).map((r) => r.name).toList();
+        expect(names.toSet().length, names.length, reason: 'no dish twice');
+      }
+      expect(efficient, lessThan(normal * 0.96), reason: source.name);
     }
-    expect(efficient, lessThan(normal * 0.9));
   });
 
   test('the diet and the profile choose the recipes', () {
@@ -178,6 +190,97 @@ void main() {
   });
 
   test('without recipes it plans foods as before', () {
-    expect(dishesOf(run(useRecipes: false)), isEmpty);
+    expect(dishesOf(run(source: MenuDishSource.foods)), isEmpty);
+  });
+
+  /// Every food of the plan by name (a recipe's ingredients, a plate's
+  /// foods), oil aside, and how many times it comes up.
+  Map<String, int> foodUses(GeneratedMenu g) {
+    final uses = <String, int>{};
+    for (final d in g.menu.days) {
+      for (final m in d.meals) {
+        for (final f in m.foods) {
+          for (final n in byName[f.name]?.ingredientNames ?? [f.name]) {
+            if (n.startsWith('Aceite de oliva')) continue;
+            uses[n] = (uses[n] ?? 0) + 1;
+          }
+        }
+      }
+    }
+    return uses;
+  }
+
+  test('recipes only: every meal a recipe, none twice', () {
+    for (final efficient in [false, true]) {
+      for (final seed in [1, 2]) {
+        final g = run(
+          seed: seed,
+          efficient: efficient,
+          source: MenuDishSource.recipes,
+        );
+        for (final d in g.menu.days) {
+          for (final m in d.meals) {
+            expect(
+              byName[m.foods.first.name],
+              isNotNull,
+              reason: '${m.label} ${m.foods.first.name}',
+            );
+          }
+        }
+        final names = dishesOf(g).map((r) => r.name).toList();
+        expect(names.toSet().length, names.length);
+        // Four meals a day for two weeks.
+        expect(names.length, 14 * 4);
+      }
+    }
+  });
+
+  test('both: about half of lunches and dinners are recipes', () {
+    final g = run(source: MenuDishSource.both);
+    var mains = 0, recipeMains = 0, recipeBreakfasts = 0;
+    for (final d in g.menu.days) {
+      for (final m in d.meals) {
+        final isRecipe = byName[m.foods.first.name] != null;
+        if (m.label == 'lunch' || m.label == 'dinner') {
+          mains++;
+          if (isRecipe) recipeMains++;
+        }
+        if (m.label == 'breakfast' && isRecipe) recipeBreakfasts++;
+      }
+    }
+    expect(recipeMains / mains, inInclusiveRange(0.4, 0.6));
+    expect(recipeBreakfasts, 7);
+    final names = dishesOf(g).map((r) => r.name).toList();
+    expect(names.toSet().length, names.length);
+  });
+
+  test('no food comes up too often, in any mode, efficient or not', () {
+    for (final source in MenuDishSource.values) {
+      for (final efficient in [false, true]) {
+        for (final seed in [1, 2, 3]) {
+          final uses = foodUses(
+            run(seed: seed, efficient: efficient, source: source),
+          );
+          final top = uses.entries.reduce((a, b) => a.value >= b.value ? a : b);
+          // At most about four or five days a week out of fourteen.
+          expect(
+            top.value,
+            lessThanOrEqualTo(10),
+            reason: '${source.name} efficient: $efficient seed $seed: $top',
+          );
+        }
+      }
+    }
+  });
+
+  test('recipes only does not fill the week with eggs', () {
+    var eggs = 0;
+    for (final seed in [1, 2, 3, 4]) {
+      eggs +=
+          foodUses(run(seed: seed, source: MenuDishSource.recipes))['Huevos'] ??
+          0;
+    }
+    // Eggs at most every other day, on average.
+    expect(eggs / 4, lessThanOrEqualTo(8));
   });
 }

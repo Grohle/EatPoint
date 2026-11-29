@@ -2391,8 +2391,6 @@
   "recipeSwapSearch": "Chercher un autre aliment",
   "recipeSwapRemove": "Retirer de la recette",
   "recipeSwapRestore": "Revenir à {name}",
-  "generatorUseRecipes": "Planifier avec des recettes",
-  "generatorUseRecipesHelp": "Déjeuners, dîners et quelques petits-déjeuners en recettes complètes (livre de recettes et les vôtres), chaque ingrédient aussi espacé que possible (sur le téléphone).",
   "generatorLeftoversOption": "Restes pour le déjeuner suivant",
   "generatorLeftoversHelp": "Cuisinez le dîner en double et mangez-le au déjeuner du lendemain, un jour sur deux.",
   "recipeFitMacros": "Ajuster à mes macros",
@@ -2403,5 +2401,12 @@
   "recipeFitDone": "Quantités ajustées à {meal}",
   "recipeServingVsBudget": "Une portion : {points} sur {budget} pts",
   "recipeAmountTitle": "Quantité de {name}",
-  "aiRecipeTapAmount": "Touchez un aliment pour changer sa quantité."
+  "aiRecipeTapAmount": "Touchez un aliment pour changer sa quantité.",
+  "generatorSourceTitle": "Planifier avec",
+  "generatorSourceRecipes": "Recettes",
+  "generatorSourceFoods": "Aliments",
+  "generatorSourceBoth": "Les deux",
+  "generatorSourceRecipesHelp": "Chaque repas est une recette du livre de cuisine ou des vôtres : déjeuners, dîners, petits-déjeuners et collations, jamais deux fois tant qu'une autre convient. Des aliments seulement là où aucune recette ne convient.",
+  "generatorSourceFoodsHelp": "Des assiettes simples composées d'aliments : une protéine, un féculent, des légumes et de l'huile au déjeuner et au dîner. Sans recettes.",
+  "generatorSourceBothHelp": "Un mélange : chaque jour un repas principal est une recette et l'autre une assiette d'aliments, et un petit-déjeuner sur deux est une recette."
 }

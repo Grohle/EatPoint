@@ -2276,8 +2276,6 @@
   "recipeSwapSearch": "Cerca un altro alimento",
   "recipeSwapRemove": "Togli dalla ricetta",
   "recipeSwapRestore": "Torna a {name}",
-  "generatorUseRecipes": "Pianifica con ricette",
-  "generatorUseRecipesHelp": "Pranzi, cene e alcune colazioni con ricette complete del ricettario e tue, con ogni ingrediente il più distanziato possibile (sul telefono).",
   "generatorLeftoversOption": "Avanzi per il pranzo successivo",
   "generatorLeftoversHelp": "Cucina la cena doppia e rimangiala a pranzo il giorno dopo, un giorno sì e uno no.",
   "recipeFitMacros": "Adatta alle mie macro",
@@ -2288,5 +2286,12 @@
   "recipeFitDone": "Quantità adattate a {meal}",
   "recipeServingVsBudget": "Una porzione: {points} di {budget} pt",
   "recipeAmountTitle": "Quantità di {name}",
-  "aiRecipeTapAmount": "Tocca un alimento per cambiarne la quantità."
+  "aiRecipeTapAmount": "Tocca un alimento per cambiarne la quantità.",
+  "generatorSourceTitle": "Pianifica con",
+  "generatorSourceRecipes": "Ricette",
+  "generatorSourceFoods": "Alimenti",
+  "generatorSourceBoth": "Entrambi",
+  "generatorSourceRecipesHelp": "Ogni pasto è una ricetta del ricettario o tua: pranzi, cene, colazioni e spuntini, nessuna due volte finché un'altra va bene. Alimenti solo dove nessuna ricetta va bene.",
+  "generatorSourceFoodsHelp": "Piatti semplici composti da alimenti: una proteina, un amido, verdura e olio a pranzo e a cena. Senza ricette.",
+  "generatorSourceBothHelp": "Un mix: ogni giorno un pasto principale è una ricetta e l'altro un piatto di alimenti, e una colazione su due è una ricetta."
 }

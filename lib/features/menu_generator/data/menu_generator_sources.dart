@@ -235,6 +235,7 @@ class MenuGeneratorBrief {
     required String languageCode,
     List<String> ownDishes = const [],
     Map<String, List<String>> fixed = const {},
+    MenuDishSource source = MenuDishSource.both,
   }) {
     String date(DateTime d) =>
         '${d.year.toString().padLeft(4, '0')}-'
@@ -286,6 +287,18 @@ class MenuGeneratorBrief {
       if (ownDishes.isNotEmpty)
         'Dishes and foods the person often eats (reuse some, by these '
             'names): ${ownDishes.join('; ')}.',
+      // EatPoint: recipes, foods or both.
+      switch (source) {
+        MenuDishSource.recipes =>
+          'Make every meal a named recipe (a dish with its name in "dish"), '
+              'lunches, dinners, breakfasts and snacks alike; no recipe twice.',
+        MenuDishSource.foods =>
+          'No recipes: build every meal as a simple plate of separate '
+              'foods (a protein, a starch, vegetables), without a dish name.',
+        MenuDishSource.both =>
+          'Mix named recipes and simple plates of separate foods, about '
+              'half and half at lunch and dinner; no recipe twice.',
+      },
       'Guides: oily fish twice a week and white fish once (when the diet '
           'allows), pulses three times, eggs two or three times, red meat '
           'at most once, little processed meat and no sweets; vegetables at '

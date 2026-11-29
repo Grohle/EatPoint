@@ -7,7 +7,7 @@ import 'package:opennutritracker/features/points/domain/usecase/get_points_budge
 import 'package:opennutritracker/features/points/presentation/meal_type_label.dart';
 import 'package:opennutritracker/features/points/presentation/points_format.dart';
 import 'package:opennutritracker/features/sync/data/household_store.dart';
-import 'package:opennutritracker/features/sync/presentation/member_avatar.dart';
+import 'package:opennutritracker/features/sync/presentation/person_chip.dart';
 import 'package:opennutritracker/features/sync/presentation/member_day_screen.dart';
 import 'package:opennutritracker/generated/l10n.dart';
 
@@ -66,6 +66,11 @@ class MacroFitPerson {
 class _MacroFitSheetState extends State<MacroFitSheet> {
   List<MacroFitPerson>? _people;
   int _person = 0;
+
+  /// This phone's member id, for the colour of "Me".
+  String get _myId => locator.isRegistered<HouseholdStore>()
+      ? locator<HouseholdStore>().getHousehold()?.memberId ?? 'me'
+      : 'me';
 
   @override
   void initState() {
@@ -153,17 +158,11 @@ class _MacroFitSheetState extends State<MacroFitSheet> {
                 for (var i = 0; i < people.length; i++)
                   Semantics(
                     identifier: 'fit-person-$i',
-                    child: ChoiceChip(
-                      avatar: MemberAvatar(
-                        name: people[i].name.isEmpty
-                            ? s.recipeFitMe
-                            : people[i].name,
-                        colourKey: people[i].memberId ?? 'me',
-                        radius: 10,
-                      ),
-                      label: Text(
-                        people[i].name.isEmpty ? s.recipeFitMe : people[i].name,
-                      ),
+                    child: PersonChip(
+                      name: people[i].name.isEmpty
+                          ? s.recipeFitMe
+                          : people[i].name,
+                      colourKey: people[i].memberId ?? _myId,
                       selected: i == _person,
                       onSelected: (_) => setState(() => _person = i),
                     ),

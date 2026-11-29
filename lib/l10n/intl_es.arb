@@ -2605,8 +2605,6 @@
   "recipeSwapSearch": "Busca otro alimento",
   "recipeSwapRemove": "Quitar de la receta",
   "recipeSwapRestore": "Volver a {name}",
-  "generatorUseRecipes": "Planificar con recetas",
-  "generatorUseRecipesHelp": "Comidas, cenas y algunos desayunos con recetas completas del recetario y tuyas, con cada ingrediente lo más separado posible en el plan (en el móvil).",
   "generatorLeftoversOption": "Sobras para la comida siguiente",
   "generatorLeftoversHelp": "Cocina la cena doble y repítela en la comida del día siguiente, un día sí y otro no.",
   "recipeFitMacros": "Ajustar a mis macros",
@@ -2617,5 +2615,12 @@
   "recipeFitDone": "Cantidades ajustadas a {meal}",
   "recipeServingVsBudget": "Una ración: {points} de {budget} pts",
   "recipeAmountTitle": "Cantidad de {name}",
-  "aiRecipeTapAmount": "Toca un alimento para cambiar su cantidad."
+  "aiRecipeTapAmount": "Toca un alimento para cambiar su cantidad.",
+  "generatorSourceTitle": "Planificar con",
+  "generatorSourceRecipes": "Recetas",
+  "generatorSourceFoods": "Alimentos",
+  "generatorSourceBoth": "Ambos",
+  "generatorSourceRecipesHelp": "Cada comida es una receta del recetario o tuya: almuerzos, cenas, desayunos y tentempiés, sin repetir ninguna mientras quede otra que encaje. Solo se usan alimentos sueltos donde no encaja ninguna receta.",
+  "generatorSourceFoodsHelp": "Platos sencillos hechos con alimentos: una proteína, un hidrato, verdura y aceite en almuerzo y cena. Sin recetas.",
+  "generatorSourceBothHelp": "Una mezcla: cada día una comida principal es receta y la otra un plato de alimentos, y uno de cada dos desayunos es una receta."
 }

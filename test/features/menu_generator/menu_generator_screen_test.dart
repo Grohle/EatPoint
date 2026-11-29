@@ -145,6 +145,8 @@ void main() {
       300,
       scrollable: find.byType(Scrollable).first,
     );
+    await tester.ensureVisible(bo);
+    await tester.pumpAndSettle();
     await tester.tap(bo);
     await tester.pumpAndSettle();
     final generate = bySemanticsId('generator-generate');
@@ -300,6 +302,8 @@ void main() {
         300,
         scrollable: find.byType(Scrollable).first,
       );
+      await tester.ensureVisible(f);
+      await tester.pumpAndSettle();
       await tester.tap(f);
       await tester.pumpAndSettle();
     }
