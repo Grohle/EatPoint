@@ -204,6 +204,8 @@ void main() {
 
       await tester.tap(id('planner-viewing'));
       await tester.pumpAndSettle();
+      await tester.tap(id('planner-shared-meals'));
+      await tester.pumpAndSettle();
       await capture(tester, '$tag/whose_menu');
       await tester.tap(id('planner-view-$_leo'));
       await settle(tester);

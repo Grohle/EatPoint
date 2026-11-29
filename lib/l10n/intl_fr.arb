@@ -2408,5 +2408,8 @@
   "generatorSourceBoth": "Les deux",
   "generatorSourceRecipesHelp": "Chaque repas est une recette du livre de cuisine ou des vôtres : déjeuners, dîners, petits-déjeuners et collations, jamais deux fois tant qu'une autre convient. Des aliments seulement là où aucune recette ne convient.",
   "generatorSourceFoodsHelp": "Des assiettes simples composées d'aliments : une protéine, un féculent, des légumes et de l'huile au déjeuner et au dîner. Sans recettes.",
-  "generatorSourceBothHelp": "Un mélange : chaque jour un repas principal est une recette et l'autre une assiette d'aliments, et un petit-déjeuner sur deux est une recette."
+  "generatorSourceBothHelp": "Un mélange : chaque jour un repas principal est une recette et l'autre une assiette d'aliments, et un petit-déjeuner sur deux est une recette.",
+  "plannerSharedMeals": "Mêmes repas pour tout le foyer",
+  "plannerSharedMealsHelp": "Ce que vous planifiez dans votre menu l'est aussi pour {names} : les mêmes plats au même repas, chacun avec sa portion et des remplacements pour ce qu'il ne peut pas manger.",
+  "plannerSharedMealsNobody": "Personne dans le foyer ne laisse encore les autres planifier son menu : ils peuvent l'activer dans les réglages du foyer."
 }

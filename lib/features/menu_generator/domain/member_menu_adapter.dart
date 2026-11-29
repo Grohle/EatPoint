@@ -50,7 +50,7 @@ class MemberMenuAdapter {
             ? null
             : MenuImportPlanner.slotForLabel(meal.label!, mySlots, myNameOf);
         if (mine == null) continue;
-        final theirs = _matchingSlot(mine, mySlots, theirSlots);
+        final theirs = matchingSlot(mine, mySlots, theirSlots);
         if (theirs == null) continue;
         final adapted = <ImportedFood>[];
         for (final food in meal.foods) {
@@ -103,7 +103,7 @@ class MemberMenuAdapter {
 
   /// Their meal for [mine]: the one of the same type in the same position
   /// (their second snack for my second snack).
-  static MealSlot? _matchingSlot(
+  static MealSlot? matchingSlot(
     MealSlot mine,
     List<MealSlot> mySlots,
     List<MealSlot> theirSlots,

@@ -17,6 +17,7 @@ class HouseholdStore {
   static const _householdKey = 'household';
   static const _memberPrefix = 'household:member:';
   static const _allowEditsKey = 'household.allowEdits';
+  static const _sharedMealsKey = 'household.sharedMeals';
   static const _editsOutKey = 'household.editsOut';
   static const _appliedKey = 'household.editsApplied';
 
@@ -136,6 +137,15 @@ class HouseholdStore {
 
   Future<void> setAllowEdits(bool value) async {
     await _db.pointsSettingsBox.put(_allowEditsKey, value.toString());
+    revision.value++;
+  }
+
+  /// EatPoint: the meals this user plans are planned for every member who
+  /// allows edits too (see SharedMeals). Off unless turned on.
+  bool get sharedMeals => _db.pointsSettingsBox.get(_sharedMealsKey) == 'true';
+
+  Future<void> setSharedMeals(bool value) async {
+    await _db.pointsSettingsBox.put(_sharedMealsKey, value.toString());
     revision.value++;
   }
 

@@ -6023,5 +6023,22 @@
   "generatorSourceBothHelp": "A mix: each day one main meal is a recipe and the other a plate of foods, and every other breakfast is a recipe.",
   "@generatorSourceBothHelp": {
     "description": "Menu generator: help under the toggle when Both is chosen"
+  },
+  "plannerSharedMeals": "Same meals for the whole household",
+  "@plannerSharedMeals": {
+    "description": "Planner, whose-menu sheet: switch that plans the user's meals for every household member too"
+  },
+  "plannerSharedMealsHelp": "What you plan in your menu is also planned for {names}: the same dishes in the same meal, each in their own portion and with swaps for what they can't eat.",
+  "@plannerSharedMealsHelp": {
+    "description": "Help under the same-meals switch; names is a list of household members",
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "plannerSharedMealsNobody": "No one in the household lets others plan their menu yet: they can turn it on in their household settings.",
+  "@plannerSharedMealsNobody": {
+    "description": "Help under the same-meals switch when no member allows edits"
   }
 }

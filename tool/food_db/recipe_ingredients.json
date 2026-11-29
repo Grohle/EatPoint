@@ -204,5 +204,11 @@
   "harina_garbanzo": {"food": "u:174288", "es": "Harina de garbanzo", "en": "Chickpea flour"},
   "contramuslo": {"food": "u:173627", "es": "Contramuslo de pollo deshuesado", "en": "Boneless chicken thigh", "a": ["meat"]},
   "hierbabuena": {"food": null, "es": "Hierbabuena", "en": "Mint"},
-  "ajo_polvo": {"food": null, "es": "Ajo en polvo", "en": "Garlic powder"}
+  "ajo_polvo": {"food": null, "es": "Ajo en polvo", "en": "Garlic powder"},
+  "pasta_integral": {"food": "u:168915", "es": "Pasta integral", "en": "Wholemeal pasta", "a": ["gluten"]},
+  "canonigos": {"food": "u:169219", "es": "Canónigos", "en": "Lamb's lettuce"},
+  "sandia": {"food": "u:167765", "es": "Sandía", "en": "Watermelon"},
+  "arroz_integral": {"food": "o:8480000051844", "es": "Arroz integral", "en": "Brown rice"},
+  "tomate_frito": {"food": "e:209", "es": "Tomate frito", "en": "Fried tomato sauce"},
+  "cebolla_polvo": {"food": null, "es": "Cebolla en polvo", "en": "Onion powder"}
 }
