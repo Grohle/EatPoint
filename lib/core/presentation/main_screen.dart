@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:opennutritracker/core/presentation/widgets/kept_tabs.dart';
 import 'package:opennutritracker/core/domain/usecase/get_config_usecase.dart';
 import 'package:opennutritracker/core/presentation/widgets/add_item_bottom_sheet.dart';
 import 'package:opennutritracker/core/presentation/widgets/demo_mode_banner.dart';
@@ -143,10 +144,8 @@ class _MainScreenState extends State<MainScreen> with WidgetsBindingObserver {
         children: [
           if (_isDemoData) const DemoModeBanner(),
           Expanded(
-            child: IndexedStack(
-              index: _selectedPageIndex,
-              children: _bodyPages,
-            ),
+            // EatPoint: each tab scrolls with its own controller.
+            child: KeptTabs(index: _selectedPageIndex, children: _bodyPages),
           ),
         ],
       ),
