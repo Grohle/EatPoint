@@ -21,18 +21,15 @@ import 'package:opennutritracker/core/presentation/widgets/disclaimer_dialog.dar
 import 'package:opennutritracker/core/domain/usecase/import_workouts_usecase.dart';
 import 'package:opennutritracker/core/utils/locator.dart';
 import 'package:opennutritracker/features/points/presentation/widgets/points_home_switcher.dart';
-import 'package:opennutritracker/features/add_meal/presentation/add_meal_type.dart';
 import 'package:opennutritracker/features/diary/presentation/bloc/calendar_day_bloc.dart';
 import 'package:opennutritracker/features/diary/presentation/bloc/diary_bloc.dart';
 import 'package:opennutritracker/features/home/presentation/bloc/home_bloc.dart';
 import 'package:opennutritracker/features/home/presentation/widgets/dashboard_widget.dart';
-import 'package:opennutritracker/features/home/presentation/widgets/intake_vertical_list.dart';
 import 'package:opennutritracker/features/home/presentation/widgets/fasting_home_chip.dart';
 import 'package:opennutritracker/features/home/presentation/widgets/quick_water_widget.dart';
 import 'package:opennutritracker/core/domain/entity/body_weight_unit_entity.dart';
 import 'package:opennutritracker/features/home/presentation/widgets/quick_weight_widget.dart';
 import 'package:opennutritracker/generated/l10n.dart';
-import 'package:opennutritracker/features/points/presentation/widgets/meal_slot_sections.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -259,104 +256,10 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
                 onItemTappedCallback: onActivityItemTapped,
                 onItemDragCallback: onActivityItemDrag,
               ),
-            // #150 follow-up: a 0% share (e.g. OMAD sets snack to 0) hides an
-            // empty section so the home view doesn't carry a header the user
-            // explicitly opted out of. A section that holds intakes always
-            // shows, so they stay editable and deletable (#1305).
-            // EatPoint: the user's own meals replace the four fixed ones.
-            if (MealSlotSections.enabled)
-              MealSlotSections(
-                intakes: [
-                  ...breakfastIntakeList,
-                  ...lunchIntakeList,
-                  ...dinnerIntakeList,
-                  ...snackIntakeList,
-                ],
-                buildSection: (context, section) => IntakeVerticalList(
-                  key: ValueKey('home-meal-${section.key}'),
-                  day: DateTime.now(),
-                  title: section.title,
-                  listIcon: section.icon,
-                  addMealType: section.addMealType,
-                  intakeList: section.intakes,
-                  onDeleteIntakeCallback: onDeleteIntake,
-                  onItemDragCallback: onIntakeItemDrag,
-                  onItemTappedCallback: onIntakeItemTapped,
-                  usesImperialUnits: usesImperialUnits,
-                  showMealMacros: showMealMacros,
-                ),
-              )
-            else ...[
-            if (IntakeVerticalList.isShown(
-              sharePct: breakfastSharePct,
-              intakes: breakfastIntakeList,
-            ))
-              IntakeVerticalList(
-                day: DateTime.now(),
-                title: S.of(context).breakfastLabel,
-                listIcon: IntakeTypeEntity.breakfast.getIconData(),
-                addMealType: AddMealType.breakfastType,
-                intakeList: breakfastIntakeList,
-                onDeleteIntakeCallback: onDeleteIntake,
-                onItemDragCallback: onIntakeItemDrag,
-                onItemTappedCallback: onIntakeItemTapped,
-                usesImperialUnits: usesImperialUnits,
-                showMealMacros: showMealMacros,
-                mealKcalTarget: breakfastKcalTarget,
-              ),
-            if (IntakeVerticalList.isShown(
-              sharePct: lunchSharePct,
-              intakes: lunchIntakeList,
-            ))
-              IntakeVerticalList(
-                day: DateTime.now(),
-                title: S.of(context).lunchLabel,
-                listIcon: IntakeTypeEntity.lunch.getIconData(),
-                addMealType: AddMealType.lunchType,
-                intakeList: lunchIntakeList,
-                onDeleteIntakeCallback: onDeleteIntake,
-                onItemDragCallback: onIntakeItemDrag,
-                onItemTappedCallback: onIntakeItemTapped,
-                usesImperialUnits: usesImperialUnits,
-                showMealMacros: showMealMacros,
-                mealKcalTarget: lunchKcalTarget,
-              ),
-            if (IntakeVerticalList.isShown(
-              sharePct: dinnerSharePct,
-              intakes: dinnerIntakeList,
-            ))
-              IntakeVerticalList(
-                day: DateTime.now(),
-                title: S.of(context).dinnerLabel,
-                addMealType: AddMealType.dinnerType,
-                listIcon: IntakeTypeEntity.dinner.getIconData(),
-                intakeList: dinnerIntakeList,
-                onDeleteIntakeCallback: onDeleteIntake,
-                onItemDragCallback: onIntakeItemDrag,
-                onItemTappedCallback: onIntakeItemTapped,
-                usesImperialUnits: usesImperialUnits,
-                showMealMacros: showMealMacros,
-                mealKcalTarget: dinnerKcalTarget,
-              ),
-            if (IntakeVerticalList.isShown(
-              sharePct: snackSharePct,
-              intakes: snackIntakeList,
-            ))
-              IntakeVerticalList(
-                day: DateTime.now(),
-                title: S.of(context).snackLabel,
-                listIcon: IntakeTypeEntity.snack.getIconData(),
-                addMealType: AddMealType.snackType,
-                intakeList: snackIntakeList,
-                onDeleteIntakeCallback: onDeleteIntake,
-                onItemDragCallback: onIntakeItemDrag,
-                onItemTappedCallback: onIntakeItemTapped,
-                usesImperialUnits: usesImperialUnits,
-                showMealMacros: showMealMacros,
-                mealKcalTarget: snackKcalTarget,
-              ),
-            ],
-            const SizedBox(height: 48.0),
+            // EatPoint: the day's meals, with their cards to add food, live
+            // in the Menu tab (plan and diary together); Home keeps the
+            // points, the quick chips and the activities.
+            const SizedBox(height: 96.0),
           ],
         ),
         Align(
