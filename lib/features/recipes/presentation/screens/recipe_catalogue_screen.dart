@@ -18,6 +18,9 @@ import 'package:opennutritracker/features/points/domain/points_extensions.dart';
 import 'package:opennutritracker/features/points/presentation/points_format.dart';
 import 'package:opennutritracker/features/diet_profile/presentation/diet_warning.dart';
 import 'package:opennutritracker/features/recipes/domain/catalogue_recipe.dart';
+import 'package:opennutritracker/features/recipes/domain/recipe_macro_fit.dart';
+import 'package:opennutritracker/features/recipes/presentation/widgets/macro_fit_sheet.dart';
+import 'package:opennutritracker/features/add_meal/domain/entity/meal_entity.dart';
 import 'package:opennutritracker/features/recipes/presentation/screens/recipe_builder_screen.dart';
 import 'package:opennutritracker/features/recipes/presentation/screens/recipe_detail_screen.dart';
 import 'package:opennutritracker/features/recipes/presentation/widgets/recipe_time_meter.dart';
@@ -470,6 +473,56 @@ class _CatalogueRecipeScreenState extends State<CatalogueRecipeScreen> {
     );
   }
 
+  /// EatPoint: every ingredient's amount moved a little so one serving
+  /// fits the meal the user picks (theirs or a household member's). The
+  /// new amounts are changes like any other: kept when saving.
+  Future<void> _fitMacros() async {
+    final db = FoodDatabase.instance;
+    if (db == null) return;
+    final target = await MacroFitSheet.show(context);
+    if (target == null || !mounted) return;
+    final lang = Localizations.localeOf(context).languageCode;
+    final rows = <(int, MealEntity, String, double)>[];
+    for (var i = 0; i < _recipe.ingredients.length; i++) {
+      final ingredient = _recipe.ingredients[i];
+      final change = _changes[i];
+      if (change != null) {
+        if (change.meal case final meal?) {
+          rows.add((i, meal, change.name, change.grams));
+        }
+        continue;
+      }
+      if (ingredient.toTaste) continue;
+      if (db.byId(ingredient.foodId) case final food?) {
+        final name = ingredient.name(lang);
+        rows.add((
+          i,
+          food.toMealEntity(lang, displayName: name),
+          name,
+          ingredient.grams,
+        ));
+      }
+    }
+    final fitted = RecipeMacroFit.fit(
+      grams: [for (final r in rows) r.$4],
+      per100: [for (final r in rows) r.$2.nutriments.macroPointsFor(100)],
+      servings: _recipe.servings,
+      target: target.points,
+    );
+    setState(() {
+      for (var k = 0; k < rows.length; k++) {
+        final (index, meal, name, grams) = rows[k];
+        if ((fitted[k] - grams).abs() < 0.5) continue;
+        _changes[index] = IngredientChange.swap(meal, name, fitted[k]);
+      }
+    });
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(content: Text(S.of(context).recipeFitDone(target.label))),
+      );
+  }
+
   /// EatPoint: another food for ingredient [index], its grams, or none.
   Future<void> _change(int index) async {
     final db = FoodDatabase.instance;
@@ -715,6 +768,17 @@ class _CatalogueRecipeScreenState extends State<CatalogueRecipeScreen> {
           ),
           for (var index = 0; index < _recipe.ingredients.length; index++)
             _ingredientRow(context, index),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: Semantics(
+              identifier: 'catalogue-fit',
+              child: TextButton.icon(
+                onPressed: _fitMacros,
+                icon: const Icon(Icons.tune),
+                label: Text(s.recipeFitMacros),
+              ),
+            ),
+          ),
           if (_changes.isNotEmpty)
             Align(
               alignment: AlignmentDirectional.centerStart,
@@ -808,7 +872,10 @@ class _CatalogueRecipeScreenState extends State<CatalogueRecipeScreen> {
             children: [
               Icon(
                 change != null
-                    ? Icons.swap_horiz
+                    // Same food, another amount (as fitting to macros does).
+                    ? (removed || change.name != original
+                          ? Icons.swap_horiz
+                          : Icons.tune)
                     : toTaste
                     ? Icons.spa_outlined
                     : Icons.circle,

@@ -16,6 +16,10 @@ import 'package:opennutritracker/features/menu_import/data/remote_menu_extractor
 import 'package:opennutritracker/features/menu_import/domain/imported_recipe.dart';
 import 'package:opennutritracker/features/points/presentation/points_format.dart';
 import 'package:opennutritracker/features/recipes/domain/ai_recipe.dart';
+import 'package:opennutritracker/features/recipes/domain/recipe_macro_fit.dart';
+import 'package:opennutritracker/features/recipes/presentation/widgets/macro_fit_sheet.dart';
+import 'package:opennutritracker/features/points/domain/points_extensions.dart';
+import 'package:opennutritracker/core/utils/calc/points_calc.dart';
 import 'package:opennutritracker/features/recipes/presentation/screens/recipe_builder_screen.dart';
 import 'package:opennutritracker/features/recipes/presentation/widgets/recipe_time_meter.dart';
 import 'package:opennutritracker/features/settings/presentation/widgets/ai_assist_dialog.dart';
@@ -58,6 +62,11 @@ class _AiRecipeScreenState extends State<AiRecipeScreen> {
 
   ImportedRecipe? _recipe;
   List<MatchedFood> _matches = const [];
+
+  /// EatPoint: the amount of each ingredient as the user leaves it (the
+  /// one read, typed in, or fitted to a meal's macros).
+  List<double?> _grams = const [];
+  MacroFitTarget? _fitted;
 
   @override
   void initState() {
@@ -222,6 +231,8 @@ class _AiRecipeScreenState extends State<AiRecipeScreen> {
       setState(() {
         _recipe = recipe;
         _matches = matches;
+        _grams = [for (final m in matches) m.source.amount];
+        _fitted = null;
         _busy = false;
       });
     } on RemoteExtractionException catch (e) {
@@ -258,6 +269,7 @@ class _AiRecipeScreenState extends State<AiRecipeScreen> {
       recipe,
       _matches,
       toTasteLabel: s.recipeToTasteLine,
+      grams: _grams,
     );
     final started = DateTime.now();
     await Navigator.of(context).pushNamed(
@@ -270,6 +282,61 @@ class _AiRecipeScreenState extends State<AiRecipeScreen> {
       (r) => !r.updatedAt.isBefore(started),
     );
     if (saved) Navigator.of(context).pop(true);
+  }
+
+  /// The weighed, matched ingredients: index, grams and points per 100 g.
+  List<(int, double, MacroPoints)> _weighed() => [
+    for (var i = 0; i < _matches.length; i++)
+      if (_matches[i].meal case final meal?)
+        if (i < _grams.length && (_grams[i] ?? 0) > 0)
+          (i, _grams[i]!, meal.nutriments.macroPointsFor(100)),
+  ];
+
+  MacroPoints _serving() {
+    final rows = _weighed();
+    return RecipeMacroFit.perServing(
+      [for (final r in rows) r.$2],
+      [for (final r in rows) r.$3],
+      _recipe?.servings ?? 1,
+    );
+  }
+
+  Future<void> _editAmount(int index) async {
+    final value = await showDialog<double>(
+      context: context,
+      builder: (_) => _AmountDialog(
+        title: S.of(context).recipeAmountTitle(_matches[index].source.name),
+        grams: _grams[index] ?? 0,
+      ),
+    );
+    if (value == null || value <= 0 || !mounted) return;
+    setState(() => _grams = [..._grams]..[index] = value);
+  }
+
+  /// EatPoint: amounts that make one serving fit a meal's macros.
+  Future<void> _fitMacros() async {
+    final target = await MacroFitSheet.show(context);
+    if (target == null || !mounted) return;
+    final rows = _weighed();
+    final fitted = RecipeMacroFit.fit(
+      grams: [for (final r in rows) r.$2],
+      per100: [for (final r in rows) r.$3],
+      servings: _recipe?.servings ?? 1,
+      target: target.points,
+    );
+    setState(() {
+      final next = [..._grams];
+      for (var k = 0; k < rows.length; k++) {
+        next[rows[k].$1] = fitted[k];
+      }
+      _grams = next;
+      _fitted = target;
+    });
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(content: Text(S.of(context).recipeFitDone(target.label))),
+      );
   }
 
   @override
@@ -540,7 +607,39 @@ class _AiRecipeScreenState extends State<AiRecipeScreen> {
                 style: theme.textTheme.bodySmall,
               ),
               const Divider(height: Dimens.spacing24),
-              for (final m in _matches) _matchRow(context, m, format),
+              Text(
+                s.aiRecipeTapAmount,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+              for (var i = 0; i < _matches.length; i++)
+                _matchRow(context, i, format),
+              const SizedBox(height: Dimens.spacing8),
+              Text(
+                _fitted == null
+                    ? '${s.recipePerServingTitle}: '
+                          '${format.points(_serving().total)} ${s.pointsShort}'
+                    : s.recipeServingVsBudget(
+                        format.points(_serving().total),
+                        format.points(_fitted!.points.total),
+                      ),
+                key: const ValueKey('ai-recipe-serving'),
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: Semantics(
+                  identifier: 'ai-recipe-fit',
+                  child: TextButton.icon(
+                    onPressed: _weighed().isEmpty ? null : _fitMacros,
+                    icon: const Icon(Icons.tune),
+                    label: Text(s.recipeFitMacros),
+                  ),
+                ),
+              ),
               if (recipe.toTaste.isNotEmpty) ...[
                 const SizedBox(height: Dimens.spacing8),
                 Text(
@@ -580,7 +679,8 @@ class _AiRecipeScreenState extends State<AiRecipeScreen> {
     ];
   }
 
-  Widget _matchRow(BuildContext context, MatchedFood m, PointsFormat format) {
+  Widget _matchRow(BuildContext context, int index, PointsFormat format) {
+    final m = _matches[index];
     final s = S.of(context);
     final theme = Theme.of(context);
     final (icon, colour, label) = switch (m.origin) {
@@ -605,40 +705,105 @@ class _AiRecipeScreenState extends State<AiRecipeScreen> {
         s.aiRecipeNotFound,
       ),
     };
-    final grams = m.source.amount;
+    final grams = index < _grams.length ? _grams[index] : m.source.amount;
     final matched = m.meal?.name;
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 6),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Tooltip(
-            message: label,
-            child: Icon(icon, size: 18, color: colour),
-          ),
-          const SizedBox(width: Dimens.spacing12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(m.source.name, style: theme.textTheme.bodyLarge),
-                Text(
-                  matched != null && matched != m.source.name
-                      ? '$label · $matched'
-                      : label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.bodySmall?.copyWith(color: colour),
+    return Semantics(
+      identifier: 'ai-recipe-row-$index',
+      button: true,
+      child: InkWell(
+        onTap: m.meal == null ? null : () => _editAmount(index),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 6),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Tooltip(
+                message: label,
+                child: Icon(icon, size: 18, color: colour),
+              ),
+              const SizedBox(width: Dimens.spacing12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(m.source.name, style: theme.textTheme.bodyLarge),
+                    Text(
+                      matched != null && matched != m.source.name
+                          ? '$label · $matched'
+                          : label,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: theme.textTheme.bodySmall?.copyWith(color: colour),
+                    ),
+                  ],
                 ),
-              ],
-            ),
+              ),
+              Text(
+                grams == null
+                    ? '–'
+                    : '${format.grams(grams.roundToDouble())} g',
+                style: theme.textTheme.bodyMedium,
+              ),
+              if (m.meal != null)
+                Icon(Icons.edit_outlined, size: 16, color: theme.hintColor),
+            ],
           ),
-          Text(
-            grams == null ? '–' : '${format.grams(grams.roundToDouble())} g',
-            style: theme.textTheme.bodyMedium,
-          ),
-        ],
+        ),
       ),
+    );
+  }
+}
+
+/// EatPoint: the grams of one ingredient. Owns its text field, so the
+/// field outlives the dialog's closing animation.
+class _AmountDialog extends StatefulWidget {
+  final String title;
+  final double grams;
+
+  const _AmountDialog({required this.title, required this.grams});
+
+  @override
+  State<_AmountDialog> createState() => _AmountDialogState();
+}
+
+class _AmountDialogState extends State<_AmountDialog> {
+  late final _controller = TextEditingController(
+    text: widget.grams.round().toString(),
+  );
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final material = MaterialLocalizations.of(context);
+    return AlertDialog(
+      title: Text(widget.title),
+      content: Semantics(
+        identifier: 'ai-recipe-amount-field',
+        child: TextField(
+          controller: _controller,
+          autofocus: true,
+          keyboardType: const TextInputType.numberWithOptions(decimal: true),
+          decoration: const InputDecoration(suffixText: 'g'),
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(context),
+          child: Text(material.cancelButtonLabel),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.pop(
+            context,
+            PointsFormat.parse(_controller.text.trim()),
+          ),
+          child: Text(material.okButtonLabel),
+        ),
+      ],
     );
   }
 }

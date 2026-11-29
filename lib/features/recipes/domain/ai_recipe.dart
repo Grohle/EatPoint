@@ -24,23 +24,30 @@ class AiRecipe {
   /// matched, in the same order. Ingredients without a food or grams are
   /// left out; the editor shows what is in. [toTasteLabel] builds the
   /// description line of what goes in to taste.
+  /// [grams], when given, replaces each ingredient's amount (same order as
+  /// [matches]; null keeps the one read).
   static RecipeEntity draft(
     ImportedRecipe recipe,
     List<MatchedFood> matches, {
     String Function(String items)? toTasteLabel,
     DateTime? now,
+    List<double?>? grams,
   }) {
     final ingredients = <RecipeIngredientEntity>[];
-    for (final m in matches) {
+    for (var index = 0; index < matches.length; index++) {
+      final m = matches[index];
       final meal = m.meal;
-      final grams = m.source.amount;
-      if (meal == null || grams == null || grams <= 0) continue;
+      final grams0 =
+          (grams != null && index < grams.length ? grams[index] : null) ??
+          m.source.amount;
+      final grams1 = grams0;
+      if (meal == null || grams1 == null || grams1 <= 0) continue;
       // The recipe's own word for it ("Tomate"), unless it is one of the
       // user's foods, which keeps its name.
       final named = m.origin == MatchOrigin.mine
           ? meal
           : meal.withName(m.source.name);
-      final rounded = (grams * 10).roundToDouble() / 10;
+      final rounded = (grams1 * 10).roundToDouble() / 10;
       ingredients.add(
         RecipeIngredientEntity(
           snapshotMeal: named,

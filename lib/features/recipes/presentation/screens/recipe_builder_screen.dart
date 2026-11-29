@@ -20,6 +20,9 @@ import 'package:opennutritracker/features/recipes/presentation/widgets/ingredien
 import 'package:opennutritracker/features/recipes/presentation/widgets/recipe_nutrition_summary.dart';
 import 'package:opennutritracker/features/scanner/scanner_screen.dart';
 import 'package:opennutritracker/features/meal_closer/presentation/recipe_balance_panel.dart';
+import 'package:opennutritracker/features/points/domain/points_extensions.dart';
+import 'package:opennutritracker/features/recipes/domain/recipe_macro_fit.dart';
+import 'package:opennutritracker/features/recipes/presentation/widgets/macro_fit_sheet.dart';
 import 'package:opennutritracker/generated/l10n.dart';
 
 class RecipeBuilderArguments {
@@ -297,6 +300,19 @@ class _RecipeBuilderScreenState extends State<RecipeBuilderScreen> {
                     AddIngredientEvent(meal: meal, amount: grams, unit: 'g'),
                   ),
                 ),
+                // EatPoint: every amount moved a little so one serving fits
+                // a meal's carbs, protein and fat.
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: Semantics(
+                    identifier: 'recipe-builder-fit',
+                    child: TextButton.icon(
+                      onPressed: () => _fitMacros(context, state),
+                      icon: const Icon(Icons.tune),
+                      label: Text(S.of(context).recipeFitMacros),
+                    ),
+                  ),
+                ),
               ],
               const SizedBox(height: Dimens.spacing24),
               TextField(
@@ -384,6 +400,46 @@ class _RecipeBuilderScreenState extends State<RecipeBuilderScreen> {
         );
       },
     );
+  }
+
+  /// EatPoint: new amounts so that one serving fits the meal the user
+  /// picks (theirs or a household member's).
+  Future<void> _fitMacros(
+    BuildContext context,
+    RecipeBuilderState state,
+  ) async {
+    final target = await MacroFitSheet.show(context);
+    if (target == null || !context.mounted) return;
+    final ingredients = _bloc.state.ingredients;
+    final fitted = RecipeMacroFit.fit(
+      grams: [for (final i in ingredients) i.convertedAmountG],
+      per100: [
+        for (final i in ingredients) i.snapshotMeal.nutriments.macroPointsFor(100),
+      ],
+      servings: _bloc.state.servingsCount ?? 1,
+      target: target.points,
+    );
+    for (var k = 0; k < ingredients.length; k++) {
+      final old = ingredients[k];
+      if ((fitted[k] - old.convertedAmountG).abs() < 0.5 ||
+          old.convertedAmountG <= 0) {
+        continue;
+      }
+      // In the ingredient's own unit (grams, ml, servings…).
+      final amount = old.amount * fitted[k] / old.convertedAmountG;
+      _bloc.add(
+        UpdateIngredientEvent(
+          index: k,
+          amount: (amount * 10).roundToDouble() / 10,
+          unit: old.unit,
+        ),
+      );
+    }
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(content: Text(S.of(context).recipeFitDone(target.label))),
+      );
   }
 
   /// EatPoint: rough minutes of preparing and of cooking, side by side.

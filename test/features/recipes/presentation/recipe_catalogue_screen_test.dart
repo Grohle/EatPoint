@@ -10,6 +10,10 @@ import 'package:opennutritracker/core/domain/usecase/save_recipe_usecase.dart';
 import 'package:opennutritracker/core/utils/locator.dart';
 import 'package:opennutritracker/features/food_db/domain/food_database.dart';
 import 'package:opennutritracker/features/recipes/presentation/screens/recipe_catalogue_screen.dart';
+import 'package:opennutritracker/core/utils/calc/points_calc.dart';
+import 'package:opennutritracker/features/points/domain/entity/meal_slot.dart';
+import 'package:opennutritracker/features/points/domain/points_extensions.dart';
+import 'package:opennutritracker/features/recipes/presentation/widgets/macro_fit_sheet.dart';
 
 import '../../planner/planner_test_support.dart';
 
@@ -231,5 +235,60 @@ void main() {
     await tester.tap(option.first);
     await tester.pumpAndSettle();
     expect(find.text('instead of Chicken breast'), findsOneWidget);
+  });
+
+  testWidgets('fits a serving to my meal and saves the fitted amounts', (
+    tester,
+  ) async {
+    const lunch = MacroPoints(carbs: 3, protein: 3, fat: 1.5);
+    MacroFitSheet.debugPeople = [
+      MacroFitPerson(
+        name: '',
+        slots: MealSlot.builtIn(),
+        budgets: const {'lunch': lunch},
+      ),
+    ];
+    addTearDown(() => MacroFitSheet.debugPeople = null);
+    final recipe = db.recipeByCode('eatpoint-recipe:pasta-pesto-pollo')!;
+    await pump(tester, CatalogueRecipeScreen(recipe: recipe));
+
+    MacroPoints serving(RecipeEntity r) {
+      var total = MacroPoints.zero;
+      for (final i in r.ingredients) {
+        total += i.snapshotMeal.nutriments.macroPointsFor(i.convertedAmountG);
+      }
+      return MacroPoints(
+        carbs: total.carbs / r.servingsCount!,
+        protein: total.protein / r.servingsCount!,
+        fat: total.fat / r.servingsCount!,
+      );
+    }
+
+    double gap(MacroPoints a) =>
+        (a.carbs - lunch.carbs).abs() +
+        (a.protein - lunch.protein).abs() +
+        (a.fat - lunch.fat).abs();
+
+    await tester.tap(bySemanticsId('catalogue-save'));
+    await tester.pumpAndSettle();
+    final asWritten = serving(repo.saved.single);
+    repo.saved.clear();
+
+    await tester.ensureVisible(bySemanticsId('catalogue-fit'));
+    await tester.tap(bySemanticsId('catalogue-fit'));
+    await tester.pumpAndSettle();
+    // Only me: no one to choose between.
+    expect(bySemanticsId('fit-person-0'), findsNothing);
+    await tester.tap(bySemanticsId('fit-slot-lunch'));
+    await tester.pumpAndSettle();
+    expect(find.text('Amounts fitted to Lunch'), findsOneWidget);
+    expect(find.byKey(const ValueKey('catalogue-changed')), findsOneWidget);
+
+    await tester.tap(bySemanticsId('catalogue-save'));
+    await tester.pumpAndSettle();
+    final fitted = serving(repo.saved.last);
+    expect(gap(fitted), lessThan(gap(asWritten) * 0.5));
+    expect(fitted.total, closeTo(lunch.total, lunch.total * 0.15));
+    expect(repo.saved.last.description, startsWith('Changes: '));
   });
 }

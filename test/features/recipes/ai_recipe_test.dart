@@ -17,6 +17,10 @@ import 'package:opennutritracker/features/menu_import/domain/imported_recipe.dar
 import 'package:opennutritracker/features/recipes/domain/ai_recipe.dart';
 import 'package:opennutritracker/features/recipes/presentation/screens/ai_recipe_screen.dart';
 import 'package:opennutritracker/features/recipes/presentation/screens/recipe_builder_screen.dart';
+import 'package:opennutritracker/features/recipes/presentation/widgets/macro_fit_sheet.dart';
+import 'package:opennutritracker/core/utils/calc/points_calc.dart';
+import 'package:opennutritracker/features/points/domain/entity/meal_slot.dart';
+import 'package:opennutritracker/features/points/domain/points_extensions.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:opennutritracker/generated/l10n.dart';
 
@@ -232,6 +236,135 @@ void main() {
     expect(find.text('editor'), findsOneWidget);
     expect(opened!.steps, hasLength(2));
     expect(opened!.ingredients, hasLength(2));
+  });
+
+  testWidgets('on review, amounts can be changed and fitted to a household '
+      "member's meal", (tester) async {
+    final slots = MealSlot.builtIn();
+    MacroFitSheet.debugPeople = [
+      MacroFitPerson(
+        name: '',
+        slots: slots,
+        budgets: const {'lunch': MacroPoints(carbs: 2, protein: 1, fat: 1)},
+      ),
+      MacroFitPerson(
+        memberId: 'leo',
+        name: 'Leo',
+        slots: slots,
+        budgets: const {
+          'lunch': MacroPoints(carbs: 3, protein: 1.5, fat: 1.2),
+          'dinner': MacroPoints(carbs: 2, protein: 1, fat: 1),
+        },
+      ),
+    ];
+    addTearDown(() => MacroFitSheet.debugPeople = null);
+    RecipeEntity? opened;
+    tester.view.physicalSize = const Size(800, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      MaterialApp(
+        locale: const Locale('es'),
+        localizationsDelegates: const [
+          S.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: S.supportedLocales,
+        home: AiRecipeScreen(
+          extractor: _FakeExtractor(_answer),
+          matcher: _FakeMatcher(),
+        ),
+        onGenerateRoute: (settings) {
+          if (settings.name == NavigationOptions.recipeBuilderRoute) {
+            opened = (settings.arguments as RecipeBuilderArguments).existing;
+            return MaterialPageRoute(
+              builder: (_) => const Scaffold(body: Text('editor')),
+            );
+          }
+          return null;
+        },
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Idea'));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.descendant(
+        of: bySemanticsId('ai-recipe-idea'),
+        matching: find.byType(TextField),
+      ),
+      'garbanzos',
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(bySemanticsId('ai-recipe-create'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Enviar'));
+    await tester.pumpAndSettle();
+
+    String serving() => tester
+        .widget<Text>(find.byKey(const ValueKey('ai-recipe-serving')))
+        .data!;
+    expect(
+      find.text('Toca un alimento para cambiar su cantidad.'),
+      findsOneWidget,
+    );
+    expect(find.text('400 g'), findsOneWidget);
+    final asWritten = serving();
+
+    // Fewer chickpeas, by hand.
+    await tester.tap(bySemanticsId('ai-recipe-row-0'));
+    await tester.pumpAndSettle();
+    expect(find.text('Cantidad de Garbanzos cocidos'), findsOneWidget);
+    await tester.enterText(
+      find.descendant(
+        of: bySemanticsId('ai-recipe-amount-field'),
+        matching: find.byType(TextField),
+      ),
+      '250',
+    );
+    await tester.tap(
+      find.descendant(
+        of: find.byType(AlertDialog),
+        matching: find.byType(FilledButton),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('250 g'), findsOneWidget);
+    expect(find.text('400 g'), findsNothing);
+    expect(serving(), isNot(asWritten));
+
+    // Then fitted to Leo's lunch.
+    await tester.tap(bySemanticsId('ai-recipe-fit'));
+    await tester.pumpAndSettle();
+    expect(find.text('Ajustar una ración a…'), findsOneWidget);
+    await tester.tap(bySemanticsId('fit-person-1'));
+    await tester.pumpAndSettle();
+    expect(bySemanticsId('fit-slot-dinner'), findsOneWidget);
+    expect(bySemanticsId('fit-slot-breakfast'), findsNothing); // no budget
+    await tester.tap(bySemanticsId('fit-slot-lunch'));
+    await tester.pumpAndSettle();
+    expect(find.text('Cantidades ajustadas a Almuerzo · Leo'), findsOneWidget);
+    expect(serving(), startsWith('Una ración: '));
+    expect(serving(), endsWith(' de 5,7 pts'));
+
+    await tester.tap(bySemanticsId('ai-recipe-review'));
+    await tester.pumpAndSettle();
+    final grams = opened!.ingredients.map((i) => i.convertedAmountG).toList();
+    expect(grams[0], isNot(250));
+    // One serving of the fitted dish brings Leo's lunch, near enough.
+    final points =
+        opened!.ingredients.fold<double>(
+          0,
+          (sum, i) =>
+              sum +
+              i.snapshotMeal.nutriments
+                  .macroPointsFor(i.convertedAmountG)
+                  .total,
+        ) /
+        opened!.servingsCount!;
+    expect(points, closeTo(5.7, 0.6));
   });
 
   test(

@@ -2608,5 +2608,14 @@
   "generatorUseRecipes": "Planificar con recetas",
   "generatorUseRecipesHelp": "Comidas, cenas y algunos desayunos con recetas completas del recetario y tuyas, con cada ingrediente lo más separado posible en el plan (en el móvil).",
   "generatorLeftoversOption": "Sobras para la comida siguiente",
-  "generatorLeftoversHelp": "Cocina la cena doble y repítela en la comida del día siguiente, un día sí y otro no."
+  "generatorLeftoversHelp": "Cocina la cena doble y repítela en la comida del día siguiente, un día sí y otro no.",
+  "recipeFitMacros": "Ajustar a mis macros",
+  "recipeFitTitle": "Ajustar una ración a…",
+  "recipeFitHelp": "Cada ingrediente cambia un poco su cantidad (más de uno, menos de otro) para que una ración se acerque lo más posible a los hidratos, la proteína y la grasa de esa comida.",
+  "recipeFitMe": "Yo",
+  "recipeFitNoBudget": "Configura primero tu presupuesto de puntos en Ajustes.",
+  "recipeFitDone": "Cantidades ajustadas a {meal}",
+  "recipeServingVsBudget": "Una ración: {points} de {budget} pts",
+  "recipeAmountTitle": "Cantidad de {name}",
+  "aiRecipeTapAmount": "Toca un alimento para cambiar su cantidad."
 }

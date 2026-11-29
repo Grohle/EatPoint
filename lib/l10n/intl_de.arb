@@ -2310,5 +2310,14 @@
   "generatorUseRecipes": "Mit Rezepten planen",
   "generatorUseRecipesHelp": "Mittag- und Abendessen sowie einige Frühstücke als ganze Rezepte aus dem Kochbuch und deinen eigenen, jede Zutat so weit auseinander wie möglich (auf dem Handy).",
   "generatorLeftoversOption": "Reste für das nächste Mittagessen",
-  "generatorLeftoversHelp": "Das Abendessen doppelt kochen und am nächsten Mittag noch einmal essen, jeden zweiten Tag."
+  "generatorLeftoversHelp": "Das Abendessen doppelt kochen und am nächsten Mittag noch einmal essen, jeden zweiten Tag.",
+  "recipeFitMacros": "An meine Makros anpassen",
+  "recipeFitTitle": "Eine Portion anpassen an…",
+  "recipeFitHelp": "Die Menge jeder Zutat ändert sich ein wenig (mehr vom einen, weniger vom anderen), damit eine Portion den Kohlenhydraten, dem Eiweiß und dem Fett dieser Mahlzeit möglichst nahe kommt.",
+  "recipeFitMe": "Ich",
+  "recipeFitNoBudget": "Richte zuerst dein Punktebudget in den Einstellungen ein.",
+  "recipeFitDone": "Mengen angepasst an {meal}",
+  "recipeServingVsBudget": "Eine Portion: {points} von {budget} Pkt.",
+  "recipeAmountTitle": "Menge von {name}",
+  "aiRecipeTapAmount": "Tippe auf ein Lebensmittel, um seine Menge zu ändern."
 }
