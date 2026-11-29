@@ -30,7 +30,7 @@ import 'package:opennutritracker/features/sync/data/household_store.dart';
 import 'package:opennutritracker/features/sync/domain/household.dart';
 import 'package:opennutritracker/features/sync/domain/household_auto_sync.dart';
 import 'package:opennutritracker/features/sync/domain/household_menu.dart';
-import 'package:opennutritracker/features/sync/presentation/member_avatar.dart';
+import 'package:opennutritracker/features/sync/presentation/person_chip.dart';
 import 'package:opennutritracker/features/sync/presentation/member_day_screen.dart';
 import 'package:opennutritracker/generated/l10n.dart';
 
@@ -77,7 +77,7 @@ class _MenuGeneratorScreenState extends State<MenuGeneratorScreen> {
 
   /// EatPoint: whole recipes for lunches, dinners and some breakfasts;
   /// leftover lunches only when asked.
-  bool _useRecipes = true;
+  MenuDishSource _source = MenuDishSource.both;
   bool _leftovers = false;
 
   /// Household members who let others plan for them, and the ones this
@@ -88,6 +88,9 @@ class _MenuGeneratorScreenState extends State<MenuGeneratorScreen> {
   /// Every other member, the ones who can't be planned for yet included,
   /// so the section shows why.
   List<MemberSnapshot> _everyone = const [];
+
+  /// This phone's member id: its colour on the "Me" chip.
+  String _myId = 'me';
 
   /// Whether the menu is also for this user; off plans only for others.
   bool _forMe = true;
@@ -142,7 +145,8 @@ class _MenuGeneratorScreenState extends State<MenuGeneratorScreen> {
     _fixed = _fixedStore?.get() ?? const {};
     if (locator.isRegistered<HouseholdStore>()) {
       final store = locator<HouseholdStore>();
-      if (store.getHousehold() != null) {
+      if (store.getHousehold() case final household?) {
+        _myId = household.memberId;
         _everyone = store.otherMembers();
         _members = [
           for (final m in _everyone)
@@ -247,6 +251,7 @@ class _MenuGeneratorScreenState extends State<MenuGeneratorScreen> {
           budgets: budget?.perSlot ?? const {},
           profile: _profile,
           languageCode: lang,
+          source: _source,
           ownDishes: _preferOwn ? MenuGeneratorPool.ownNames(pool) : const [],
           fixed: {
             for (final e in _fixed.entries)
@@ -265,7 +270,7 @@ class _MenuGeneratorScreenState extends State<MenuGeneratorScreen> {
           slots: _slots,
           nameOf: (slot) => names[slot]!,
           pool: pool,
-          recipes: _useRecipes
+          recipes: _source != MenuDishSource.foods
               ? MenuGeneratorPool.recipes(knowledge, lang)
               : const [],
           options: MenuGeneratorOptions(
@@ -276,7 +281,7 @@ class _MenuGeneratorScreenState extends State<MenuGeneratorScreen> {
             checker: lead == null ? checker : lead.checker,
             languageCode: lang,
             efficient: _efficient,
-            useRecipes: _useRecipes,
+            source: _source,
             leftovers: _leftovers,
             companions: companions.values.toList(),
             leftoversLabel: s.generatorLeftovers,
@@ -465,16 +470,54 @@ class _MenuGeneratorScreenState extends State<MenuGeneratorScreen> {
               onChanged: (v) => setState(() => _preferOwn = v),
             ),
           ),
-          Semantics(
-            identifier: 'generator-use-recipes',
-            child: SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text(s.generatorUseRecipes),
-              subtitle: Text(s.generatorUseRecipesHelp),
-              value: _useRecipes,
-              onChanged: (v) => setState(() => _useRecipes = v),
+          // EatPoint: recipes, foods or both.
+          Padding(
+            padding: const EdgeInsets.only(top: Dimens.spacing8),
+            child: Text(
+              s.generatorSourceTitle,
+              style: theme.textTheme.bodyLarge,
             ),
           ),
+          const SizedBox(height: Dimens.spacing8),
+          Semantics(
+            identifier: 'generator-source',
+            child: SegmentedButton<MenuDishSource>(
+              showSelectedIcon: false,
+              segments: [
+                ButtonSegment(
+                  value: MenuDishSource.recipes,
+                  icon: const Icon(Icons.menu_book_rounded),
+                  label: Semantics(
+                    identifier: 'generator-source-recipes',
+                    child: Text(s.generatorSourceRecipes),
+                  ),
+                ),
+                ButtonSegment(
+                  value: MenuDishSource.foods,
+                  icon: const Icon(Icons.egg_alt_outlined),
+                  label: Semantics(
+                    identifier: 'generator-source-foods',
+                    child: Text(s.generatorSourceFoods),
+                  ),
+                ),
+                ButtonSegment(
+                  value: MenuDishSource.both,
+                  icon: const Icon(Icons.join_inner_rounded),
+                  label: Semantics(
+                    identifier: 'generator-source-both',
+                    child: Text(s.generatorSourceBoth),
+                  ),
+                ),
+              ],
+              selected: {_source},
+              onSelectionChanged: (v) => setState(() => _source = v.first),
+            ),
+          ),
+          help(switch (_source) {
+            MenuDishSource.recipes => s.generatorSourceRecipesHelp,
+            MenuDishSource.foods => s.generatorSourceFoodsHelp,
+            MenuDishSource.both => s.generatorSourceBothHelp,
+          }),
           Semantics(
             identifier: 'generator-efficient',
             child: SwitchListTile(
@@ -559,25 +602,24 @@ class _MenuGeneratorScreenState extends State<MenuGeneratorScreen> {
               children: [
                 Semantics(
                   identifier: 'generator-for-me',
-                  child: FilterChip(
-                    label: Text(s.generatorForMe),
+                  child: PersonChip(
+                    name: s.generatorForMe,
+                    colourKey: _myId,
                     selected: _forMe,
-                    // Someone has to be left to plan for.
-                    onSelected: _forMe && _with.isEmpty
-                        ? null
-                        : (v) => setState(() => _forMe = v),
+                    // Someone has to be left to plan for: the last one
+                    // chosen stays chosen.
+                    onSelected: (v) {
+                      if (!v && _with.isEmpty) return;
+                      setState(() => _forMe = v);
+                    },
                   ),
                 ),
                 for (final m in _everyone)
                   Semantics(
                     identifier: 'generator-with-${m.memberId}',
-                    child: FilterChip(
-                      avatar: MemberAvatar(
-                        name: m.name,
-                        colourKey: m.memberId,
-                        radius: 10,
-                      ),
-                      label: Text(m.name),
+                    child: PersonChip(
+                      name: m.name,
+                      colourKey: m.memberId,
                       selected: _with.contains(m.memberId),
                       onSelected: !_members.contains(m)
                           ? null

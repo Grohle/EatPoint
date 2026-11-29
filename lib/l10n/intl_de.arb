@@ -2307,8 +2307,6 @@
   "recipeSwapSearch": "Anderes Lebensmittel suchen",
   "recipeSwapRemove": "Aus dem Rezept nehmen",
   "recipeSwapRestore": "Zurück zu {name}",
-  "generatorUseRecipes": "Mit Rezepten planen",
-  "generatorUseRecipesHelp": "Mittag- und Abendessen sowie einige Frühstücke als ganze Rezepte aus dem Kochbuch und deinen eigenen, jede Zutat so weit auseinander wie möglich (auf dem Handy).",
   "generatorLeftoversOption": "Reste für das nächste Mittagessen",
   "generatorLeftoversHelp": "Das Abendessen doppelt kochen und am nächsten Mittag noch einmal essen, jeden zweiten Tag.",
   "recipeFitMacros": "An meine Makros anpassen",
@@ -2319,5 +2317,12 @@
   "recipeFitDone": "Mengen angepasst an {meal}",
   "recipeServingVsBudget": "Eine Portion: {points} von {budget} Pkt.",
   "recipeAmountTitle": "Menge von {name}",
-  "aiRecipeTapAmount": "Tippe auf ein Lebensmittel, um seine Menge zu ändern."
+  "aiRecipeTapAmount": "Tippe auf ein Lebensmittel, um seine Menge zu ändern.",
+  "generatorSourceTitle": "Planen mit",
+  "generatorSourceRecipes": "Rezepten",
+  "generatorSourceFoods": "Lebensmitteln",
+  "generatorSourceBoth": "Beidem",
+  "generatorSourceRecipesHelp": "Jede Mahlzeit ist ein Rezept aus dem Kochbuch oder ein eigenes: Mittag- und Abendessen, Frühstück und Snacks, keins doppelt, solange ein anderes passt. Lebensmittel nur dort, wo kein Rezept passt.",
+  "generatorSourceFoodsHelp": "Einfache Teller aus Lebensmitteln: Eiweiß, eine Sättigungsbeilage, Gemüse und Öl mittags und abends. Ohne Rezepte.",
+  "generatorSourceBothHelp": "Eine Mischung: Jeden Tag ist eine Hauptmahlzeit ein Rezept und die andere ein Teller aus Lebensmitteln, und jedes zweite Frühstück ist ein Rezept."
 }

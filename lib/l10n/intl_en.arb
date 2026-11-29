@@ -5934,14 +5934,6 @@
       }
     }
   },
-  "generatorUseRecipes": "Plan with recipes",
-  "@generatorUseRecipes": {
-    "description": "Generator switch"
-  },
-  "generatorUseRecipesHelp": "Lunches, dinners and some breakfasts as whole recipes from the cookbook and your own, each ingredient as far apart as the plan allows (on the phone).",
-  "@generatorUseRecipesHelp": {
-    "description": "Generator switch help"
-  },
   "generatorLeftoversOption": "Leftovers for the next lunch",
   "@generatorLeftoversOption": {
     "description": "Generator switch"
@@ -6003,5 +5995,33 @@
   "aiRecipeTapAmount": "Tap a food to change its amount.",
   "@aiRecipeTapAmount": {
     "description": "Hint on the AI recipe review"
+  },
+  "generatorSourceTitle": "Plan with",
+  "@generatorSourceTitle": {
+    "description": "Menu generator: title above the recipes / foods / both toggle"
+  },
+  "generatorSourceRecipes": "Recipes",
+  "@generatorSourceRecipes": {
+    "description": "Menu generator toggle: plan only with recipes"
+  },
+  "generatorSourceFoods": "Foods",
+  "@generatorSourceFoods": {
+    "description": "Menu generator toggle: plan only with foods"
+  },
+  "generatorSourceBoth": "Both",
+  "@generatorSourceBoth": {
+    "description": "Menu generator toggle: plan with recipes and foods"
+  },
+  "generatorSourceRecipesHelp": "Every meal a recipe from the cookbook or yours: lunches, dinners, breakfasts and snacks, none twice while another fits. Foods fill in only where no recipe fits.",
+  "@generatorSourceRecipesHelp": {
+    "description": "Menu generator: help under the toggle when Recipes is chosen"
+  },
+  "generatorSourceFoodsHelp": "Simple plates put together from foods: a protein, a starch, vegetables and oil at lunch and dinner. No recipes.",
+  "@generatorSourceFoodsHelp": {
+    "description": "Menu generator: help under the toggle when Foods is chosen"
+  },
+  "generatorSourceBothHelp": "A mix: each day one main meal is a recipe and the other a plate of foods, and every other breakfast is a recipe.",
+  "@generatorSourceBothHelp": {
+    "description": "Menu generator: help under the toggle when Both is chosen"
   }
 }

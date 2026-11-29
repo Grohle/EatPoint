@@ -197,6 +197,20 @@ class GenRecipe {
   }
 }
 
+/// EatPoint: what the meals are planned with.
+enum MenuDishSource {
+  /// Whole recipes for every meal one fits (lunches, dinners, breakfasts
+  /// and snacks); foods only where none does.
+  recipes,
+
+  /// Plates put together from foods, no recipes.
+  foods,
+
+  /// A mix: about half of the lunches and dinners as recipes, the rest as
+  /// plates of foods, and a recipe breakfast every other day.
+  both,
+}
+
 class MenuGeneratorOptions {
   final List<DateTime> days;
   final DietStyle diet;
@@ -240,9 +254,10 @@ class MenuGeneratorOptions {
   /// generator would choose for the same part of the meal, or are added.
   final Map<String, List<FixedFood>> fixed;
 
-  /// EatPoint: plan lunches, dinners and some breakfasts as whole recipes
-  /// (the cookbook's and the user's) when one fits.
-  final bool useRecipes;
+  /// EatPoint: recipes (the cookbook's and the user's), foods, or both.
+  final MenuDishSource source;
+
+  bool get useRecipes => source != MenuDishSource.foods;
 
   const MenuGeneratorOptions({
     required this.days,
@@ -256,7 +271,7 @@ class MenuGeneratorOptions {
     this.companions = const [],
     this.leftoversLabel,
     this.fixed = const {},
-    this.useRecipes = true,
+    this.source = MenuDishSource.both,
     this.leftovers = false,
   });
 
@@ -391,6 +406,27 @@ class MenuGenerator {
     final recipeLast = <String, int>{};
     // Efficient basket: the ingredients already bought this week.
     final basket = <String>{};
+    // EatPoint: how often each food has come up this week, by name, in
+    // recipes and plates alike, so neither brings back what the other
+    // already used many times (eggs in a breakfast, a dessert and a main).
+    final weekUses = <String, int>{};
+    // "Huevo" and "Huevos", "Tomate" and "Tomates": one food.
+    String nameKey(String name) {
+      final folded = FoodKnowledge.fold(name);
+      return folded.length > 4 && folded.endsWith('s')
+          ? folded.substring(0, folded.length - 1)
+          : folded;
+    }
+
+    // Egg main meals still to come this week: breakfasts and snacks count
+    // them before choosing eggs again.
+    final eggKey = nameKey('huevo');
+    var eggMainsLeft = 0;
+    void countWeek(String name) =>
+        weekUses[nameKey(name)] = (weekUses[nameKey(name)] ?? 0) + 1;
+    // A food can come up this often in a week before it weighs against a
+    // recipe; the efficient basket reuses what was bought a bit more.
+    final weekAllowance = options.efficient ? 4 : 2;
 
     // Efficient basket: how many different foods each part of the menu
     // uses over a week, and the ones used so far.
@@ -511,6 +547,7 @@ class MenuGenerator {
       });
       final chosen = from.first;
       uses[chosen.name] = (uses[chosen.name] ?? 0) + 1;
+      countWeek(chosen.name);
       named[chosen.name] = chosen;
       if (group != null) {
         groupFoods.putIfAbsent(group, () => {}).add(chosen.name);
@@ -522,7 +559,11 @@ class MenuGenerator {
     /// last use, never the same dish twice while another fits; with the
     /// efficient basket, ingredients already bought this week (in other
     /// dishes, days apart) count in its favour and new products against.
-    GenRecipe? pickRecipe(Iterable<GenRecipe> options0, int day) {
+    GenRecipe? pickRecipe(
+      Iterable<GenRecipe> options0,
+      int day, {
+      bool main = false,
+    }) {
       var candidates = options0.toList();
       if (candidates.isEmpty) return null;
       if (options.companions.isNotEmpty) {
@@ -554,6 +595,13 @@ class MenuGenerator {
             }
           }
         }
+        // Each use past the week's allowance weighs more than the last.
+        for (final n in r.ingredientNames) {
+          final key = nameKey(n);
+          final coming = !main && key == eggKey ? eggMainsLeft : 0;
+          final over = (weekUses[key] ?? 0) + coming - weekAllowance + 1;
+          if (over > 0) total += 3.5 * over * over;
+        }
         if (r.own && options.preferOwn) total -= 0.8;
         if (checker != null &&
             (checker.isLiked(r.name) ||
@@ -575,6 +623,11 @@ class MenuGenerator {
       uses[chosen.name] = (uses[chosen.name] ?? 0) + 1;
       named[chosen.name] = chosen.dish;
       dayFoods.last.addAll(chosen.ingredientNames);
+      // Plates of foods see what the recipes used.
+      for (final n in chosen.ingredientNames) {
+        uses[n] = (uses[n] ?? 0) + 1;
+        countWeek(n);
+      }
       return chosen;
     }
 
@@ -651,7 +704,17 @@ class MenuGenerator {
     final days = <ImportedDay>[];
     for (final date in options.days) {
       dayIndex++;
-      if (dayIndex % 7 == 0) basket.clear();
+      if (dayIndex % 7 == 0) {
+        basket.clear();
+        weekUses.clear();
+        final weekMains = weekCounts[dayIndex ~/ 7];
+        eggMainsLeft = kinds.isEmpty
+            ? 0
+            : [
+                for (var i = 0; i < weekMains; i++)
+                  kinds[(mainIndex + i) % kinds.length],
+              ].where((k) => k == ProteinKind.egg).length;
+      }
       if (dayFoods.isNotEmpty) {
         for (final name in dayFoods.last) {
           lastSeen[name] = dayIndex - 1;
@@ -672,22 +735,50 @@ class MenuGenerator {
         // EatPoint: lunches and dinners as whole recipes of the protein
         // the week's pattern asks for, and every other day's breakfast.
         GenRecipe? recipe;
+        final onlyRecipes = options.source == MenuDishSource.recipes;
         if (!leftovers && dishes.isNotEmpty) {
           if (_isMain(slot)) {
             final kind = kinds.isEmpty ? null : kinds[mainIndex % kinds.length];
-            recipe = pickRecipe(
-              dishes.where(
-                (r) =>
-                    r.meals.contains(slot.baseType.name) &&
-                    r.kind != null &&
-                    (kind == null || r.kind == kind),
-              ),
-              dayIndex,
-            );
+            // Both: lunch one day and dinner the next as a recipe (the
+            // other main of the day a plate of foods).
+            final mainOfDay = mainSlots.indexOf(slot);
+            if (kind == ProteinKind.egg && eggMainsLeft > 0) eggMainsLeft--;
+            if (onlyRecipes || (dayIndex + mainOfDay).isEven) {
+              recipe =
+                  pickRecipe(
+                    dishes.where(
+                      (r) =>
+                          r.meals.contains(slot.baseType.name) &&
+                          r.kind != null &&
+                          (kind == null || r.kind == kind),
+                    ),
+                    dayIndex,
+                    main: true,
+                  ) ??
+                  // Recipes only: another protein rather than no recipe.
+                  (onlyRecipes
+                      ? pickRecipe(
+                          dishes.where(
+                            (r) =>
+                                r.meals.contains(slot.baseType.name) &&
+                                r.kind != null,
+                          ),
+                          dayIndex,
+                          main: true,
+                        )
+                      : null);
+            }
           } else if (slot.baseType == IntakeTypeEntity.breakfast &&
-              dayIndex.isOdd) {
+              (onlyRecipes || dayIndex.isOdd)) {
             recipe = pickRecipe(
               dishes.where((r) => r.meals.contains('breakfast')),
+              dayIndex,
+            );
+          } else if (onlyRecipes && slot.baseType == IntakeTypeEntity.snack) {
+            recipe = pickRecipe(
+              dishes.where(
+                (r) => r.meals.contains('snack') || r.meals.contains('dessert'),
+              ),
               dayIndex,
             );
           }

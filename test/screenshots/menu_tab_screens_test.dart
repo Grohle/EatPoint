@@ -139,6 +139,7 @@ void main() {
         name: 'Leo',
         updatedAt: today,
         profile: MemberProfile(
+          allowEdits: true,
           slots: [
             for (final s in demoSlots)
               if (s.id != 'm-midmorning')
@@ -236,6 +237,29 @@ void main() {
       await tester.drag(find.byType(Scrollable).first, const Offset(0, -620));
       await tester.pumpAndSettle();
       await capture(tester, '$tag/generator');
+      await tester.scrollUntilVisible(
+        id('generator-source'),
+        -200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(id('generator-source-recipes'));
+      await tester.pumpAndSettle();
+      await tester.drag(find.byType(Scrollable).first, const Offset(0, 200));
+      await tester.pumpAndSettle();
+      await capture(tester, '$tag/generator_source');
+      await tester.scrollUntilVisible(
+        id('generator-with-$_leo'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.ensureVisible(id('generator-with-$_leo'));
+      await tester.pumpAndSettle();
+      await tester.tap(id('generator-with-$_leo'));
+      await tester.pumpAndSettle();
+      await tester.drag(find.byType(Scrollable).first, const Offset(0, -200));
+      await tester.pumpAndSettle();
+      await capture(tester, '$tag/generator_people');
     }, skip: !screenshotsEnabled);
   }
 }
